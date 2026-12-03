@@ -10,7 +10,6 @@ import {
   Tooltip,
   createTheme,
 } from "@mui/material";
-import FlexSearch from "flexsearch";
 import { useEffect, useMemo } from "react";
 import "./Search.css";
 import {
@@ -35,18 +34,14 @@ import {
   DragonGuild,
 } from "@/assets";
 import { entries } from "@/tiles/tiles";
+import { hasRulings } from "@/rulings/rulings";
+import { nameSuggester, suggestIds } from "@/suggest/suggest.mjs";
+import { textSearch } from "./textSearch.mjs";
 
-const cardIndex = FlexSearch.Document({
-  tokenize: "full",
-  document: {
-    id: "id",
-    index: ["name", "ability", "number"],
-  },
-});
+const searchText = textSearch(entries);
 
-[...entries]
-  .sort((a, b) => a.sort_id - b.sort_id)
-  .forEach((card) => cardIndex.add(card));
+// Built on the first search that finds nothing; see src/suggest/suggest.mjs.
+const names = nameSuggester(entries);
 
 const fields = [
   "type",
@@ -69,15 +64,9 @@ const fields = [
 
 export function handleSearch(state, query) {
   const searchedIds = query.text
-    ? [
-        ...new Set(
-          cardIndex
-            .search(query.text)
-            .reduce((acc, item) => [...acc, ...item.result], [])
-        ),
-      ]
+    ? searchText(query.text)
     : state.allCards.map((card) => card.id);
-  const filteredIds = searchedIds.filter((id) => {
+  const passesFilters = (id) => {
     const card = state.allCardsById[id];
     if (!card) return false;
     
@@ -134,7 +123,19 @@ export function handleSearch(state, query) {
     }
     
     return true;
-  });
+  };
+  const filteredIds = searchedIds.filter(passesFilters);
+
+  // A text that matched nothing at all, before any filter, is most often a
+  // misspelt name: show the closest names that pass the same filters, and
+  // "Has rulings", in order of closeness. A text that matched anything keeps
+  // its own result, even when the filters leave nothing of it.
+  if (query.text && !searchedIds.length) {
+    const { ids, guess } = suggestIds(names, query.text, (id) =>
+      passesFilters(id) && (!query.rulings || hasRulings(id))
+    );
+    return { ...state, filteredCardIds: ids, guessFor: guess ? query.text : null };
+  }
 
   // Sort the filtered cards
   const sortedIds = filteredIds.sort((a, b) => {
@@ -172,7 +173,7 @@ export function handleSearch(state, query) {
     return query.sortOrder === "desc" ? -comparison : comparison;
   });
 
-  return { ...state, filteredCardIds: sortedIds };
+  return { ...state, filteredCardIds: sortedIds, guessFor: null };
 }
 
 // The view itself (`query`) is kept by App, which keeps it in the address
