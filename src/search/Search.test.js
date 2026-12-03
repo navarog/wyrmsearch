@@ -49,6 +49,19 @@ describe("sorting by name", () => {
   });
 });
 
+describe("sorting by name, descending", () => {
+  test("lists named cards Z to A, then the nameless caves by number", () => {
+    const result = search({ sortBy: "name", sortOrder: "desc" });
+    expect(result).toHaveLength(dragonCount + caveCount);
+    const names = result.slice(0, dragonCount).map((card) => card.name);
+    expect(names).toEqual([...names].sort((a, b) => b.localeCompare(a)));
+    const caves = result.slice(dragonCount);
+    expect(caves.every((card) => card.type === "Cave")).toBe(true);
+    const caveSortIds = caves.map((card) => card.sort_id);
+    expect(caveSortIds).toEqual([...caveSortIds].sort((a, b) => a - b));
+  });
+});
+
 describe("ability filter", () => {
   const countTypes = (result) => ({
     Dragon: result.filter((card) => card.type === "Dragon").length,

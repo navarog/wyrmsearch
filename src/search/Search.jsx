@@ -144,14 +144,13 @@ export function handleSearch(state, query) {
         comparison = cardA.sort_id - cardB.sort_id;
         break;
       case "name":
-        // Cave cards have no name: keep them after the dragons, by number
-        if (cardA.name && cardB.name) {
-          comparison = cardA.name.localeCompare(cardB.name);
-        } else if (cardA.name || cardB.name) {
-          comparison = cardA.name ? -1 : 1;
-        } else {
-          comparison = cardA.sort_id - cardB.sort_id;
+        // Cave cards have no name: keep them after the dragons, by number,
+        // whichever way the names are sorted
+        if (!cardA.name || !cardB.name) {
+          if (cardA.name || cardB.name) return cardA.name ? -1 : 1;
+          return cardA.sort_id - cardB.sort_id;
         }
+        comparison = cardA.name.localeCompare(cardB.name);
         break;
       case "vp":
         comparison = (cardA.VP || 0) - (cardB.VP || 0);
