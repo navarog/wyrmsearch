@@ -11,7 +11,7 @@ import {
   createTheme,
 } from "@mui/material";
 import FlexSearch from "flexsearch";
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import "./Search.css";
 import {
   DragonCard,
@@ -175,57 +175,9 @@ export function handleSearch(state, query) {
   return { ...state, filteredCardIds: sortedIds };
 }
 
-function Search({ cardState, triggerSearch }) {
-  const defaultQuery = {
-    text: "",
-    type: {
-      Dragon: true,
-      Cave: true,
-      Guild: true,
-      Objective: true,
-    },
-    personality: {
-      Shy: true,
-      Playful: true,
-      Helpful: true,
-      Aggressive: true,
-    },
-    expansion: {
-      base: true,
-      academy: true,
-    },
-    size: {
-      Hatchling: true,
-      Fledgling: true,
-      Small: true,
-      Medium: true,
-      Large: true,
-    },
-    resource: {
-      Egg: true,
-      Milk: true,
-      Meat: true,
-      Gold: true,
-      Crystal: true,
-      Coin: true,
-      NoResourceCost: true,
-      IgnoreCost: true,
-    },
-    abilityType: {
-      Adventurer: true,
-      WhenPlayed: true,
-      OncePerRound: true,
-      EndGame: true,
-    },
-    cave: {
-      "Crimson Cavern": false,
-      "Golden Grotto": false,
-      "Amethyst Abyss": false,
-    },
-    sortBy: "number", // number, name, vp, size
-    sortOrder: "asc", // asc, desc
-  };
-  const [query, setQuery] = useState(defaultQuery);
+// The view itself (`query`) is kept by App, which keeps it in the address
+// bar; see useViewInAddress.js and address.mjs.
+function Search({ cardState, triggerSearch, query, setQuery }) {
 
   useEffect(() => {
     triggerSearch(query);

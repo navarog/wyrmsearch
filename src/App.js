@@ -4,6 +4,7 @@ import "./App.css";
 import { entries } from "./tiles/tiles";
 import Card from "./card/Card";
 import Search, { handleSearch } from "./search/Search";
+import useViewInAddress from "./search/useViewInAddress";
 import { RulingsBadge, RulingsFilter } from "./rulings/Rulings";
 import { hasRulings } from "./rulings/rulings";
 import Footer, { SiteNote } from "./footer/Footer";
@@ -30,7 +31,11 @@ function App() {
     DISPLAYED_CARDS_INCREMENT
   );
 
-  const [onlyWithRulings, setOnlyWithRulings] = useState(false);
+  // The search, the filters, the sorting and "Has rulings", all kept in the
+  // address bar.
+  const [query, setQuery] = useViewInAddress();
+  const onlyWithRulings = query.rulings;
+  const setOnlyWithRulings = (on) => setQuery((view) => ({ ...view, rulings: on }));
 
   const idsWithRulings = useMemo(
     () => cardState.filteredCardIds.filter(hasRulings),
@@ -54,7 +59,12 @@ function App() {
 
   return (
     <div className="App">
-      <Search cardState={cardState} triggerSearch={triggerSearch} />
+      <Search
+        cardState={cardState}
+        triggerSearch={triggerSearch}
+        query={query}
+        setQuery={setQuery}
+      />
       <ConsentBanner site="wyrmsearch" measurementId="G-5EJT56YFB4" />
       <div className="page-bar page-edge">
         <SiteNote site="wyrmsearch" />

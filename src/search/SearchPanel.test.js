@@ -1,7 +1,9 @@
 import "@testing-library/jest-dom";
 import { fireEvent, render, screen } from "@testing-library/react";
 import cards from "../assets/cards.json";
+import { useState } from "react";
 import Search from "./Search";
+import { defaultQuery } from "./address.mjs";
 
 const allCardsById = Object.fromEntries(cards.map((card) => [card.id, card]));
 const cardState = {
@@ -10,8 +12,16 @@ const cardState = {
   filteredCardIds: cards.map((card) => card.id),
 };
 
+// App keeps the view (see useViewInAddress.js); this stands in for it.
+function SearchWithView() {
+  const [query, setQuery] = useState(defaultQuery);
+  return (
+    <Search cardState={cardState} triggerSearch={() => {}} query={query} setQuery={setQuery} />
+  );
+}
+
 const renderSearch = () => {
-  render(<Search cardState={cardState} triggerSearch={() => {}} />);
+  render(<SearchWithView />);
   // The filters sit in the collapsed part of the accordion: open it
   fireEvent.click(screen.getByRole("button", { expanded: false }));
 };
