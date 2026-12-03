@@ -36,16 +36,21 @@ const allowedEdits = (length) =>
 const PREFIX_PENALTY = 0.5;
 
 // Lower case, accents folded (Kākāpō is kakapo), icon tokens kept as their
-// word (`[Egg] on your player mat` is `egg on your player mat`).
+// word (`[Egg] on your player mat` is `egg on your player mat`). The regular
+// expressions here name their characters rather than use Unicode classes
+// (\p{L}): the build spells those out for older browsers, at 9 kB gzipped.
 const fold = (text) =>
   String(text || "")
     .toLowerCase()
     .normalize("NFD")
-    .replace(/\p{M}+/gu, "");
+    .replace(/[\u0300-\u036f]+/g, "");
 
-// Everything that is not a letter or a digit goes: spaces, hyphens, apostrophes,
-// quotes, brackets, `&`.
-const squash = (text) => text.replace(/[^\p{L}\p{N}]+/gu, "");
+// Spaces, hyphens and dashes, apostrophes, quotes, brackets and other
+// punctuation go.
+const squash = (text) => text.replace(/[\s'’‘`"“”.,:;!?&()[\]{}/\\–—-]+/g, "");
+
+// Whether `text` has a letter: a character with an upper and a lower case.
+const hasLetter = (text) => text.toLowerCase() !== text.toUpperCase();
 
 export const normalizeName = (text) => squash(fold(text));
 
@@ -119,7 +124,7 @@ export function nameSuggester(entries) {
       const joined = normalized.join("");
       const edits = allowedEdits(normalized.length);
       // A query without a single letter (`125`, `?`) is not a misspelt name.
-      if (edits < 0 || !/\p{L}/u.test(joined)) return [];
+      if (edits < 0 || !hasLetter(joined)) return [];
 
       built = built || build();
       const scored = [];

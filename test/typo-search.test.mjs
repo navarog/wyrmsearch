@@ -20,7 +20,7 @@ const readJson = (path) => JSON.parse(readFileSync(url(path), "utf8"));
 const sha256 = (path) => createHash("sha256").update(readFileSync(url(path))).digest("hex");
 
 const SHARED = {
-  "src/suggest/suggest.mjs": "4bddabe045870b770d199200c89bb5efd82a9999a6e70aedf9e3e27c3f7d0ef0",
+  "src/suggest/suggest.mjs": "cf5baaeeb68ea747727e5d91aa6b56554ae7475a288f3fda96a604a700f2f2fc",
   "src/suggest/SuggestionNote.jsx": "afddcb93199a8773ab00cd5a622670361338a00bafb6bcc687aac4c71508aaf3",
   "src/suggest/Suggest.css": "058e7c2ce890d52a95fcaa74208da2a83e6d9f54dd038f2ed7c5738d864a3499",
   "scripts/typo-fixture.mjs": "4569852aacf79c32dbc6174c22ff606d7bcfbd0c4d3bfd99055343c48842ce12",
