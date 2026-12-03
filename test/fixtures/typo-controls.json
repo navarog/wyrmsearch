@@ -1,5 +1,5 @@
 {
- "note": "What each control query in typo-search.json found in the text search at 3991603, before the name suggestions: entry ids in the order the index returns them. test/typo-search.test.mjs checks every non-empty one is unchanged. Do not regenerate to make that test pass.",
+ "note": "What each control query in typo-search.json found in the text search at 3991603, before the name suggestions: entry ids in the order the index returns them. test/typo-search.test.mjs checks every non-empty one is unchanged. Re-recorded only with UPDATE_TYPO_SNAPSHOT=1, in a commit that changes card data and not the search; see that test.",
  "results": [
   {"query":"cache","ids":["objective-cached-resources",0,2,3,4,6,8,10,11,12,13,14,15,16,19,20,22,23,24,25,26,27,28,31,52,119,124,152,298,299,301,313,185,186,258,"guild-veterinary-4-5",76,77,95,114,135,153,160,162,274,275,344,110,278,283,326]},
   {"query":"egg","ids":["objective-eggs",36,42,54,60,66,71,81,94,137,138,157,158,172,173,262,281,293,329,335,237,238,239,246,247,347,360,361,"guild-plains-4-5",292,256,257,20,44,65,136,264,271,279,187,188,192,193,200,201,207,208,211,212,213,218,219,229,230,252,255,352,1,10,22,32,69,178,263,280,285,78,106,163,286,311,234,235,236,354,355,"guild-merchants-4-5","guild-kings-4-5","guild-gamblers-4-5",62,104,152,174,328,356,357,"guild-veterinary-4-5",0,14,29,319,331,332]},
