@@ -1775,7 +1775,7 @@
   {
    "id": "g-refill-end-of-turn",
    "scope": "general",
-   "text": "The card display is refilled only at the end of a turn, so it can have gaps while abilities resolve.",
+   "text": "The card display is refilled only at the end of a turn, so it can have gaps while abilities resolve; unless a card says otherwise you can always draw from the top of the deck instead.",
    "sources": [
     {
      "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-18/#comment-67100",
@@ -1783,7 +1783,7 @@
      "author": "Jamey Stegmaier",
      "role": "publisher",
      "date": "2024-02-12",
-     "quote": "You only ever refresh the card display at the end of a turn.",
+     "quote": "You only ever refresh the card display at the end of a turn. So for the type of ability you describe, there will be some empty spaces on the card display board. Unless otherwise indicated, you can always draw from the top of the deck instead.",
      "question": 67099
     }
    ],
@@ -1862,7 +1862,7 @@
   {
    "id": "g-hatchling-per-item",
    "scope": "general",
-   "text": "A hatchling gives its benefit once for each item cached or tucked, so tucking 2 cards gives 2 benefits.",
+   "text": "A hatchling gives its benefit once for each item cached or tucked, so tucking 2 cards gives 2 benefits. An ability that says to cache 1 lets you cache only 1.",
    "sources": [
     {
      "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-9/#comment-68189",
@@ -1870,7 +1870,7 @@
      "author": "Jamey Stegmaier",
      "role": "publisher",
      "date": "2024-03-30",
-     "quote": "You get 1 benefit for each resource/card that is cached/tucked.",
+     "quote": "If the ability says to cache 1 resource, you can only cache 1 resource at that time. 2. You get 1 benefit for each resource/card that is cached/tucked.",
      "question": 68184
     },
     {
@@ -2107,7 +2107,7 @@
   {
    "id": "g-income",
    "scope": "general",
-   "text": "Income is 6 coins and 1 egg at the start of each round; coins gained during a round do not raise it.",
+   "text": "Income is 6 coins and 1 egg at the start of each round. Spent coins do not come back, and coins gained during a round do not raise your income.",
    "sources": [
     {
      "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-17/#comment-118278",
@@ -2115,7 +2115,7 @@
      "author": "Jamey Stegmaier",
      "role": "publisher",
      "date": "2025-03-22",
-     "quote": "At the beginning of each round, you gain 6 coins and 1 egg.",
+     "quote": "At the beginning of each round, you gain 6 coins and 1 egg. There's nothing in the game about gaining any previously spent coins back",
      "question": 118275
     },
     {
@@ -2584,6 +2584,15 @@
      "date": "2025-11-03",
      "quote": "It's a transfer, not an actual tuck or cache, so it wouldn't trigger the final ability.",
      "question": 136945
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-19/#comment-128557",
+     "comment": 128557,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-07-11",
+     "quote": "The new dragon can only store a number of eggs up to its printed capacity, and any surplus eggs are discarded.",
+     "question": 128533
     },
     {
      "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-15/#comment-88556",
