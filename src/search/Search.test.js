@@ -68,3 +68,21 @@ describe("ability filter", () => {
     expect(countTypes(search({ abilityType: none }))).toEqual({ Dragon: 0, Cave: caveCount });
   });
 });
+
+describe("resource filter", () => {
+  const caves = (result) => result.filter((card) => card.type === "Cave").length;
+  const noResources = Object.fromEntries(
+    Object.keys(defaultQuery.resource).map((key) => [key, false])
+  );
+
+  test("turning off 'no resource cost' keeps the caves", () => {
+    const result = search({ resource: { ...defaultQuery.resource, NoResourceCost: false } });
+    expect(caves(result)).toBe(caveCount);
+    expect(result.filter((card) => card.type === "Dragon")).toHaveLength(dragonCount - 9);
+  });
+
+  test("clearing all resources hides all dragons but keeps the caves", () => {
+    const result = search({ resource: noResources });
+    expect(result).toHaveLength(caveCount);
+  });
+});

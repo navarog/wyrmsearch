@@ -97,7 +97,8 @@ export function handleSearch(state, query) {
     if (hasIgnoreCost && !query.resource.IgnoreCost) return false;
     
     // Resource filter - check if card has no resource cost
-    const hasNoResourceCost = !card.Egg && !card.Milk && !card.Meat && !card.Gold && !card.Crystal && !card.Coin && !hasIgnoreCost;
+    // (only dragons have a cost, so cave cards are never filtered out here)
+    const hasNoResourceCost = card.type === "Dragon" && !card.Egg && !card.Milk && !card.Meat && !card.Gold && !card.Crystal && !card.Coin && !hasIgnoreCost;
     
     // If the card has no resource cost and NoResourceCost filter is off, exclude it
     if (hasNoResourceCost && !query.resource.NoResourceCost) return false;
@@ -261,7 +262,7 @@ function Search({ cardState, triggerSearch }) {
               }
             } else if (field === "hasNoResourceCost") {
               const hasIgnoreCost = card.ignoreCost === "x" || card.ignoreCost === true;
-              const hasNoResourceCost = !card.Egg && !card.Milk && !card.Meat && !card.Gold && !card.Crystal && !card.Coin && !hasIgnoreCost;
+              const hasNoResourceCost = card.type === "Dragon" && !card.Egg && !card.Milk && !card.Meat && !card.Gold && !card.Crystal && !card.Coin && !hasIgnoreCost;
               if (hasNoResourceCost) {
                 if (!acc[field]["NoResourceCost"]) acc[field]["NoResourceCost"] = 0;
                 acc[field]["NoResourceCost"]++;
