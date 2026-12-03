@@ -3,7 +3,8 @@
 import { test, expect, expectHealthyPage, imagesSettled } from "./fixtures.mjs";
 
 const cards = (page) => page.locator(".dragon-card, .cave-card");
-const searchBox = (page) => page.getByRole("textbox", { name: "Search the dragon and cave cards" });
+// The label names what can be searched ("Search the cards, guilds and objectives")
+const searchBox = (page) => page.getByRole("textbox", { name: /^Search the / });
 const typeCounter = (page, alt) =>
   page.locator(".search-count").filter({ has: page.getByAltText(alt) });
 
@@ -54,10 +55,11 @@ test("the card type filter narrows the list to cave cards", async ({ page }) => 
 test("the expansion filter narrows the list to Dragon Academy", async ({ page }) => {
   await page.locator("#panel1-header").getByTestId("ExpandMoreIcon").click();
   const base = page.getByRole("button", { name: /^Base Game/ });
-  await expect(base).toHaveText("Base Game (258)");
+  // The counts include the guild and objective tiles: 258 cards + 4 guilds + 7 objectives
+  await expect(base).toHaveText("Base Game (269)");
   await base.click();
   await expect(page.getByRole("button", { name: /^Dragon Academy/ })).toHaveText(
-    "Dragon Academy (105)"
+    "Dragon Academy (113)" // 105 cards + 4 guilds + 4 objectives
   );
   await expect(cards(page)).toHaveCount(30);
   // Every card shown carries the "DA" expansion marker.
