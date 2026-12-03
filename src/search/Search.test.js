@@ -48,3 +48,23 @@ describe("sorting by name", () => {
     expect(caveSortIds).toEqual([...caveSortIds].sort((a, b) => a - b));
   });
 });
+
+describe("ability filter", () => {
+  const countTypes = (result) => ({
+    Dragon: result.filter((card) => card.type === "Dragon").length,
+    Cave: result.filter((card) => card.type === "Cave").length,
+  });
+
+  test("turning one ability type off hides the dragons with it", () => {
+    const whenPlayed = cards.filter(
+      (card) => card.type === "Dragon" && card.abilityType.includes("WhenPlayed")
+    ).length;
+    const result = search({ abilityType: { ...defaultQuery.abilityType, WhenPlayed: false } });
+    expect(countTypes(result)).toEqual({ Dragon: dragonCount - whenPlayed, Cave: caveCount });
+  });
+
+  test("clearing all ability types hides all dragons but keeps the caves", () => {
+    const none = { Adventurer: false, WhenPlayed: false, OncePerRound: false, EndGame: false };
+    expect(countTypes(search({ abilityType: none }))).toEqual({ Dragon: 0, Cave: caveCount });
+  });
+});

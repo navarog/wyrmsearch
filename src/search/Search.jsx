@@ -115,7 +115,7 @@ export function handleSearch(state, query) {
     // Ability type filter
     const cardAbilityTypes = card.abilityType ? card.abilityType.split(", ") : [];
     const selectedAbilityTypes = Object.keys(query.abilityType).filter(key => query.abilityType[key]);
-    if (selectedAbilityTypes.length > 0 && card.type === "Dragon") {
+    if (card.type === "Dragon") {
       const hasMatchingAbility = selectedAbilityTypes.some(selectedType => 
         cardAbilityTypes.some(cardType => cardType.includes(selectedType))
       );
