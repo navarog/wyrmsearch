@@ -57,9 +57,9 @@ export function RulingsDialog({ card, open, onClose }) {
             ))}
           </ul>
           <p className="rulings-disclaimer">
-            Rulings are quoted from Stonemaier Games' public answers on
-            stonemaiergames.com. Wyrmsearch is a fan site, not an official
-            Stonemaier Games product.
+            Rulings are based on Stonemaier Games' public answers on
+            stonemaiergames.com; follow the links for their exact words.
+            Wyrmsearch is a fan site, not an official Stonemaier Games product.
           </p>
         </DialogContent>
       </Dialog>

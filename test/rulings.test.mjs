@@ -101,3 +101,12 @@ test("every quote is in the cited comment, and high rulings cite only the publis
     }
   }
 });
+
+test("Antediluvian Basilisk does not show the end-game-spaces limit", () => {
+  // The source answer (78846) is worded about end-game scoring; this card
+  // tucks at round end, so that half waits in pending.json.
+  const basilisk = cards.find((c) => c.name === "Antediluvian Basilisk");
+  const shown = (shipped[basilisk.id] ?? []).map((r) => r.id);
+  assert.deepEqual(shown, ["c-basilisk-own-markers"]);
+  assert.ok(pending.some((p) => p.id === "c-basilisk-endgame-spaces"));
+});

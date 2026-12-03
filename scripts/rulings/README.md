@@ -16,6 +16,21 @@ they are about.
 | `pending.json` | Rulings not rated high, each with the reason it waits. Generated. |
 | `review.mjs` | Writes a one-page HTML review of every ruling with its quotes. |
 
+## Where the text comes from
+
+`stonemaier-comments.json` and `stonemaier-faq.json` are copies of public
+pages on stonemaiergames.com, read on 2026-12-03:
+
+- https://stonemaiergames.com/games/wyrmspan/rules-faq/ (the FAQ text and its comments)
+- https://stonemaiergames.com/games/wyrmspan/ (comments)
+- https://stonemaiergames.com/games/wyrmspan/dragon-academy/ (comments)
+
+The text is © Stonemaier Games and the individual commenters. It is not
+openly licensed. It is kept here only as the cited source for the rulings, so
+each ruling can be checked against the words it rests on; every ruling links
+back to the original comment. The rulings themselves are short summaries
+written for this site.
+
 The app reads only `src/assets/rulings.json`. Nothing here runs during the
 site build.
 

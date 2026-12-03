@@ -119,6 +119,14 @@
     {
      "id": 234,
      "name": "Cave card 52"
+    },
+    {
+     "id": 235,
+     "name": "Cave card 53"
+    },
+    {
+     "id": 236,
+     "name": "Cave card 54"
     }
    ],
    "text": "The dragon may go into any excavated space it can use, not only the cave where this card was placed.",
@@ -1117,10 +1125,6 @@
     {
      "id": 43,
      "name": "Tawny Northern Drake"
-    },
-    {
-     "id": 116,
-     "name": "Antediluvian Basilisk"
     }
    ],
    "text": "Count only your own markers, and only those on end-game scoring spaces of the Dragon Guild.",
@@ -1144,6 +1148,54 @@
     }
    ],
    "confidence": "high"
+  },
+  {
+   "id": "c-basilisk-own-markers",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 116,
+     "name": "Antediluvian Basilisk"
+    }
+   ],
+   "text": "Count only your own markers on the Dragon Guild, not other players'.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-14/#comment-78846",
+     "comment": 78846,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-08-10",
+     "quote": "This part of scoring is referring only to your markers on the dragon guild",
+     "question": 78804
+    }
+   ],
+   "confidence": "high",
+   "note": "The question named cards #44 and #117 and asked whether to count only your markers or everyone's."
+  },
+  {
+   "id": "c-basilisk-endgame-spaces",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 116,
+     "name": "Antediluvian Basilisk"
+    }
+   ],
+   "text": "Count only your markers on end-game scoring spaces of the Dragon Guild.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-14/#comment-78846",
+     "comment": 78846,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-08-10",
+     "quote": "This part of scoring is referring only to your markers on the dragon guild that are on end-game scoring spaces.",
+     "question": 78804
+    }
+   ],
+   "confidence": "medium",
+   "reason": "The answer is worded about end-game scoring, but this card tucks cards at round end and does not score, so it is unclear whether the end-game-spaces limit applies to it."
   },
   {
    "id": "c-guarding-horned",

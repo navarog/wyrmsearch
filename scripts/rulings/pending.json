@@ -58,6 +58,22 @@
   ]
  },
  {
+  "id": "c-basilisk-endgame-spaces",
+  "scope": "card",
+  "cards": [
+   {
+    "id": 116,
+    "name": "Antediluvian Basilisk"
+   }
+  ],
+  "confidence": "medium",
+  "reason": "The answer is worded about end-game scoring, but this card tucks cards at round end and does not score, so it is unclear whether the end-game-spaces limit applies to it.",
+  "text": "Count only your markers on end-game scoring spaces of the Dragon Guild.",
+  "sources": [
+   "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-14/#comment-78846"
+  ]
+ },
+ {
   "id": "c-blue-keeper",
   "scope": "card",
   "cards": [

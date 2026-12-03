@@ -561,18 +561,13 @@
  ],
  "116": [
   {
-   "id": "c-guild-markers",
-   "text": "Count only your own markers, and only those on end-game scoring spaces of the Dragon Guild.",
+   "id": "c-basilisk-own-markers",
+   "text": "Count only your own markers on the Dragon Guild, not other players'.",
    "sources": [
     {
      "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-14/#comment-78846",
      "author": "Jamey Stegmaier",
      "date": "2024-08-10"
-    },
-    {
-     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/",
-     "author": "Stonemaier Games, Rules & FAQ page",
-     "date": null
     }
    ]
   }
@@ -951,6 +946,17 @@
    ]
   },
   {
+   "id": "c-discount-any-space",
+   "text": "The dragon may go into any excavated space it can use, not only the cave where this card was placed.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-3/#comment-66965",
+     "author": "Jamey Stegmaier",
+     "date": "2024-02-09"
+    }
+   ]
+  },
+  {
    "id": "c-discount-meaning",
    "text": "The discount takes 1 item off the dragon's printed cost; it does not mean you pay only 1. It cannot remove a coin, because coins are not resources.",
    "sources": [
@@ -1002,6 +1008,17 @@
      "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-19/#comment-130940",
      "author": "Jamey Stegmaier",
      "date": "2025-08-10"
+    }
+   ]
+  },
+  {
+   "id": "c-discount-any-space",
+   "text": "The dragon may go into any excavated space it can use, not only the cave where this card was placed.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-3/#comment-66965",
+     "author": "Jamey Stegmaier",
+     "date": "2024-02-09"
     }
    ]
   },
