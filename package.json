@@ -2,6 +2,7 @@
   "name": "wyrmsearch",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "homepage": "wyrmsearch",
   "dependencies": {
     "@emotion/react": "^11.11.4",
@@ -23,6 +24,7 @@
     "build": "craco build",
     "start-prod": "PUBLIC_URL=/ craco build && serve -s build",
     "test": "react-scripts test",
+    "test:data": "node --test \"test/*.test.mjs\"",
     "eject": "react-scripts eject"
   },
   "eslintConfig": {
