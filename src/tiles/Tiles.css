@@ -1,0 +1,217 @@
+/* Guild and objective tiles, drawn from text and the existing icons */
+
+.card-slot.slot-guild {
+  grid-column: span 2;
+  /* Guild tiles differ in height: line up their tops, not their bottoms */
+  align-self: start;
+}
+
+.guild-tile,
+.objective-tile {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid black;
+  border-radius: 2cqw;
+  color: #2b2523;
+  background-color: #f7f3ea;
+  text-align: left;
+
+  .text-icon {
+    height: 1.15em;
+    margin-bottom: -0.15em;
+  }
+
+  .text-icon + .text-icon {
+    margin-left: 0.1em;
+  }
+
+  .vp-span {
+    font-weight: 600;
+    padding-left: 0.4em;
+    padding-right: 0.4em;
+    white-space: nowrap;
+    position: relative;
+  }
+
+  .vp-span .text-icon {
+    width: 1.35em;
+    height: 1.35em;
+    position: absolute;
+    top: 42%;
+    left: 48%;
+    transform: translate(-45%, -50%);
+  }
+
+  .expansion-indicator {
+    font-size: max(10px, 2.6cqw);
+    padding: 0.5em 0.7em;
+    border-top-right-radius: 0.6em;
+  }
+
+  .tile-source {
+    font-size: max(10px, 2.6cqw);
+    color: #6b625d;
+    text-align: right;
+    padding: 0 3cqw 1.5cqw 8cqw;
+  }
+}
+
+.guild-tile {
+  --guild: #8a9bb0;
+  display: flex;
+  flex-direction: column;
+  background-color: #fbf9f4;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--guild) 22%, white), #fbf9f4 40%);
+
+  .tile-header {
+    display: flex;
+    align-items: center;
+    background-color: var(--guild);
+    padding: 1.5cqw 3cqw;
+    gap: 3cqw;
+  }
+
+  .tile-players {
+    font-style: italic;
+    font-size: max(11px, 3cqw);
+    white-space: nowrap;
+  }
+
+  .tile-name {
+    font-family: "Amarante", serif;
+    font-weight: 400;
+    font-size: max(16px, 5.4cqw);
+    margin: 0;
+    flex: 1;
+    text-align: center;
+    padding-right: 10cqw;
+  }
+
+  .tile-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6cqw;
+    padding: 2.5cqw 3cqw;
+    font-size: max(12px, 3.6cqw);
+    line-height: 1.2;
+  }
+
+  .tile-row {
+    display: flex;
+    align-items: center;
+    gap: 2.5cqw;
+  }
+
+  .tile-spaces {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1cqw;
+    flex: 0 0 18cqw;
+  }
+
+  .tile-space {
+    display: inline-block;
+    width: 4.8cqw;
+    height: 4.8cqw;
+    border: 1.5px solid #6b625d;
+    background-color: #ffffffaa;
+    box-sizing: border-box;
+  }
+
+  .tile-space.wide {
+    width: 26cqw;
+  }
+
+  .tile-text {
+    flex: 1;
+  }
+
+  .tile-end-game {
+    background-color: var(--guild);
+    background-color: color-mix(in srgb, var(--guild) 45%, white);
+    padding: 2cqw 3cqw;
+    font-size: max(12px, 3.4cqw);
+    margin-top: auto;
+  }
+
+  .tile-end-game-label {
+    margin-bottom: 1cqw;
+  }
+
+  .tile-end-game-spaces {
+    display: flex;
+    gap: 3cqw;
+    align-items: flex-start;
+  }
+
+  .tile-end-game-space {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.4cqw;
+  }
+
+  .tile-note {
+    margin-top: 1.6cqw;
+  }
+}
+
+.guild-seafarers { --guild: #9fb6cf; }
+.guild-highlands { --guild: #d8c07f; }
+.guild-plains { --guild: #eeb7ad; }
+.guild-rainforest { --guild: #8fbcb3; }
+.guild-merchants { --guild: #b9b0d6; }
+.guild-kings { --guild: #ee9e8c; }
+.guild-gamblers { --guild: #a9d3dc; }
+.guild-veterinary { --guild: #d5b3c8; }
+
+.objective-tile {
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 1 / 1;
+  width: 90%;
+  border-color: #8c9a96;
+  background:
+    linear-gradient(135deg, #c9d6d2 0 9%, transparent 9% 91%, #c9d6d2 91%),
+    #f7f3ea;
+
+  .tile-kind {
+    font-family: "Amarante", serif;
+    font-size: max(12px, 7cqw);
+    color: #6b7d78;
+    padding: 4cqw 6cqw 0;
+  }
+
+  .objective-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 0 8cqw;
+  }
+
+  .objective-name {
+    font-size: max(14px, 9cqw);
+    line-height: 1.1;
+    font-weight: 600;
+  }
+
+  .objective-note {
+    font-size: max(11px, 6cqw);
+    margin-top: 2cqw;
+  }
+
+  .tile-source {
+    padding: 0 9cqw 3cqw 12cqw;
+  }
+
+  .objective-automa {
+    text-align: center;
+    font-size: max(11px, 6cqw);
+    padding-bottom: 2cqw;
+  }
+}

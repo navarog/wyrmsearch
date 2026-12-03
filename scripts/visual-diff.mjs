@@ -19,7 +19,8 @@ const MAX_HEIGHT = 3000; // long pages are cut here, so the report stays light
 
 // The fixed list of views, in a fixed order. Each one starts from a fresh
 // page at the site's base path; `steps` brings it into the state to capture.
-const searchBox = (page) => page.getByRole("textbox", { name: "Search the dragon and cave cards" });
+// Matches the label before and after it named the tiles
+const searchBox = (page) => page.getByRole("textbox", { name: /^Search the / });
 const VIEWS = [
   { name: "home-desktop", viewport: DESKTOP },
   { name: "home-phone", viewport: PHONE },
