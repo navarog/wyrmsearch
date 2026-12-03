@@ -62,10 +62,10 @@ test("a guess is never an entry the filters remove", async ({ page }) => {
 });
 
 test("a text whose matches the filters remove is not a typo", async ({ page }) => {
-  // "loyal" finds Loyal Feydragon, which is Helpful. With Helpful off the list
-  // is empty, and Royal Wyvern, one letter away, is not offered.
-  await page.goto("./?q=loyal&personality=shy,playful,aggressive");
-  await expect(searchBox(page)).toHaveValue("loyal");
+  // "both" is in the text of two Aggressive dragons. With Aggressive off the
+  // list is empty, and the mothdragons, one letter from "moth", are not offered.
+  await page.goto("./?q=both&personality=shy,playful,helpful");
+  await expect(searchBox(page)).toHaveValue("both");
   await expect(typeCounter(page, "Dragon Cards")).toHaveText("0");
   await expect(slots(page)).toHaveCount(0);
   await expect(note(page)).toHaveCount(0);
