@@ -45,3 +45,9 @@ The `handleSearch` reducer in Search.jsx:
 - Cards are rendered based on type using polymorphic pattern in Card.jsx
 - Text rendering supports icon replacement and personality highlighting
 - Infinite scroll manages display performance for large card sets
+
+### Rulings
+- `scripts/rulings/` holds Stonemaier's public answers (comment threads and FAQ) and `rulings.json`, the hand-written rulings; see its README.md
+- `node scripts/rulings/build.mjs` writes `src/assets/rulings.json` (high-confidence card rulings only, keyed by card id) and `scripts/rulings/pending.json`
+- `npm run test:data` checks card ids, source links, quotes and that nothing pending is shown
+- `src/rulings/` renders the gavel marker, the rulings dialog and the "Has rulings" switch; App.js applies that filter after the search, so Search.jsx is untouched

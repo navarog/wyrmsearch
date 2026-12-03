@@ -23,16 +23,21 @@
     "build": "craco build",
     "start-prod": "PUBLIC_URL=/ craco build && serve -s build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject",
-    "test:data": "node --test test/*.test.mjs",
+    "test:data": "node --test \"test/**/*.test.mjs\"",
     "test:e2e": "playwright test",
-    "visual:diff": "node scripts/visual-diff.mjs"
+    "visual:diff": "node scripts/visual-diff.mjs",
+    "eject": "react-scripts eject"
   },
   "eslintConfig": {
     "extends": [
       "react-app",
       "react-app/jest"
     ]
+  },
+  "jest": {
+    "moduleNameMapper": {
+      "^@/(.*)$": "<rootDir>/src/$1"
+    }
   },
   "browserslist": {
     "production": [

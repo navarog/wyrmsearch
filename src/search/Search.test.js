@@ -1,0 +1,101 @@
+import cards from "../assets/cards.json";
+import { handleSearch } from "./Search";
+
+const allCardsById = Object.fromEntries(cards.map((card) => [card.id, card]));
+const initialState = {
+  allCards: cards,
+  allCardsById,
+  filteredCardIds: cards.map((card) => card.id),
+};
+
+const defaultQuery = {
+  text: "",
+  type: { Dragon: true, Cave: true },
+  personality: { Shy: true, Playful: true, Helpful: true, Aggressive: true },
+  expansion: { base: true, academy: true },
+  size: { Hatchling: true, Fledgling: true, Small: true, Medium: true, Large: true },
+  resource: {
+    Egg: true, Milk: true, Meat: true, Gold: true, Crystal: true, Coin: true,
+    NoResourceCost: true, IgnoreCost: true,
+  },
+  abilityType: { Adventurer: true, WhenPlayed: true, OncePerRound: true, EndGame: true },
+  cave: { "Crimson Cavern": false, "Golden Grotto": false, "Amethyst Abyss": false },
+  sortBy: "number",
+  sortOrder: "asc",
+};
+
+const search = (overrides) =>
+  handleSearch(initialState, { ...defaultQuery, ...overrides }).filteredCardIds.map(
+    (id) => allCardsById[id]
+  );
+
+const dragonCount = cards.filter((card) => card.type === "Dragon").length;
+const caveCount = cards.filter((card) => card.type === "Cave").length;
+
+describe("sorting by name", () => {
+  test("does not fail on cave cards, which have no name", () => {
+    expect(() => search({ sortBy: "name" })).not.toThrow();
+  });
+
+  test("lists named cards alphabetically, then the nameless caves by number", () => {
+    const result = search({ sortBy: "name" });
+    expect(result).toHaveLength(dragonCount + caveCount);
+    const names = result.slice(0, dragonCount).map((card) => card.name);
+    expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
+    const caves = result.slice(dragonCount);
+    expect(caves.every((card) => card.type === "Cave")).toBe(true);
+    const caveSortIds = caves.map((card) => card.sort_id);
+    expect(caveSortIds).toEqual([...caveSortIds].sort((a, b) => a - b));
+  });
+});
+
+describe("sorting by name, descending", () => {
+  test("lists named cards Z to A, then the nameless caves by number", () => {
+    const result = search({ sortBy: "name", sortOrder: "desc" });
+    expect(result).toHaveLength(dragonCount + caveCount);
+    const names = result.slice(0, dragonCount).map((card) => card.name);
+    expect(names).toEqual([...names].sort((a, b) => b.localeCompare(a)));
+    const caves = result.slice(dragonCount);
+    expect(caves.every((card) => card.type === "Cave")).toBe(true);
+    const caveSortIds = caves.map((card) => card.sort_id);
+    expect(caveSortIds).toEqual([...caveSortIds].sort((a, b) => a - b));
+  });
+});
+
+describe("ability filter", () => {
+  const countTypes = (result) => ({
+    Dragon: result.filter((card) => card.type === "Dragon").length,
+    Cave: result.filter((card) => card.type === "Cave").length,
+  });
+
+  test("turning one ability type off hides the dragons with it", () => {
+    const whenPlayed = cards.filter(
+      (card) => card.type === "Dragon" && card.abilityType.includes("WhenPlayed")
+    ).length;
+    const result = search({ abilityType: { ...defaultQuery.abilityType, WhenPlayed: false } });
+    expect(countTypes(result)).toEqual({ Dragon: dragonCount - whenPlayed, Cave: caveCount });
+  });
+
+  test("clearing all ability types hides all dragons but keeps the caves", () => {
+    const none = { Adventurer: false, WhenPlayed: false, OncePerRound: false, EndGame: false };
+    expect(countTypes(search({ abilityType: none }))).toEqual({ Dragon: 0, Cave: caveCount });
+  });
+});
+
+describe("resource filter", () => {
+  const caves = (result) => result.filter((card) => card.type === "Cave").length;
+  const noResources = Object.fromEntries(
+    Object.keys(defaultQuery.resource).map((key) => [key, false])
+  );
+
+  test("turning off 'no resource cost' keeps the caves", () => {
+    const result = search({ resource: { ...defaultQuery.resource, NoResourceCost: false } });
+    expect(caves(result)).toBe(caveCount);
+    expect(result.filter((card) => card.type === "Dragon")).toHaveLength(dragonCount - 9);
+  });
+
+  test("clearing all resources hides all dragons but keeps the caves", () => {
+    const result = search({ resource: noResources });
+    expect(result).toHaveLength(caveCount);
+  });
+});

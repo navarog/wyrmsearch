@@ -4,6 +4,8 @@ import "./App.css";
 import cards from "./assets/cards.json";
 import Card from "./card/Card";
 import Search, { handleSearch } from "./search/Search";
+import { RulingsBadge, RulingsFilter } from "./rulings/Rulings";
+import { hasRulings } from "./rulings/rulings";
 
 const DISPLAYED_CARDS_INCREMENT = 30;
 
@@ -26,9 +28,20 @@ function App() {
     DISPLAYED_CARDS_INCREMENT
   );
 
+  const [onlyWithRulings, setOnlyWithRulings] = useState(false);
+
+  const idsWithRulings = useMemo(
+    () => cardState.filteredCardIds.filter(hasRulings),
+    [cardState.filteredCardIds]
+  );
+
+  const shownCardIds = onlyWithRulings
+    ? idsWithRulings
+    : cardState.filteredCardIds;
+
   const displayedCardIds = useMemo(
-    () => cardState.filteredCardIds.slice(0, displayedCardsCount),
-    [cardState.filteredCardIds, displayedCardsCount]
+    () => shownCardIds.slice(0, displayedCardsCount),
+    [shownCardIds, displayedCardsCount]
   );
 
   function displayMoreCards() {
@@ -38,14 +51,22 @@ function App() {
   return (
     <div className="App">
       <Search cardState={cardState} triggerSearch={triggerSearch} />
+      <RulingsFilter
+        checked={onlyWithRulings}
+        onChange={setOnlyWithRulings}
+        count={idsWithRulings.length}
+      />
       <InfiniteScroll
         dataLength={displayedCardIds.length}
         next={displayMoreCards}
-        hasMore={displayedCardIds.length < cardState.filteredCardIds.length}
+        hasMore={displayedCardIds.length < shownCardIds.length}
       >
         <div className="cards-container">
           {displayedCardIds.map((id) => (
-            <Card key={id} data={cardState.allCardsById[id]} />
+            <div className="card-slot" key={id}>
+              <Card data={cardState.allCardsById[id]} />
+              <RulingsBadge card={cardState.allCardsById[id]} />
+            </div>
           ))}
         </div>
       </InfiniteScroll>
