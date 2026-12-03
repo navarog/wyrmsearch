@@ -2,7 +2,7 @@
 // bar: a reload keeps it, a copied link shows the same list, and Back and
 // Forward step through the changes. Runs at 1280x800 and 390x844.
 import { readFileSync } from "node:fs";
-import { test, expect, expectHealthyPage, ANALYTICS } from "./fixtures.mjs";
+import { test, expect, expectHealthyPage, ANALYTICS, openFilters } from "./fixtures.mjs";
 
 // The personality is drawn as part of the card's background, so the test
 // looks it up by the card's name.
@@ -21,8 +21,6 @@ const typeCounter = (page, name) =>
   page.locator(".search-count").filter({ has: page.getByRole("img", { name }) });
 const personality = (page, name) =>
   page.locator(".search-details").getByRole("img", { name, exact: true });
-const openPanel = (page) =>
-  page.locator("#panel1-header").getByTestId("ExpandMoreIcon").click();
 const sortButton = (page, name) => page.getByRole("button", { name, exact: true });
 const rulingsSwitch = (page) => page.getByRole("checkbox", { name: /^Has rulings/ });
 const params = (page) => Object.fromEntries(new URL(page.url()).searchParams);
@@ -39,7 +37,7 @@ async function filterAndSort(page) {
   await typeCounter(page, "Cave Cards").click();
   await typeCounter(page, "Guild Tiles").click();
   await typeCounter(page, "Objective Tiles").click();
-  await openPanel(page);
+  await openFilters(page);
   for (const name of ["Playful", "Helpful", "Aggressive"])
     await personality(page, name).click();
   await sortButton(page, "Victory Points").click();
@@ -86,7 +84,7 @@ test.describe("changing the view on the page", () => {
     expect(params(page)).toEqual(FILTERED);
     expect(await shownList(page)).toEqual(before);
     await expect(typeCounter(page, "Cave Cards")).toHaveClass(/disabled/);
-    await openPanel(page);
+    await openFilters(page);
     await expect(personality(page, "Shy")).not.toHaveClass(/disabled/);
     await expect(personality(page, "Playful")).toHaveClass(/disabled/);
     await expect(sortButton(page, "Victory Points")).toHaveClass(/active/);
@@ -119,7 +117,7 @@ test.describe("changing the view on the page", () => {
     await typeCounter(page, "Dragon Cards").click();
     await expect(page.locator(".dragon-card")).toHaveCount(0);
     const cavesOnly = await shownList(page);
-    await openPanel(page);
+    await openFilters(page);
     await sortButton(page, "Name").click();
     expect(params(page)).toEqual({ kind: "cave,guild,objective", sort: "name" });
     // As it reads in the address bar.
