@@ -7,6 +7,7 @@ import Search, { handleSearch } from "./search/Search";
 import { RulingsBadge, RulingsFilter } from "./rulings/Rulings";
 import { hasRulings } from "./rulings/rulings";
 import Footer, { SiteNote } from "./footer/Footer";
+import ConsentBanner from "./consent/ConsentBanner";
 
 const DISPLAYED_CARDS_INCREMENT = 30;
 
@@ -54,6 +55,7 @@ function App() {
   return (
     <div className="App">
       <Search cardState={cardState} triggerSearch={triggerSearch} />
+      <ConsentBanner site="wyrmsearch" measurementId="G-5EJT56YFB4" />
       <div className="page-bar page-edge">
         <SiteNote site="wyrmsearch" />
         <RulingsFilter
