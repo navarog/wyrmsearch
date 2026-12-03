@@ -1,7 +1,7 @@
 import React, { useReducer, useState, useMemo } from "react";
 import InfiniteScroll from "react-infinite-scroll-component";
 import "./App.css";
-import cards from "./assets/cards.json";
+import { entries } from "./tiles/tiles";
 import Card from "./card/Card";
 import Search, { handleSearch } from "./search/Search";
 import { RulingsBadge, RulingsFilter } from "./rulings/Rulings";
@@ -12,16 +12,16 @@ const DISPLAYED_CARDS_INCREMENT = 30;
 function App() {
   const allCardsById = useMemo(() => {
     const lookup = {};
-    cards.forEach(card => {
+    entries.forEach(card => {
       lookup[card.id] = card;
     });
     return lookup;
   }, []);
 
   const [cardState, triggerSearch] = useReducer(handleSearch, {
-    allCards: cards,
+    allCards: entries,
     allCardsById: allCardsById,
-    filteredCardIds: cards.map((card) => card.id),
+    filteredCardIds: entries.map((card) => card.id),
   });
 
   const [displayedCardsCount, setDisplayedCardsCount] = useState(
@@ -63,7 +63,10 @@ function App() {
       >
         <div className="cards-container">
           {displayedCardIds.map((id) => (
-            <div className="card-slot" key={id}>
+            <div
+              className={`card-slot slot-${cardState.allCardsById[id].type.toLowerCase()}`}
+              key={id}
+            >
               <Card data={cardState.allCardsById[id]} />
               <RulingsBadge card={cardState.allCardsById[id]} />
             </div>

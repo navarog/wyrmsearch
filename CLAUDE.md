@@ -6,6 +6,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - **Start development server**: `npm start` - Runs the app at http://localhost:3000 with hot reload
 - **Run tests**: `npm test` - Launches Jest test runner in interactive watch mode  
+- **Card data tests**: `npm run test:data` - Node's built-in runner on every `test/**/*.test.mjs`; `test/data-contract.test.mjs` checks `cards.json` fields, ids, icon files, unused assets and publisher card counts
+- **Browser smoke tests**: `npm run build && npm run test:e2e` - Playwright against the production build served under `/wyrmsearch/` at desktop and phone sizes; analytics are blocked
+- **Visual diff**: `npm run visual:diff -- --base <base build> --head build` - HTML report of changed pixels per view; reports only, see README "Testing"
+- **Card id snapshot**: `test/fixtures/card-ids.json` maps id to card; after an intended change run `UPDATE_CARD_IDS=1 npm run test:data`
 - **Build for production**: `npm run build` - Creates optimized production build in `build/` folder
 - **Start production build**: `npm run start-prod` - Builds and serves the production version locally
 
@@ -47,3 +51,10 @@ The `handleSearch` reducer in Search.jsx:
 - `node scripts/rulings/build.mjs` writes `src/assets/rulings.json` (high-confidence card rulings only, keyed by card id) and `scripts/rulings/pending.json`
 - `npm run test:data` checks card ids, source links, quotes and that nothing pending is shown
 - `src/rulings/` renders the gavel marker, the rulings dialog and the "Has rulings" switch; App.js applies that filter after the search, so Search.jsx is untouched
+
+### Guild and objective tiles
+- `src/assets/tiles.json` is hand-written from the publisher's rulebooks: the 4-5 player side of 8 guild tiles and 11 objective faces, each with its source document and page. Tiles the rulebooks do not show in full (the Guild of Magicians, every 2-3 player side, the other objective faces) are left out on purpose
+- Icons in the text use the same `[Icon]`, `[VP-n]` and `*bold*` syntax as the cards
+- `src/tiles/tiles.js` joins cards and tiles into `entries` (tiles sort after the cards); App.js and Search.jsx list and index `entries`, so tiles are found by the text search and have their own type toggles
+- Tile ids are strings (`guild-…`, `objective-…`), so they never collide with card ids; `cards.json` is unchanged, and the page description still counts cards only
+- `test/tiles.test.mjs` checks counts per box, ids, sources and icon tokens

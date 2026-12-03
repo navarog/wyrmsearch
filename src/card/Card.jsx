@@ -1,6 +1,8 @@
 import React from "react";
 import DragonCard from "./DragonCard";
 import CaveCard from "./CaveCard";
+import GuildTile from "../tiles/GuildTile";
+import ObjectiveTile from "../tiles/ObjectiveTile";
 import VP from "../assets/icons/VP.svg";
 import Adventurer from "../assets/icons/Adventurer.svg";
 import Book from "../assets/icons/Book.svg";
@@ -147,6 +149,14 @@ const Card = ({ data }) => {
 
   if (data.type === "Cave") {
     return CaveCard({ data });
+  }
+
+  if (data.type === "Guild") {
+    return GuildTile({ data });
+  }
+
+  if (data.type === "Objective") {
+    return ObjectiveTile({ data });
   }
 };
 

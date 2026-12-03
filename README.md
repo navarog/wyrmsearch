@@ -46,6 +46,56 @@ Instead, it will copy all the configuration files and the transitive dependencie
 
 You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
 
+## Testing
+
+There are three kinds of checks. None of them changes the app.
+
+**Card data** (`test/`, Node's built-in test runner, no browser):
+
+```sh
+npm run test:data
+```
+
+This runs every `test/**/*.test.mjs` file. `test/data-contract.test.mjs`
+checks `src/assets/cards.json` against what the app reads: required fields and allowed values, unique ids, an icon file for every `[Icon]` in card text, no unused image files, and card counts against the publisher's component lists.
+`test/fixtures/card-ids.json` records which card each id means. If a change
+to an existing id is intended (a corrected name, say), update it with
+`UPDATE_CARD_IDS=1 npm run test:data` and commit the file. Adding cards needs
+no update. Known data problems are listed at the top of
+`test/data-contract.test.mjs`; delete an entry once the card is fixed.
+`test/tiles.test.mjs` checks the guild and objective tiles in
+`src/assets/tiles.json`, which are not cards and stay out of the data contract.
+
+**Browser smoke tests** (`e2e/`, Playwright) against the production build,
+served locally under `/wyrmsearch/`, at 1280×800 and 390×844:
+
+```sh
+npx playwright install chromium   # once; on a fresh Linux machine add --with-deps
+npm run build
+npm run test:e2e
+```
+
+They block Google Analytics, so a test run never sends a hit, and fail on
+console errors or broken requests for the site's own files.
+
+**Visual comparison** of two builds, for example `master` and your branch.
+It takes the same screenshots of both, then writes
+`visual-diff-report/index.html` with the images side by side and the share
+of changed pixels per view. It only reports; it does not fail. It compares
+pixel by pixel without lining content up, so a small shift high on the page
+(a taller header, say) marks everything below it as changed; the side-by-side
+images show the cause. Now and then the dotted dividers on hatchling cards
+come out slightly different between two runs of the same build (seen once in
+twelve runs); a thin dotted red line there is not a real change.
+
+```sh
+git worktree add ../wyrmsearch-base master
+(cd ../wyrmsearch-base && npm ci && npm run build)
+npm run build
+npm run visual:diff -- --base ../wyrmsearch-base/build --head build
+git worktree remove ../wyrmsearch-base
+```
+
 ## Learn More
 
 You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
