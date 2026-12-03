@@ -50,7 +50,13 @@ The `handleSearch` reducer in Search.jsx:
 - `scripts/rulings/` holds Stonemaier's public answers (comment threads and FAQ) and `rulings.json`, the hand-written rulings; see its README.md
 - `node scripts/rulings/build.mjs` writes `src/assets/rulings.json` (high-confidence card rulings only, keyed by card id) and `scripts/rulings/pending.json`
 - `npm run test:data` checks card ids, source links, quotes and that nothing pending is shown
-- `src/rulings/` renders the gavel marker, the rulings dialog and the "Has rulings" switch; App.js applies that filter after the search, so Search.jsx is untouched
+- `src/rulings/` renders the gavel marker, the rulings dialog and the "Has rulings" switch; App.js applies that filter after the search; the switch's state is part of the view kept in the address (`rulings=on`), and Back or Forward closes an open rulings dialog
+
+### View in the address
+- The search text, every filter of the panel, the sorting, the kinds the counters switch and "Has rulings" are kept in the query string, so a link shows the same list and a reload keeps it; e.g. `?q=cache&kind=dragon&personality=shy&cave=golden&sort=vp&order=desc&rulings=on`
+- `src/search/address.mjs` writes and reads it (pure functions, tested by `test/address.test.mjs`); default values are left out and unknown or broken parameters are ignored. A new filter needs an entry in its `GROUPS`
+- `src/search/useViewInAddress.js` keeps the view in App and syncs the address: each filter, sorting or switch change is a Back step; typing a search is one step (the first letter adds an entry, the rest replace it). App passes `query` and `setQuery` to Search
+- The same approach as finsearch's `src/search/filters.mjs`; `e2e/address.spec.mjs` covers reload, a copied link, Back and Forward
 
 ### Guild and objective tiles
 - `src/assets/tiles.json` is hand-written from the publisher's rulebooks: the 4-5 player side of 8 guild tiles and 11 objective faces, each with its source document and page. Tiles the rulebooks do not show in full (the Guild of Magicians, every 2-3 player side, the other objective faces) are left out on purpose

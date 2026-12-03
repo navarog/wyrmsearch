@@ -11,7 +11,7 @@ import {
   createTheme,
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./Rulings.css";
 import { rulingsFor } from "./rulings";
 
@@ -69,6 +69,14 @@ export function RulingsDialog({ card, open, onClose }) {
 
 export function RulingsBadge({ card }) {
   const [open, setOpen] = useState(false);
+  // Back and Forward change the list (the view is kept in the address); close
+  // the dialog then, so it never stays open over a list that changed under it.
+  useEffect(() => {
+    if (!open) return undefined;
+    const close = () => setOpen(false);
+    window.addEventListener("popstate", close);
+    return () => window.removeEventListener("popstate", close);
+  }, [open]);
   const count = rulingsFor(card.id).length;
   if (count === 0) {
     return null;
