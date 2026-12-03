@@ -75,7 +75,9 @@ It takes the same screenshots of both, then writes
 of changed pixels per view. It only reports; it does not fail. It compares
 pixel by pixel without lining content up, so a small shift high on the page
 (a taller header, say) marks everything below it as changed; the side-by-side
-images show the cause.
+images show the cause. Now and then the dotted dividers on hatchling cards
+come out slightly different between two runs of the same build (seen once in
+twelve runs); a thin dotted red line there is not a real change.
 
 ```sh
 git worktree add ../wyrmsearch-base master
