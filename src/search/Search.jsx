@@ -153,7 +153,10 @@ export function handleSearch(state, query) {
           if (cardA.name || cardB.name) return cardA.name ? -1 : 1;
           return cardA.sort_id - cardB.sort_id;
         }
-        comparison = cardA.name.localeCompare(cardB.name);
+        // Objective names can hold icons, e.g. "[Egg] on your player mat"
+        comparison = cardA.name
+          .replace(/[[\]]/g, "")
+          .localeCompare(cardB.name.replace(/[[\]]/g, ""));
         break;
       case "vp":
         comparison = (cardA.VP || 0) - (cardB.VP || 0);

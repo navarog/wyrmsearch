@@ -140,3 +140,14 @@ describe("guild and objective tiles", () => {
     expect(() => handleSearch(initialState, { ...defaultQuery, text: "tithe" })).not.toThrow();
   });
 });
+
+test("an objective named with an icon sorts by the icon's name", () => {
+  const { entries } = require("../tiles/tiles");
+  const byId = Object.fromEntries(entries.map((e) => [e.id, e]));
+  const ids = handleSearch(
+    { allCards: entries, allCardsById: byId, filteredCardIds: [] },
+    { ...defaultQuery, type: { Dragon: false, Cave: false, Guild: false, Objective: true }, sortBy: "name" }
+  ).filteredCardIds;
+  expect(ids[0]).toBe("objective-cached-resources");
+  expect(ids.indexOf("objective-eggs")).toBe(ids.indexOf("objective-printed-4-vp") + 1);
+});
