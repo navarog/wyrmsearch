@@ -10,6 +10,19 @@
   font-style: normal;
 }
 
+/* Amarante by Sorkin Type, SIL Open Font License 1.1 (Amarante-OFL.txt), for card names, tile
+   names and the counters. The Latin subset from @fontsource/amarante, the same file Google Fonts
+   served before; source and checksum in src/assets/fonts/README.md. */
+@font-face {
+  font-family: "Amarante";
+  src: url("assets/fonts/Amarante-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 body {
   margin: 0;
   font-family: "Barlow Condensed", Helvetica, sans-serif;
