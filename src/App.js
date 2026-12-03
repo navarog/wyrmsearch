@@ -8,6 +8,7 @@ import useViewInAddress from "./search/useViewInAddress";
 import { RulingsBadge, RulingsFilter } from "./rulings/Rulings";
 import { hasRulings } from "./rulings/rulings";
 import Footer, { SiteNote } from "./footer/Footer";
+import ConsentBanner from "./consent/ConsentBanner";
 
 const DISPLAYED_CARDS_INCREMENT = 30;
 
@@ -64,6 +65,7 @@ function App() {
         query={query}
         setQuery={setQuery}
       />
+      <ConsentBanner site="wyrmsearch" measurementId="G-5EJT56YFB4" />
       <div className="page-bar page-edge">
         <SiteNote site="wyrmsearch" />
         <RulingsFilter
