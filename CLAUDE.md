@@ -29,6 +29,10 @@ WyrmSearch is a React-based card search application for dragon and cave cards. T
 - **react-infinite-scroll-component**: Handles paginated card display
 - **Custom text rendering**: Supports markdown-like syntax in card text ([icons], *bold*, VP tokens)
 
+### Fonts
+- Barlow Condensed (all text) and Amarante (dragon names, tile names, counters) are WOFF2 files in `src/assets/fonts/`, declared with `@font-face` in `src/index.css` and served from the site; nothing is loaded from Google Fonts
+- `src/assets/fonts/README.md` lists each file with designer, licence, source, package and SHA-256; `test/fonts.test.mjs` checks that table and fails on any stylesheet, `@import`, `@font-face` or font preconnect pointing at another host; `e2e/fonts.spec.mjs` checks that a visit asks no other host
+
 ### Data Model
 Cards are loaded from `src/assets/cards.json` with fields including:
 - Basic: id, name, number, type (Dragon/Cave)
