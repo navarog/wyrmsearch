@@ -56,6 +56,8 @@ to an existing id is intended (a corrected name, say), update it with
 `UPDATE_CARD_IDS=1 npm run test:data` and commit the file. Adding cards needs
 no update. Known data problems are listed at the top of
 `test/data-contract.test.mjs`; delete an entry once the card is fixed.
+`test/tiles.test.mjs` checks the guild and objective tiles in
+`src/assets/tiles.json`, which are not cards and stay out of the data contract.
 
 **The footer and the sister sites.** `src/footer/sites.json` lists the four
 card searches (Wingspan, Wyrmspan, Finspan, Expeditions) with their
