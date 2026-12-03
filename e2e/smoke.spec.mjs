@@ -62,9 +62,10 @@ test("the expansion filter narrows the list to Dragon Academy", async ({ page })
     "Dragon Academy (113)" // 105 cards + 4 guilds + 4 objectives
   );
   await expect(cards(page)).toHaveCount(30);
-  // Every card shown carries the "DA" expansion marker.
-  const markers = await cards(page).locator(".expansion-indicator").allTextContents();
-  expect(markers).toEqual(Array(30).fill("DA"));
+  // Every card shown carries the "DA" expansion marker. (The count and the
+  // Dragon Academy button read the same before the click takes effect, so
+  // the markers themselves are waited for.)
+  await expect(cards(page).locator(".expansion-indicator")).toHaveText(Array(30).fill("DA"));
   expectHealthyPage(page);
 });
 
