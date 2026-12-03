@@ -23,6 +23,7 @@
     "build": "craco build",
     "start-prod": "PUBLIC_URL=/ craco build && serve -s build",
     "test": "react-scripts test",
+    "test:data": "node --test \"test/**/*.test.mjs\"",
     "eject": "react-scripts eject"
   },
   "eslintConfig": {
