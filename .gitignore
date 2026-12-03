@@ -24,3 +24,8 @@ yarn-error.log*
 
 # python
 venv/
+
+# browser tests
+/test-results
+/playwright-report
+/visual-diff-report
