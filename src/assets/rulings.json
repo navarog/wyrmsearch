@@ -1,0 +1,1351 @@
+{
+ "1": [
+  {
+   "id": "c-genial-any-tuck",
+   "text": "The egg for each tuck comes on any tuck here, also from other abilities; only the first line needs the adventurer.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-27/#comment-122257",
+     "author": "Jamey Stegmaier",
+     "date": "2025-04-25"
+    }
+   ]
+  },
+  {
+   "id": "c-third-once",
+   "text": "The bonus for the 3rd card comes once per game, not for every 3rd card.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-12/#comment-69623",
+     "author": "Jamey Stegmaier",
+     "date": "2024-05-30"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-16/#comment-108085",
+     "author": "Jamey Stegmaier",
+     "date": "2024-12-20"
+    }
+   ]
+  }
+ ],
+ "3": [
+  {
+   "id": "c-frugivorous",
+   "text": "Each milk cached here by another ability gains you a crystal. Its own if-activated ability caches only 1 milk per visit.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-10/#comment-68354",
+     "author": "Jamey Stegmaier",
+     "date": "2024-04-07"
+    }
+   ]
+  }
+ ],
+ "10": [
+  {
+   "id": "c-seedeating",
+   "text": "Caching 2 milk here at once (for example at the end of the Crimson Cavern) lays 2 eggs.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-13/#comment-69680",
+     "author": "Jamey Stegmaier",
+     "date": "2024-06-04"
+    }
+   ]
+  }
+ ],
+ "11": [
+  {
+   "id": "c-savanna-dragonette",
+   "text": "You can keep caching milk here on later turns and gain a crystal each time; the 2 guild advancements for the 3rd milk come only once.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-20/#comment-67377",
+     "author": "Jamey Stegmaier",
+     "date": "2024-02-24"
+    }
+   ]
+  }
+ ],
+ "12": [
+  {
+   "id": "c-mellifera",
+   "text": "Any meat cached here gains you a milk, also from other abilities such as the end of the Crimson Cavern.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-24/#comment-153383",
+     "author": "Jamey Stegmaier",
+     "date": "2026-04-11"
+    }
+   ]
+  }
+ ],
+ "16": [
+  {
+   "id": "c-endgame-cache-double",
+   "text": "Each milk on this dragon scores its 1 VP on top of the usual 1 VP for a cached resource, so 2 VP each.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-7/#comment-67611",
+     "author": "Jamey Stegmaier",
+     "date": "2024-03-05"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-24/#comment-152153",
+     "author": "Jamey Stegmaier",
+     "date": "2026-04-01"
+    }
+   ]
+  }
+ ],
+ "17": [
+  {
+   "id": "c-endgame-tuck-double",
+   "text": "Each card tucked here scores its 1 VP on top of the usual 1 VP for a tucked card, so 2 VP each.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-17/#comment-109906",
+     "author": "Jamey Stegmaier",
+     "date": "2025-01-06"
+    }
+   ]
+  }
+ ],
+ "18": [
+  {
+   "id": "c-third-once",
+   "text": "The bonus for the 3rd card comes once per game, not for every 3rd card.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-12/#comment-69623",
+     "author": "Jamey Stegmaier",
+     "date": "2024-05-30"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-16/#comment-108085",
+     "author": "Jamey Stegmaier",
+     "date": "2024-12-20"
+    }
+   ]
+  }
+ ],
+ "29": [
+  {
+   "id": "c-cackling",
+   "text": "Each card tucked here gives a guild advancement, so tucking 2 at once (for example at the end of the Golden Grotto) gives 2.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-22/#comment-68381",
+     "author": "Jamey Stegmaier",
+     "date": "2024-04-09"
+    }
+   ]
+  }
+ ],
+ "43": [
+  {
+   "id": "c-guild-markers",
+   "text": "Count only your own markers, and only those on end-game scoring spaces of the Dragon Guild.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-14/#comment-78846",
+     "author": "Jamey Stegmaier",
+     "date": "2024-08-10"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/",
+     "author": "Stonemaier Games",
+     "date": null
+    }
+   ]
+  }
+ ],
+ "46": [
+  {
+   "id": "c-left-neighbor-tie",
+   "text": "A tie counts, including 0 against 0: if your left neighbour has no dragons in that cave, you have at least as many.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-13/#comment-69712",
+     "author": "Jamey Stegmaier",
+     "date": "2024-06-05"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-12/#comment-69370",
+     "author": "Joe Aubrey",
+     "date": "2024-05-18"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-12/#comment-69406",
+     "author": "Jamey Stegmaier",
+     "date": "2024-05-20"
+    }
+   ]
+  }
+ ],
+ "50": [
+  {
+   "id": "c-orthogonal-gryphdragon",
+   "text": "Count the dragons directly left, right, above and below this gryphdragon itself.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-7/#comment-67519",
+     "author": "Jamey Stegmaier",
+     "date": "2024-03-01"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-7/#comment-67725",
+     "author": "Jamey Stegmaier",
+     "date": "2024-03-09"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-27/#comment-116614",
+     "author": "Jamey Stegmaier",
+     "date": "2025-03-02"
+    }
+   ]
+  }
+ ],
+ "60": [
+  {
+   "id": "c-primeval-adjacent",
+   "text": "Adjacent dragons do not include this dragon itself.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-11/#comment-68656",
+     "author": "Jamey Stegmaier",
+     "date": "2024-04-17"
+    }
+   ]
+  }
+ ],
+ "62": [
+  {
+   "id": "c-guarding-horned",
+   "text": "The egg comes only from this dragon's own round-end tuck, once per round; cards tucked here in other ways give no egg.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-26/#comment-111542",
+     "author": "Jamey Stegmaier",
+     "date": "2025-01-21"
+    }
+   ]
+  }
+ ],
+ "66": [
+  {
+   "id": "c-ancient-one-different",
+   "text": "The 2 benefits must be of different types (for example 1 dragon card and 1 resource), not 2 of the same.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-3/#comment-67404",
+     "author": "Jamey Stegmaier",
+     "date": "2024-02-25"
+    }
+   ]
+  }
+ ],
+ "68": [
+  {
+   "id": "c-prescient-keep",
+   "text": "Cards you draw and do not tuck go into your hand.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-12/#comment-69413",
+     "author": "Jamey Stegmaier",
+     "date": "2024-05-21"
+    }
+   ]
+  }
+ ],
+ "71": [
+  {
+   "id": "c-primordiasaur-coin",
+   "text": "A coin gained from the guild at the end of round 4 is kept and is worth 1 VP at the end of the game.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-20/#comment-133968",
+     "author": "Jamey Stegmaier",
+     "date": "2025-09-24"
+    }
+   ]
+  }
+ ],
+ "78": [
+  {
+   "id": "c-egg-on-each-needs-room",
+   "text": "Eggs go only on dragons with room in their nests; a dragon with no nest, such as a hatchling, gets none. You need at least 3 dragons in the cave to use this.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-6/#comment-67422",
+     "author": "Jamey Stegmaier",
+     "date": "2024-02-25"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-19/#comment-129909",
+     "author": "Jamey Stegmaier",
+     "date": "2025-07-28"
+    }
+   ]
+  }
+ ],
+ "79": [
+  {
+   "id": "c-tuck-gain-one-resource",
+   "text": "You gain 1 resource (meat, milk, gold or gem) shown in the tucked dragon's cost, not the whole cost. Coins and eggs in that cost cannot be gained.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/",
+     "author": "Stonemaier Games",
+     "date": null
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-20/#comment-67463",
+     "author": "Jamey Stegmaier",
+     "date": "2024-02-28"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-12/#comment-69526",
+     "author": "Jamey Stegmaier",
+     "date": "2024-05-25"
+    }
+   ]
+  },
+  {
+   "id": "c-tuck-gain-only-when-explored",
+   "text": "This works only when your adventurer moves onto this dragon during Explore. Tucking a card here another way, for example at the end of the Golden Grotto, gains no resource.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-20/#comment-67534",
+     "author": "Jamey Stegmaier",
+     "date": "2024-03-02"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-26/#comment-111542",
+     "author": "Jamey Stegmaier",
+     "date": "2025-01-21"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-19/#comment-133830",
+     "author": "Jamey Stegmaier",
+     "date": "2025-09-23"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-26/#comment-173642",
+     "author": "Jamey Stegmaier",
+     "date": "2026-09-09"
+    }
+   ]
+  },
+  {
+   "id": "c-hawkish-coin-only-tuck",
+   "text": "You may tuck a dragon whose cost has no resource (only a coin, for example) just to have the tucked card; you gain nothing from its cost.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-8/#comment-67856",
+     "author": "Jamey Stegmaier",
+     "date": "2024-03-15"
+    }
+   ]
+  }
+ ],
+ "85": [
+  {
+   "id": "c-endgame-conversion-once",
+   "text": "Make the end-game conversion once. Where there are two options, choose one of them; you cannot repeat it to score more.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-7/#comment-67554",
+     "author": "Jamey Stegmaier",
+     "date": "2024-03-03"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-11/#comment-68411",
+     "author": "Jamey Stegmaier",
+     "date": "2024-04-11"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-8/#comment-67970",
+     "author": "Jamey Stegmaier",
+     "date": "2024-03-23"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-10/#comment-68253",
+     "author": "Jamey Stegmaier",
+     "date": "2024-04-02"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/",
+     "author": "Stonemaier Games",
+     "date": null
+    }
+   ]
+  }
+ ],
+ "86": [
+  {
+   "id": "c-endgame-conversion-once",
+   "text": "Make the end-game conversion once. Where there are two options, choose one of them; you cannot repeat it to score more.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-7/#comment-67554",
+     "author": "Jamey Stegmaier",
+     "date": "2024-03-03"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-11/#comment-68411",
+     "author": "Jamey Stegmaier",
+     "date": "2024-04-11"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-8/#comment-67970",
+     "author": "Jamey Stegmaier",
+     "date": "2024-03-23"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-10/#comment-68253",
+     "author": "Jamey Stegmaier",
+     "date": "2024-04-02"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/",
+     "author": "Stonemaier Games",
+     "date": null
+    }
+   ]
+  }
+ ],
+ "88": [
+  {
+   "id": "c-free-dragon-coin",
+   "text": "Playing the dragon for free means no cost at all, including any coins or eggs in its cost.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-11/#comment-69160",
+     "author": "Jamey Stegmaier",
+     "date": "2024-05-05"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-14/#comment-73695",
+     "author": "Jamey Stegmaier",
+     "date": "2024-07-24"
+    }
+   ]
+  }
+ ],
+ "94": [
+  {
+   "id": "c-web-toed-serpent-column",
+   "text": "Lay the eggs on the dragons in this dragon's column, as printed. A trailer that showed them laid along the row was an editing mistake.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-1/#comment-65403",
+     "author": "Jamey Stegmaier",
+     "date": "2024-01-03"
+    }
+   ]
+  }
+ ],
+ "102": [
+  {
+   "id": "c-left-neighbor-tie",
+   "text": "A tie counts, including 0 against 0: if your left neighbour has no dragons in that cave, you have at least as many.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-13/#comment-69712",
+     "author": "Jamey Stegmaier",
+     "date": "2024-06-05"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-12/#comment-69370",
+     "author": "Joe Aubrey",
+     "date": "2024-05-18"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-12/#comment-69406",
+     "author": "Jamey Stegmaier",
+     "date": "2024-05-20"
+    }
+   ]
+  }
+ ],
+ "103": [
+  {
+   "id": "c-gliding-taiga",
+   "text": "Up to 2x means up to 2 cards each round end. You gain the resource only when this dragon's own round-end ability tucks the card, not when another ability tucks under it.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-17/#comment-109369",
+     "author": "Jamey Stegmaier",
+     "date": "2025-01-01"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-6/#comment-67423",
+     "author": "Jamey Stegmaier",
+     "date": "2024-02-25"
+    }
+   ]
+  }
+ ],
+ "105": [
+  {
+   "id": "c-minor-sharpclaw",
+   "text": "It counts only the dragons in your own cave, and the loss is not optional.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-13/#comment-70283",
+     "author": "Jamey Stegmaier",
+     "date": "2024-07-02"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-25/#comment-161008",
+     "author": "Jamey Stegmaier",
+     "date": "2026-06-28"
+    }
+   ]
+  }
+ ],
+ "106": [
+  {
+   "id": "c-egg-on-each-needs-room",
+   "text": "Eggs go only on dragons with room in their nests; a dragon with no nest, such as a hatchling, gets none. You need at least 3 dragons in the cave to use this.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-6/#comment-67422",
+     "author": "Jamey Stegmaier",
+     "date": "2024-02-25"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-19/#comment-129909",
+     "author": "Jamey Stegmaier",
+     "date": "2025-07-28"
+    }
+   ]
+  }
+ ],
+ "110": [
+  {
+   "id": "c-penurious",
+   "text": "Gain any resource for each aggressive dragon in this cave, this one included; you may cache up to 2 of them here and keep the rest.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-24/#comment-151820",
+     "author": "Jamey Stegmaier",
+     "date": "2026-03-28"
+    }
+   ]
+  }
+ ],
+ "113": [
+  {
+   "id": "c-left-neighbor-tie",
+   "text": "A tie counts, including 0 against 0: if your left neighbour has no dragons in that cave, you have at least as many.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-13/#comment-69712",
+     "author": "Jamey Stegmaier",
+     "date": "2024-06-05"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-12/#comment-69370",
+     "author": "Joe Aubrey",
+     "date": "2024-05-18"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-12/#comment-69406",
+     "author": "Jamey Stegmaier",
+     "date": "2024-05-20"
+    }
+   ]
+  }
+ ],
+ "116": [
+  {
+   "id": "c-guild-markers",
+   "text": "Count only your own markers, and only those on end-game scoring spaces of the Dragon Guild.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-14/#comment-78846",
+     "author": "Jamey Stegmaier",
+     "date": "2024-08-10"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/",
+     "author": "Stonemaier Games",
+     "date": null
+    }
+   ]
+  }
+ ],
+ "128": [
+  {
+   "id": "c-orthogonal-gryphdragon",
+   "text": "Count the dragons directly left, right, above and below this gryphdragon itself.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-7/#comment-67519",
+     "author": "Jamey Stegmaier",
+     "date": "2024-03-01"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-7/#comment-67725",
+     "author": "Jamey Stegmaier",
+     "date": "2024-03-09"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-27/#comment-116614",
+     "author": "Jamey Stegmaier",
+     "date": "2025-03-02"
+    }
+   ]
+  }
+ ],
+ "143": [
+  {
+   "id": "c-endgame-conversion-once",
+   "text": "Make the end-game conversion once. Where there are two options, choose one of them; you cannot repeat it to score more.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-7/#comment-67554",
+     "author": "Jamey Stegmaier",
+     "date": "2024-03-03"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-11/#comment-68411",
+     "author": "Jamey Stegmaier",
+     "date": "2024-04-11"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-8/#comment-67970",
+     "author": "Jamey Stegmaier",
+     "date": "2024-03-23"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-10/#comment-68253",
+     "author": "Jamey Stegmaier",
+     "date": "2024-04-02"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/",
+     "author": "Stonemaier Games",
+     "date": null
+    }
+   ]
+  }
+ ],
+ "145": [
+  {
+   "id": "c-free-dragon-coin",
+   "text": "Playing the dragon for free means no cost at all, including any coins or eggs in its cost.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-11/#comment-69160",
+     "author": "Jamey Stegmaier",
+     "date": "2024-05-05"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-14/#comment-73695",
+     "author": "Jamey Stegmaier",
+     "date": "2024-07-24"
+    }
+   ]
+  }
+ ],
+ "148": [
+  {
+   "id": "c-endgame-conversion-once",
+   "text": "Make the end-game conversion once. Where there are two options, choose one of them; you cannot repeat it to score more.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-7/#comment-67554",
+     "author": "Jamey Stegmaier",
+     "date": "2024-03-03"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-11/#comment-68411",
+     "author": "Jamey Stegmaier",
+     "date": "2024-04-11"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-8/#comment-67970",
+     "author": "Jamey Stegmaier",
+     "date": "2024-03-23"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-10/#comment-68253",
+     "author": "Jamey Stegmaier",
+     "date": "2024-04-02"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/",
+     "author": "Stonemaier Games",
+     "date": null
+    }
+   ]
+  }
+ ],
+ "150": [
+  {
+   "id": "c-tuck-gain-one-resource",
+   "text": "You gain 1 resource (meat, milk, gold or gem) shown in the tucked dragon's cost, not the whole cost. Coins and eggs in that cost cannot be gained.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/",
+     "author": "Stonemaier Games",
+     "date": null
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-20/#comment-67463",
+     "author": "Jamey Stegmaier",
+     "date": "2024-02-28"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-12/#comment-69526",
+     "author": "Jamey Stegmaier",
+     "date": "2024-05-25"
+    }
+   ]
+  },
+  {
+   "id": "c-tuck-gain-only-when-explored",
+   "text": "This works only when your adventurer moves onto this dragon during Explore. Tucking a card here another way, for example at the end of the Golden Grotto, gains no resource.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-20/#comment-67534",
+     "author": "Jamey Stegmaier",
+     "date": "2024-03-02"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-26/#comment-111542",
+     "author": "Jamey Stegmaier",
+     "date": "2025-01-21"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-19/#comment-133830",
+     "author": "Jamey Stegmaier",
+     "date": "2025-09-23"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-26/#comment-173642",
+     "author": "Jamey Stegmaier",
+     "date": "2026-09-09"
+    }
+   ]
+  }
+ ],
+ "151": [
+  {
+   "id": "c-tuck-gain-one-resource",
+   "text": "You gain 1 resource (meat, milk, gold or gem) shown in the tucked dragon's cost, not the whole cost. Coins and eggs in that cost cannot be gained.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/",
+     "author": "Stonemaier Games",
+     "date": null
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-20/#comment-67463",
+     "author": "Jamey Stegmaier",
+     "date": "2024-02-28"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-12/#comment-69526",
+     "author": "Jamey Stegmaier",
+     "date": "2024-05-25"
+    }
+   ]
+  }
+ ],
+ "153": [
+  {
+   "id": "c-contrary",
+   "text": "Caching the meat is optional; you may keep it in your supply.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-25/#comment-161574",
+     "author": "Jamey Stegmaier",
+     "date": "2026-07-03"
+    }
+   ]
+  }
+ ],
+ "156": [
+  {
+   "id": "c-swap",
+   "text": "Pick any 2 dragons on your mat; they switch places with each other.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-10/#comment-68283",
+     "author": "Jamey Stegmaier",
+     "date": "2024-04-04"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-23/#comment-144038",
+     "author": "Jamey Stegmaier",
+     "date": "2026-01-17"
+    }
+   ]
+  }
+ ],
+ "167": [
+  {
+   "id": "c-left-neighbor-tie",
+   "text": "A tie counts, including 0 against 0: if your left neighbour has no dragons in that cave, you have at least as many.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-13/#comment-69712",
+     "author": "Jamey Stegmaier",
+     "date": "2024-06-05"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-12/#comment-69370",
+     "author": "Joe Aubrey",
+     "date": "2024-05-18"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-12/#comment-69406",
+     "author": "Jamey Stegmaier",
+     "date": "2024-05-20"
+    }
+   ]
+  }
+ ],
+ "169": [
+  {
+   "id": "c-left-neighbor-tie",
+   "text": "A tie counts, including 0 against 0: if your left neighbour has no dragons in that cave, you have at least as many.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-13/#comment-69712",
+     "author": "Jamey Stegmaier",
+     "date": "2024-06-05"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-12/#comment-69370",
+     "author": "Joe Aubrey",
+     "date": "2024-05-18"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-12/#comment-69406",
+     "author": "Jamey Stegmaier",
+     "date": "2024-05-20"
+    }
+   ]
+  }
+ ],
+ "172": [
+  {
+   "id": "c-solitary-remora",
+   "text": "\"Any\" means one: lay 1 egg on 1 adjacent dragon, not on each.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-22/#comment-68617",
+     "author": "Jamey Stegmaier",
+     "date": "2024-04-15"
+    }
+   ]
+  }
+ ],
+ "234": [
+  {
+   "id": "c-discount-no-entice-coin",
+   "text": "Playing the dragon is not the Entice action, so there is no Entice coin to pay: you pay only the dragon's printed cost, minus the discount.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-3/#comment-66818",
+     "author": "Jamey Stegmaier",
+     "date": "2024-02-03"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-21/#comment-136917",
+     "author": "Jamey Stegmaier",
+     "date": "2025-11-02"
+    }
+   ]
+  },
+  {
+   "id": "c-discount-from-hand",
+   "text": "The dragon must come from your hand, not from the display.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-6/#comment-67421",
+     "author": "Jamey Stegmaier",
+     "date": "2024-02-25"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-25/#comment-91886",
+     "author": "Jamey Stegmaier",
+     "date": "2024-09-28"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-19/#comment-130940",
+     "author": "Jamey Stegmaier",
+     "date": "2025-08-10"
+    }
+   ]
+  },
+  {
+   "id": "c-discount-any-space",
+   "text": "The dragon may go into any excavated space it can use, not only the cave where this card was placed.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-3/#comment-66965",
+     "author": "Jamey Stegmaier",
+     "date": "2024-02-09"
+    }
+   ]
+  },
+  {
+   "id": "c-discount-meaning",
+   "text": "The discount takes 1 item off the dragon's printed cost; it does not mean you pay only 1. It cannot remove a coin, because coins are not resources.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-13/#comment-70230",
+     "author": "Jamey Stegmaier",
+     "date": "2024-06-28"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-23/#comment-149434",
+     "author": "Jamey Stegmaier",
+     "date": "2026-03-04"
+    }
+   ]
+  }
+ ],
+ "235": [
+  {
+   "id": "c-discount-no-entice-coin",
+   "text": "Playing the dragon is not the Entice action, so there is no Entice coin to pay: you pay only the dragon's printed cost, minus the discount.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-3/#comment-66818",
+     "author": "Jamey Stegmaier",
+     "date": "2024-02-03"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-21/#comment-136917",
+     "author": "Jamey Stegmaier",
+     "date": "2025-11-02"
+    }
+   ]
+  },
+  {
+   "id": "c-discount-from-hand",
+   "text": "The dragon must come from your hand, not from the display.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-6/#comment-67421",
+     "author": "Jamey Stegmaier",
+     "date": "2024-02-25"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-25/#comment-91886",
+     "author": "Jamey Stegmaier",
+     "date": "2024-09-28"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-19/#comment-130940",
+     "author": "Jamey Stegmaier",
+     "date": "2025-08-10"
+    }
+   ]
+  },
+  {
+   "id": "c-discount-meaning",
+   "text": "The discount takes 1 item off the dragon's printed cost; it does not mean you pay only 1. It cannot remove a coin, because coins are not resources.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-13/#comment-70230",
+     "author": "Jamey Stegmaier",
+     "date": "2024-06-28"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-23/#comment-149434",
+     "author": "Jamey Stegmaier",
+     "date": "2026-03-04"
+    }
+   ]
+  }
+ ],
+ "236": [
+  {
+   "id": "c-discount-no-entice-coin",
+   "text": "Playing the dragon is not the Entice action, so there is no Entice coin to pay: you pay only the dragon's printed cost, minus the discount.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-3/#comment-66818",
+     "author": "Jamey Stegmaier",
+     "date": "2024-02-03"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-21/#comment-136917",
+     "author": "Jamey Stegmaier",
+     "date": "2025-11-02"
+    }
+   ]
+  },
+  {
+   "id": "c-discount-from-hand",
+   "text": "The dragon must come from your hand, not from the display.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-6/#comment-67421",
+     "author": "Jamey Stegmaier",
+     "date": "2024-02-25"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-25/#comment-91886",
+     "author": "Jamey Stegmaier",
+     "date": "2024-09-28"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-19/#comment-130940",
+     "author": "Jamey Stegmaier",
+     "date": "2025-08-10"
+    }
+   ]
+  },
+  {
+   "id": "c-discount-meaning",
+   "text": "The discount takes 1 item off the dragon's printed cost; it does not mean you pay only 1. It cannot remove a coin, because coins are not resources.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-13/#comment-70230",
+     "author": "Jamey Stegmaier",
+     "date": "2024-06-28"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-23/#comment-149434",
+     "author": "Jamey Stegmaier",
+     "date": "2026-03-04"
+    }
+   ]
+  }
+ ],
+ "240": [
+  {
+   "id": "c-free-cave-no-egg",
+   "text": "Playing the new cave card for free means no coin and no egg cost, even in the 3rd or 4th column.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-4/#comment-67032",
+     "author": "Jamey Stegmaier",
+     "date": "2024-02-11"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-26/#comment-108930",
+     "author": "Jamey Stegmaier",
+     "date": "2024-12-27"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-26/#comment-109815",
+     "author": "Jamey Stegmaier",
+     "date": "2025-01-05"
+    }
+   ]
+  }
+ ],
+ "241": [
+  {
+   "id": "c-free-cave-no-egg",
+   "text": "Playing the new cave card for free means no coin and no egg cost, even in the 3rd or 4th column.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-4/#comment-67032",
+     "author": "Jamey Stegmaier",
+     "date": "2024-02-11"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-26/#comment-108930",
+     "author": "Jamey Stegmaier",
+     "date": "2024-12-27"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-26/#comment-109815",
+     "author": "Jamey Stegmaier",
+     "date": "2025-01-05"
+    }
+   ]
+  }
+ ],
+ "242": [
+  {
+   "id": "c-free-cave-no-egg",
+   "text": "Playing the new cave card for free means no coin and no egg cost, even in the 3rd or 4th column.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-4/#comment-67032",
+     "author": "Jamey Stegmaier",
+     "date": "2024-02-11"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-26/#comment-108930",
+     "author": "Jamey Stegmaier",
+     "date": "2024-12-27"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-26/#comment-109815",
+     "author": "Jamey Stegmaier",
+     "date": "2025-01-05"
+    }
+   ]
+  }
+ ],
+ "243": [
+  {
+   "id": "c-free-cave-no-egg",
+   "text": "Playing the new cave card for free means no coin and no egg cost, even in the 3rd or 4th column.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-4/#comment-67032",
+     "author": "Jamey Stegmaier",
+     "date": "2024-02-11"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-26/#comment-108930",
+     "author": "Jamey Stegmaier",
+     "date": "2024-12-27"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-26/#comment-109815",
+     "author": "Jamey Stegmaier",
+     "date": "2025-01-05"
+    }
+   ]
+  }
+ ],
+ "244": [
+  {
+   "id": "c-free-cave-no-egg",
+   "text": "Playing the new cave card for free means no coin and no egg cost, even in the 3rd or 4th column.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-4/#comment-67032",
+     "author": "Jamey Stegmaier",
+     "date": "2024-02-11"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-26/#comment-108930",
+     "author": "Jamey Stegmaier",
+     "date": "2024-12-27"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-26/#comment-109815",
+     "author": "Jamey Stegmaier",
+     "date": "2025-01-05"
+    }
+   ]
+  }
+ ],
+ "245": [
+  {
+   "id": "c-free-cave-no-egg",
+   "text": "Playing the new cave card for free means no coin and no egg cost, even in the 3rd or 4th column.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-4/#comment-67032",
+     "author": "Jamey Stegmaier",
+     "date": "2024-02-11"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-26/#comment-108930",
+     "author": "Jamey Stegmaier",
+     "date": "2024-12-27"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-26/#comment-109815",
+     "author": "Jamey Stegmaier",
+     "date": "2025-01-05"
+    }
+   ]
+  }
+ ],
+ "246": [
+  {
+   "id": "c-free-cave-no-egg",
+   "text": "Playing the new cave card for free means no coin and no egg cost, even in the 3rd or 4th column.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-4/#comment-67032",
+     "author": "Jamey Stegmaier",
+     "date": "2024-02-11"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-26/#comment-108930",
+     "author": "Jamey Stegmaier",
+     "date": "2024-12-27"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-26/#comment-109815",
+     "author": "Jamey Stegmaier",
+     "date": "2025-01-05"
+    }
+   ]
+  }
+ ],
+ "247": [
+  {
+   "id": "c-free-cave-no-egg",
+   "text": "Playing the new cave card for free means no coin and no egg cost, even in the 3rd or 4th column.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-4/#comment-67032",
+     "author": "Jamey Stegmaier",
+     "date": "2024-02-11"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-26/#comment-108930",
+     "author": "Jamey Stegmaier",
+     "date": "2024-12-27"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-26/#comment-109815",
+     "author": "Jamey Stegmaier",
+     "date": "2025-01-05"
+    }
+   ]
+  }
+ ],
+ "248": [
+  {
+   "id": "c-swap",
+   "text": "Pick any 2 dragons on your mat; they switch places with each other.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-10/#comment-68283",
+     "author": "Jamey Stegmaier",
+     "date": "2024-04-04"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-23/#comment-144038",
+     "author": "Jamey Stegmaier",
+     "date": "2026-01-17"
+    }
+   ]
+  }
+ ],
+ "260": [
+  {
+   "id": "c-pugnacious-no-wrap",
+   "text": "The mat does not wrap around: the Crimson Cavern is not adjacent to the Amethyst Abyss.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-21/#comment-137907",
+     "author": "Jamey Stegmaier",
+     "date": "2025-11-16"
+    }
+   ]
+  }
+ ],
+ "282": [
+  {
+   "id": "c-zestful",
+   "text": "A dragon you play with this at round end can use its own round-end ability in the same round.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-25/#comment-161281",
+     "author": "Jamey Stegmaier",
+     "date": "2026-07-01"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-25/#comment-159265",
+     "author": "Jamey Stegmaier",
+     "date": "2026-06-08"
+    }
+   ]
+  }
+ ],
+ "317": [
+  {
+   "id": "c-lupine",
+   "text": "The 2 round-end abilities must be different, and an untrained fledgling's purple ability cannot be chosen.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-24/#comment-150691",
+     "author": "Jamey Stegmaier",
+     "date": "2026-03-17"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-20/#comment-134368",
+     "author": "Jamey Stegmaier",
+     "date": "2025-09-30"
+    }
+   ]
+  }
+ ],
+ "323": [
+  {
+   "id": "c-prescient-keep",
+   "text": "Cards you draw and do not tuck go into your hand.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-12/#comment-69413",
+     "author": "Jamey Stegmaier",
+     "date": "2024-05-21"
+    }
+   ]
+  }
+ ],
+ "324": [
+  {
+   "id": "c-arrows",
+   "text": "Count the arrows printed on all your fledglings, whether or not they are trained.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-20/#comment-133794",
+     "author": "Jamey Stegmaier",
+     "date": "2025-09-22"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-23/#comment-144938",
+     "author": "Jamey Stegmaier",
+     "date": "2026-01-24"
+    }
+   ]
+  }
+ ],
+ "338": [
+  {
+   "id": "c-train-twice",
+   "text": "You may train the same fledgling twice, or two fledglings once each.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-22/#comment-142090",
+     "author": "Jamey Stegmaier",
+     "date": "2026-01-03"
+    }
+   ]
+  }
+ ],
+ "339": [
+  {
+   "id": "c-train-twice",
+   "text": "You may train the same fledgling twice, or two fledglings once each.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-22/#comment-142090",
+     "author": "Jamey Stegmaier",
+     "date": "2026-01-03"
+    }
+   ]
+  }
+ ],
+ "346": [
+  {
+   "id": "c-cave84-mat",
+   "text": "Choose any 2 different \"when explored\" abilities printed on your mat, including those at the end of a cave, even if that cave is not full or your dragons do not reach it.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-23/#comment-148718",
+     "author": "Jamey Stegmaier",
+     "date": "2026-02-26"
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-23/#comment-148824",
+     "author": "Jamey Stegmaier",
+     "date": "2026-02-27"
+    }
+   ]
+  }
+ ]
+}

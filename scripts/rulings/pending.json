@@ -1,0 +1,231 @@
+[
+ {
+  "id": "c-discount-onto-new-cave",
+  "scope": "card",
+  "cards": [
+   {
+    "id": 234,
+    "name": "Cave card 52"
+   },
+   {
+    "id": 235,
+    "name": "Cave card 53"
+   },
+   {
+    "id": 236,
+    "name": "Cave card 54"
+   }
+  ],
+  "confidence": "medium",
+  "reason": "Only source is a comment posted under the name Jamey Stegmaier without the site account; the question also did not name a card.",
+  "text": "The dragon may be played onto the cave card you have just placed.",
+  "sources": [
+   "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-18/#comment-120514"
+  ]
+ },
+ {
+  "id": "c-shrieking-only-when-explored",
+  "scope": "card",
+  "cards": [
+   {
+    "id": 151,
+    "name": "Shrieking Amphiptere"
+   }
+  ],
+  "confidence": "medium",
+  "reason": "The publisher answered this both ways for this card: yes in 2024 (69291, 68928), no in December 2024 (107323). The later answer matches every answer on Hawkish Firevern and Fanged Broadwyrm, which have the same text, but the owner should confirm before it is shown.",
+  "text": "This works only when your adventurer moves onto this dragon during Explore. Tucking a card here another way, for example at the end of the Golden Grotto, gains no resource.",
+  "sources": [
+   "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-16/#comment-107323",
+   "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-6/#comment-69291",
+   "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-11/#comment-68928"
+  ]
+ },
+ {
+  "id": "c-erudite-no-space",
+  "scope": "card",
+  "cards": [
+   {
+    "id": 88,
+    "name": "Erudite Lung Dragon"
+   }
+  ],
+  "confidence": "medium",
+  "reason": "Only source is a comment posted under the name Jamey Stegmaier without the site account.",
+  "text": "If you have no excavated space for the dragon, nothing happens.",
+  "sources": [
+   "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-20/#comment-132256"
+  ]
+ },
+ {
+  "id": "c-blue-keeper",
+  "scope": "card",
+  "cards": [
+   {
+    "id": 152,
+    "name": "Blue Keeper"
+   }
+  ],
+  "confidence": "medium",
+  "reason": "Only source is a comment posted under the name Jamey Stegmaier without the site account.",
+  "text": "Cache 1 resource and lay 1 egg, not 1 egg per resource.",
+  "sources": [
+   "https://stonemaiergames.com/games/wyrmspan/comment-page-26/#comment-113373"
+  ]
+ },
+ {
+  "id": "c-cave84-not-cards",
+  "scope": "card",
+  "cards": [
+   {
+    "id": 346,
+    "name": "Cave card 84"
+   }
+  ],
+  "confidence": "medium",
+  "reason": "Only source is a comment posted under the name Jamey Stegmaier without the site account (the card text already says \"printed on your player mat\").",
+  "text": "Abilities on your dragon cards do not count, only those printed on the mat.",
+  "sources": [
+   "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-23/#comment-150477"
+  ]
+ },
+ {
+  "id": "c-fledgling-self",
+  "scope": "card",
+  "cards": [
+   {
+    "id": 292,
+    "name": "Precocious Amphiptere"
+   },
+   {
+    "id": 293,
+    "name": "Blooming Sharpclaw"
+   }
+  ],
+  "confidence": "medium",
+  "reason": "The question mixed up the fledgling's cost with its training cost, and a later answer (144430) says only the cost at the upper left counts, so it is unclear what \"They do\" confirms.",
+  "text": "Their end-game ability counts the fledgling itself when its own cost qualifies.",
+  "sources": [
+   "https://stonemaiergames.com/games/wyrmspan/dragon-academy/comment-page-5/#comment-144544"
+  ]
+ },
+ {
+  "id": "c-capable",
+  "scope": "card",
+  "cards": [
+   {
+    "id": 279,
+    "name": "Capable Dragonette"
+   }
+  ],
+  "confidence": "medium",
+  "reason": "Only source is a comment posted under the name Jamey Stegmaier without the site account.",
+  "text": "\"Here\" means only this dragon: eggs that do not fit are not placed elsewhere.",
+  "sources": [
+   "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-24/#comment-149715"
+  ]
+ },
+ {
+  "id": "c-hirsute",
+  "scope": "card",
+  "cards": [
+   {
+    "id": 337,
+    "name": "Hirsute Horned Colossus"
+   }
+  ],
+  "confidence": "medium",
+  "reason": "Only source is a comment posted under the name Jamey Stegmaier without the site account, and its wording is garbled; a signed-in answer (144430) says the same for the Merchants Guild.",
+  "text": "Only the coins in a dragon's cost at the upper left count, not coins in a fledgling's training cost.",
+  "sources": [
+   "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-21/#comment-139131"
+  ]
+ },
+ {
+  "id": "c-beetlesmasher",
+  "scope": "card",
+  "cards": [
+   {
+    "id": 288,
+    "name": "Barb-Scaled Beetlesmasher"
+   }
+  ],
+  "confidence": "low",
+  "reason": "Unclear what it answers. The player asked whether this fledgling's end-game ability scores before it is fully trained; the Dragon Academy rulebook says an untrained fledgling's purple ability is inactive.",
+  "text": "Fledglings count as fledglings whether or not they are trained.",
+  "sources": [
+   "https://stonemaiergames.com/games/wyrmspan/dragon-academy/comment-page-5/#comment-151396"
+  ]
+ },
+ {
+  "id": "g-guild-timing",
+  "scope": "general",
+  "confidence": "medium",
+  "reason": "The question names a \"Rainforest Guild\" and \"Renown\", which are not Wyrmspan terms as written in this app; check it is about Wyrmspan before using it.",
+  "text": "When several players gain guild advancements from one chain of effects, the active player takes all of theirs first, then each other player clockwise.",
+  "sources": [
+   "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-19/#comment-128153"
+  ]
+ },
+ {
+  "id": "g-ignore-resource-cost",
+  "scope": "general",
+  "confidence": "low",
+  "reason": "Posted without the site account, and the question it answers is missing from the thread, so it is unclear which ability it is about.",
+  "text": "An ability that ignores a dragon's resource cost does not cover coins in that cost.",
+  "sources": [
+   "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-15/#comment-103163"
+  ]
+ },
+ {
+  "id": "g-free-training",
+  "scope": "general",
+  "confidence": "medium",
+  "reason": "Only sources are comments posted under the name Jamey Stegmaier without the site account; it agrees with the signed-in \"free means free\" answers.",
+  "text": "Playing a dragon for free, or fully training a fledgling for free, means you pay no coin or egg either.",
+  "sources": [
+   "https://stonemaiergames.com/games/wyrmspan/dragon-academy/comment-page-4/#comment-133663",
+   "https://stonemaiergames.com/games/wyrmspan/dragon-academy/comment-page-4/#comment-133664"
+  ]
+ },
+ {
+  "id": "g-card-limit-turn",
+  "scope": "general",
+  "confidence": "medium",
+  "reason": "Only source is a comment posted under the name Jamey Stegmaier without the site account.",
+  "text": "The 9-card limit is checked only at the end of your turn, not after round income.",
+  "sources": [
+   "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-21/#comment-137509"
+  ]
+ },
+ {
+  "id": "g-guild-cannot-pay",
+  "scope": "general",
+  "confidence": "medium",
+  "reason": "Only source is a comment posted under the name Jamey Stegmaier without the site account; the reply then adds \"I think\" about the alternatives.",
+  "text": "If you cannot pay the cost of a guild benefit, you do not gain it.",
+  "sources": [
+   "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-22/#comment-143057"
+  ]
+ },
+ {
+  "id": "g-fledgling-adventurer-goal",
+  "scope": "general",
+  "confidence": "medium",
+  "reason": "Only source is a comment posted under the name Jamey Stegmaier without the site account.",
+  "text": "Each fledgling counts as 1 dragon for the objective about dragons with the adventurer icon.",
+  "sources": [
+   "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-20/#comment-134087"
+  ]
+ },
+ {
+  "id": "g-sets-once",
+  "scope": "general",
+  "confidence": "low",
+  "reason": "Posted without the site account, and the question does not name the card.",
+  "text": "For end-game scoring by sets of dragon types, each dragon can be in only one set.",
+  "sources": [
+   "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-16/#comment-109159"
+  ]
+ }
+]
