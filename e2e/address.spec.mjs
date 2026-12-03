@@ -122,6 +122,8 @@ test.describe("changing the view on the page", () => {
     await openPanel(page);
     await sortButton(page, "Name").click();
     expect(params(page)).toEqual({ kind: "cave,guild,objective", sort: "name" });
+    // As it reads in the address bar.
+    expect(new URL(page.url()).search).toBe("?kind=cave,guild,objective&sort=name");
 
     await page.goBack();
     expect(params(page)).toEqual({ kind: "cave,guild,objective" });

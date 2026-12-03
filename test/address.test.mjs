@@ -75,6 +75,15 @@ test("a full view reads as short, plain words", () => {
   );
 });
 
+test("lists keep their commas readable, and a comma in the search text reads back", () => {
+  const query = defaultQuery();
+  query.type.Guild = false;
+  query.type.Objective = false;
+  query.text = "egg, milk";
+  assert.equal(toSearchParams(query), "q=egg,+milk&kind=dragon,cave");
+  assert.deepEqual(roundTrip(query), query);
+});
+
 test("broken or unknown parameters are ignored without an error", () => {
   const plain = defaultQuery();
   for (const search of [

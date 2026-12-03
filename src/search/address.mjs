@@ -119,7 +119,9 @@ export const toSearchParams = (query) => {
     params.set("sort", query.sortBy);
   if (query.sortOrder === "desc") params.set("order", "desc");
   if (query.rulings) params.set("rulings", RULINGS_ON);
-  return params.toString();
+  // URLSearchParams writes "," as "%2C". A comma may stand as it is in a query
+  // string and reads back the same, so keep `kind=dragon,cave` readable.
+  return params.toString().replace(/%2C/g, ",");
 };
 
 export const fromSearchParams = (search) => {
