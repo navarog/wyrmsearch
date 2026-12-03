@@ -57,6 +57,13 @@ to an existing id is intended (a corrected name, say), update it with
 no update. Known data problems are listed at the top of
 `test/data-contract.test.mjs`; delete an entry once the card is fixed.
 
+**The footer and the sister sites.** `src/footer/sites.json` lists the four
+card searches (Wingspan, Wyrmspan, Finspan, Expeditions) with their
+addresses. The same file is in the wyrmsearch, finsearch and expeditions
+repos, and `test/footer.test.mjs`, also the same in all three, pins the whole
+list. To change an address, change `sites.json` and the list in
+`test/footer.test.mjs` in all three repos.
+
 **Browser smoke tests** (`e2e/`, Playwright) against the production build,
 served locally under `/wyrmsearch/`, at 1280×800 and 390×844:
 
