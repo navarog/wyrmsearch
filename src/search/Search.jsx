@@ -793,7 +793,7 @@ function Search({ cardState, triggerSearch }) {
                 <Tooltip title="Filter by ability type">
                   <div className="row ability-icons">
                     <div
-                      className={`ability-icon active`}
+                      className={`ability-icon ${query.abilityType.WhenPlayed ? "active" : ""}`}
                       onClick={() =>
                         setQuery({
                           ...query,
