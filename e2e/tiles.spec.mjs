@@ -1,5 +1,5 @@
 // Smoke tests for the guild tiles and objective tiles, at 1280x800 and 390x844.
-import { test, expect, expectHealthyPage } from "./fixtures.mjs";
+import { test, expect, expectHealthyPage, openFilters } from "./fixtures.mjs";
 
 const searchBox = (page) => page.getByRole("textbox", { name: /^Search the / });
 const counter = (page, name) =>
@@ -50,7 +50,7 @@ test("turning dragons and caves off shows only the tiles", async ({ page }) => {
 test("the Dragon Academy filter leaves 4 guilds and 4 objectives", async ({ page }) => {
   await counter(page, "Dragon Cards").click();
   await counter(page, "Cave Cards").click();
-  await page.locator("#panel1-header").getByTestId("ExpandMoreIcon").click();
+  await openFilters(page);
   await page.getByRole("button", { name: /^Base Game/ }).click();
   await expect(guilds(page)).toHaveCount(4);
   await expect(objectives(page)).toHaveCount(4);

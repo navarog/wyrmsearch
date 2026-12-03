@@ -1,6 +1,6 @@
 // Smoke tests for the production build. They run at 1280x800 ("desktop") and
 // 390x844 ("phone"); see playwright.config.mjs.
-import { test, expect, expectHealthyPage, imagesSettled } from "./fixtures.mjs";
+import { test, expect, expectHealthyPage, imagesSettled, openFilters } from "./fixtures.mjs";
 
 const cards = (page) => page.locator(".dragon-card, .cave-card");
 // The label names what can be searched ("Search the cards, guilds and objectives")
@@ -53,7 +53,7 @@ test("the card type filter narrows the list to cave cards", async ({ page }) => 
 });
 
 test("the expansion filter narrows the list to Dragon Academy", async ({ page }) => {
-  await page.locator("#panel1-header").getByTestId("ExpandMoreIcon").click();
+  await openFilters(page);
   const base = page.getByRole("button", { name: /^Base Game/ });
   // The counts include the guild and objective tiles: 258 cards + 4 guilds + 7 objectives
   await expect(base).toHaveText("Base Game (269)");
