@@ -625,7 +625,9 @@ function Search({ cardState, triggerSearch }) {
                 </div>
                 <Tooltip title="Filter by resource cost">
                   <div className="row resource-icons">
-                    <div
+                    <button
+                      type="button"
+                      aria-pressed={query.resource.Egg}
                       className={`resource-icon ${query.resource.Egg ? "active" : ""}`}
                       onClick={() =>
                         setQuery({
@@ -639,8 +641,10 @@ function Search({ cardState, triggerSearch }) {
                     >
                       <img src={Egg} alt="Egg" className="resource-svg" />
                       <span>({stats.hasEgg?.Egg || 0})</span>
-                    </div>
-                    <div
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={query.resource.Milk}
                       className={`resource-icon ${query.resource.Milk ? "active" : ""}`}
                       onClick={() =>
                         setQuery({
@@ -654,8 +658,10 @@ function Search({ cardState, triggerSearch }) {
                     >
                       <img src={Milk} alt="Milk" className="resource-svg" />
                       <span>({stats.hasMilk?.Milk || 0})</span>
-                    </div>
-                    <div
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={query.resource.Meat}
                       className={`resource-icon ${query.resource.Meat ? "active" : ""}`}
                       onClick={() =>
                         setQuery({
@@ -669,8 +675,10 @@ function Search({ cardState, triggerSearch }) {
                     >
                       <img src={Meat} alt="Meat" className="resource-svg" />
                       <span>({stats.hasMeat?.Meat || 0})</span>
-                    </div>
-                    <div
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={query.resource.Gold}
                       className={`resource-icon ${query.resource.Gold ? "active" : ""}`}
                       onClick={() =>
                         setQuery({
@@ -684,8 +692,10 @@ function Search({ cardState, triggerSearch }) {
                     >
                       <img src={Gold} alt="Gold" className="resource-svg" />
                       <span>({stats.hasGold?.Gold || 0})</span>
-                    </div>
-                    <div
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={query.resource.Crystal}
                       className={`resource-icon ${query.resource.Crystal ? "active" : ""}`}
                       onClick={() =>
                         setQuery({
@@ -699,8 +709,10 @@ function Search({ cardState, triggerSearch }) {
                     >
                       <img src={Crystal} alt="Crystal" className="resource-svg" />
                       <span>({stats.hasCrystal?.Crystal || 0})</span>
-                    </div>
-                    <div
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={query.resource.Coin}
                       className={`resource-icon ${query.resource.Coin ? "active" : ""}`}
                       onClick={() =>
                         setQuery({
@@ -714,8 +726,10 @@ function Search({ cardState, triggerSearch }) {
                     >
                       <img src={Coin} alt="Coin" className="resource-svg" />
                       <span>({stats.hasCoin?.Coin || 0})</span>
-                    </div>
-                    <div
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={query.resource.NoResourceCost}
                       className={`resource-icon ${query.resource.NoResourceCost ? "active" : ""}`}
                       onClick={() =>
                         setQuery({
@@ -729,8 +743,10 @@ function Search({ cardState, triggerSearch }) {
                     >
                       <img src={NoResourceCost} alt="No Resource Cost" className="resource-svg" />
                       <span>({stats.hasNoResourceCost?.NoResourceCost || 0})</span>
-                    </div>
-                    <div
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={query.resource.IgnoreCost}
                       className={`resource-icon ${query.resource.IgnoreCost ? "active" : ""}`}
                       onClick={() =>
                         setQuery({
@@ -745,7 +761,7 @@ function Search({ cardState, triggerSearch }) {
                     >
                       <img src={BlueStar} alt="Ignore Cost" className="resource-svg" />
                       <span>({stats.hasIgnoreCost?.IgnoreCost || 0})</span>
-                    </div>
+                    </button>
                   </div>
                 </Tooltip>
               </div>
@@ -792,7 +808,9 @@ function Search({ cardState, triggerSearch }) {
                 </div>
                 <Tooltip title="Filter by ability type">
                   <div className="row ability-icons">
-                    <div
+                    <button
+                      type="button"
+                      aria-pressed={query.abilityType.WhenPlayed}
                       className={`ability-icon ${query.abilityType.WhenPlayed ? "active" : ""}`}
                       onClick={() =>
                         setQuery({
@@ -806,8 +824,10 @@ function Search({ cardState, triggerSearch }) {
                       title="When Played"
                     >
                       <img src={WhenPlayed} alt="When Played" className="ability-svg" />
-                    </div>
-                    <div
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={query.abilityType.Adventurer}
                       className={`ability-icon ${query.abilityType.Adventurer ? "active" : ""}`}
                       onClick={() =>
                         setQuery({
@@ -821,8 +841,10 @@ function Search({ cardState, triggerSearch }) {
                       title="On Explore (Adventurer)"
                     >
                       <img src={Adventurer} alt="Adventurer" className="ability-svg" />
-                    </div>
-                    <div
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={query.abilityType.OncePerRound}
                       className={`ability-icon ${query.abilityType.OncePerRound ? "active" : ""}`}
                       onClick={() =>
                         setQuery({
@@ -836,8 +858,10 @@ function Search({ cardState, triggerSearch }) {
                       title="Once Per Round"
                     >
                       <img src={OncePerRound} alt="Once Per Round" className="ability-svg" />
-                    </div>
-                    <div
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={query.abilityType.EndGame}
                       className={`ability-icon ${query.abilityType.EndGame ? "active" : ""}`}
                       onClick={() =>
                         setQuery({
@@ -851,7 +875,7 @@ function Search({ cardState, triggerSearch }) {
                       title="End Game"
                     >
                       <img src={EndGame} alt="End Game" className="ability-svg" />
-                    </div>
+                    </button>
                   </div>
                 </Tooltip>
               </div>
@@ -896,7 +920,9 @@ function Search({ cardState, triggerSearch }) {
                 </div>
                 <Tooltip title="Filter by cave type (cards must match ALL selected caves)">
                   <div className="row cave-icons">
-                    <div
+                    <button
+                      type="button"
+                      aria-pressed={query.cave["Crimson Cavern"]}
                       className={`cave-icon crimson ${query.cave["Crimson Cavern"] ? "active" : ""}`}
                       onClick={() =>
                         setQuery({
@@ -910,8 +936,10 @@ function Search({ cardState, triggerSearch }) {
                       title="Crimson Cavern"
                     >
                       Crimson ({stats["Crimson Cavern"]?.x || 0})
-                    </div>
-                    <div
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={query.cave["Golden Grotto"]}
                       className={`cave-icon golden ${query.cave["Golden Grotto"] ? "active" : ""}`}
                       onClick={() =>
                         setQuery({
@@ -925,8 +953,10 @@ function Search({ cardState, triggerSearch }) {
                       title="Golden Grotto"
                     >
                       Golden ({stats["Golden Grotto"]?.x || 0})
-                    </div>
-                    <div
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={query.cave["Amethyst Abyss"]}
                       className={`cave-icon amethyst ${query.cave["Amethyst Abyss"] ? "active" : ""}`}
                       onClick={() =>
                         setQuery({
@@ -940,7 +970,7 @@ function Search({ cardState, triggerSearch }) {
                       title="Amethyst Abyss"
                     >
                       Amethyst ({stats["Amethyst Abyss"]?.x || 0})
-                    </div>
+                    </button>
                   </div>
                 </Tooltip>
               </div>
