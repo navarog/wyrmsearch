@@ -98,11 +98,10 @@ test("the footer link asks again, and a later No switches the tag off", async ({
   await expect(choiceLink(page)).toBeFocused();
   expect(await stored(page)).toBe("denied");
   expect(await page.evaluate((id) => window[`ga-disable-${id}`], ID)).toBe(true);
-  await page.reload();
-  await expect(cards(page).first()).toBeVisible();
-  await settle(page);
+  // A fresh visit (the address may keep the empty search, so not a reload).
+  await open(page);
   await expect(banner(page)).toHaveCount(0);
-  // One tag request from the Accept, none after the reload.
+  // One tag request from the Accept, none on the next visit.
   expect(context.analyticsBlocked).toEqual([TAG]);
   expectHealthyPage(page);
 });

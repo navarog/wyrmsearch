@@ -77,6 +77,7 @@ npm run test:e2e
 
 They block Google Analytics, so a test run never sends a hit, and fail on
 console errors or broken requests for the site's own files.
+
 `e2e/consent.spec.mjs` checks the analytics question: no request to Google
 before an answer or after "Decline", the tag after "Accept", the answer kept
 after a reload, the footer link that asks again, the keyboard, and that the
