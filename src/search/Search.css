@@ -105,7 +105,7 @@
   cursor: pointer;
   font-weight: 500;
   transition: all 0.2s ease;
-  font-family: 'Acumin Pro Condensed', sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;
   margin-left: auto;
 }
 
@@ -165,7 +165,7 @@
   cursor: pointer;
   font-weight: 500;
   transition: all 0.2s ease;
-  font-family: 'Acumin Pro Condensed', sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;
   white-space: nowrap;
 }
 
@@ -207,7 +207,7 @@
   font-size: 14px;
   font-weight: 500;
   transition: all 0.2s ease;
-  font-family: 'Acumin Pro Condensed', sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;
   background-color: transparent;
   color: #7f8c8d;
   outline: 1px solid #bdc3c7;
@@ -240,7 +240,7 @@
   font-size: 14px;
   font-weight: 500;
   transition: transform 0.3s ease;
-  font-family: 'Acumin Pro Condensed', sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;
   background-color: transparent;
   color: #7f8c8d;
   display: flex;
@@ -285,7 +285,7 @@
   transition: all 0.2s ease;
   background-color: #ecf0f1;
   border: 2px solid #bdc3c7;
-  font-family: 'Acumin Pro Condensed', sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;
   font-weight: 500;
 }
 
@@ -378,7 +378,7 @@
   font-size: 14px;
   font-weight: 500;
   transition: all 0.2s ease;
-  font-family: 'Acumin Pro Condensed', sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;
   background-color: transparent;
   color: #7f8c8d;
   outline: 1px solid #bdc3c7;

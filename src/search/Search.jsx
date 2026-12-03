@@ -245,7 +245,7 @@ function Search({ cardState, triggerSearch, query, setQuery }) {
 
   const theme = createTheme({
     typography: {
-      fontFamily: "'Acumin Pro Condensed', sans-serif",
+      fontFamily: "'Barlow Condensed', sans-serif",
     },
   });
 
