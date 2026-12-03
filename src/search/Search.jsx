@@ -127,14 +127,23 @@ export function handleSearch(state, query) {
   const filteredIds = searchedIds.filter(passesFilters);
 
   // A text that matched nothing at all, before any filter, is most often a
-  // misspelt name: show the closest names that pass the same filters, and
-  // "Has rulings", in order of closeness. A text that matched anything keeps
-  // its own result, even when the filters leave nothing of it.
+  // misspelt name: show the closest names that pass the same filters, in
+  // order of closeness. A text that matched anything keeps its own result,
+  // even when the filters leave nothing of it.
+  //
+  // The six closest with rulings are chosen apart from the six closest, so
+  // that "Has rulings" counts and shows the closest ones it has, not the few of
+  // the six that happen to have rulings. App uses `guessIdsWithRulings` instead
+  // of filtering `filteredCardIds`.
   if (query.text && !searchedIds.length) {
-    const { ids, guess } = suggestIds(names, query.text, (id) =>
-      passesFilters(id) && (!query.rulings || hasRulings(id))
-    );
-    return { ...state, filteredCardIds: ids, guessFor: guess ? query.text : null };
+    const all = suggestIds(names, query.text, passesFilters);
+    const withRulings = suggestIds(names, query.text, (id) => passesFilters(id) && hasRulings(id));
+    return {
+      ...state,
+      filteredCardIds: all.ids,
+      guessIdsWithRulings: withRulings.ids,
+      guessFor: all.guess || withRulings.guess ? query.text : null,
+    };
   }
 
   // Sort the filtered cards
@@ -173,7 +182,7 @@ export function handleSearch(state, query) {
     return query.sortOrder === "desc" ? -comparison : comparison;
   });
 
-  return { ...state, filteredCardIds: sortedIds, guessFor: null };
+  return { ...state, filteredCardIds: sortedIds, guessIdsWithRulings: null, guessFor: null };
 }
 
 // The view itself (`query`) is kept by App, which keeps it in the address

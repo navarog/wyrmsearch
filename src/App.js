@@ -39,8 +39,10 @@ function App() {
   const setOnlyWithRulings = (on) => setQuery((view) => ({ ...view, rulings: on }));
 
   const idsWithRulings = useMemo(
-    () => cardState.filteredCardIds.filter(hasRulings),
-    [cardState.filteredCardIds]
+    // While the closest names are shown, the closest ones with rulings,
+    // chosen apart (see handleSearch).
+    () => cardState.guessIdsWithRulings || cardState.filteredCardIds.filter(hasRulings),
+    [cardState.guessIdsWithRulings, cardState.filteredCardIds]
   );
 
   const shownCardIds = onlyWithRulings

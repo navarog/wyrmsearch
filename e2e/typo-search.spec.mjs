@@ -9,6 +9,7 @@ const searchBox = (page) => page.getByRole("textbox", { name: /^Search the / });
 const note = (page) => page.locator(".suggestion-note");
 const typeCounter = (page, name) =>
   page.locator(".search-count").filter({ has: page.getByRole("img", { name }) });
+const rulingsFilter = (page) => page.locator(".rulings-filter");
 const personality = (page, name) =>
   page.locator(".search-details").getByRole("img", { name, exact: true });
 
@@ -75,11 +76,26 @@ test("the guesses follow the Has rulings switch", async ({ page }) => {
   // Of the two mothdragons only Genial Mothdragon has rulings.
   await searchBox(page).fill("mothdragn");
   await expect(slots(page)).toHaveCount(2);
+  await expect(rulingsFilter(page)).toHaveText("Has rulings (1)");
   await page.getByRole("checkbox", { name: /^Has rulings/ }).check();
   await expect(slots(page)).toHaveCount(1);
   await expect(slots(page).first()).toContainText("GENIAL MOTHDRAGON");
   await expect(note(page)).toBeVisible();
   await expect(page).toHaveURL(/[?&]q=mothdragn&rulings=on$/);
+});
+
+test("Has rulings counts the closest names with rulings, not those among the six", async ({ page }) => {
+  // None of the six closest names to "fierdragon" has rulings; the two closest
+  // that do are Mellifera Feydragon and Zestful Feydragon.
+  await searchBox(page).fill("fierdragon");
+  await expect(slots(page)).toHaveCount(6);
+  await expect(rulingsFilter(page)).toHaveText("Has rulings (2)");
+  await page.getByRole("checkbox", { name: /^Has rulings/ }).check();
+  await expect(slots(page)).toHaveCount(2);
+  await expect(slots(page).nth(0)).toContainText("MELLIFERA FEYDRAGON");
+  await expect(slots(page).nth(1)).toContainText("ZESTFUL FEYDRAGON");
+  await expect(note(page)).toBeVisible();
+  await expect(rulingsFilter(page)).toHaveText("Has rulings (2)");
 });
 
 test("a shared link with a typo shows the same guesses, and Back and Forward work as before", async ({ page, browser }) => {
