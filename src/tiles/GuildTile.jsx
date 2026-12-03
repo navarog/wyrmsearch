@@ -1,0 +1,66 @@
+import "./Tiles.css";
+import { renderText } from "../card/Card";
+import ExpansionIndicator from "../card/ExpansionIndicator";
+import VP from "../assets/icons/VP.svg";
+import { sourceLabel } from "./tiles";
+
+const Spaces = ({ count, wide = false }) => (
+  <div className="tile-spaces">
+    {Array.from({ length: count }, (_, i) => (
+      <span key={i} className={`tile-space ${wide ? "wide" : ""}`} />
+    ))}
+  </div>
+);
+
+const VPLabel = ({ value }) => (
+  <span className="vp-span">
+    {value}
+    <img className="text-icon" src={VP} alt="VP" />
+  </span>
+);
+
+const GuildTile = ({ data }) => {
+  const guild = data.id.replace(/^guild-/, "").replace(/-\d-\d$/, "");
+  return (
+    <div className={`guild-tile guild-${guild}`}>
+      <div className="tile-header">
+        <span className="tile-players">{data.players} player</span>
+        <h2 className="tile-name">{data.name}</h2>
+      </div>
+      <div className="tile-rows">
+        {data.rows.map((row, i) => (
+          <div className="tile-row" key={i}>
+            <Spaces count={row.spaces} />
+            <div className="tile-text">{renderText(row.text)}</div>
+          </div>
+        ))}
+      </div>
+      <div className="tile-end-game">
+        {data.endGame.length > 0 && (
+          <div className="tile-end-game-label">
+            <strong>END GAME:</strong> <em>Gain printed VP</em>
+          </div>
+        )}
+        <div className="tile-end-game-spaces">
+          {data.endGame.map((vp) => (
+            <div className="tile-end-game-space" key={vp}>
+              <span className="tile-space" />
+              <VPLabel value={vp} />
+            </div>
+          ))}
+          <div className="tile-end-game-space unlimited">
+            <span className="tile-space wide" />
+            <span>
+              <VPLabel value={data.endGameUnlimited} /> <em>(unlimited)</em>
+            </span>
+          </div>
+        </div>
+        {data.note && <div className="tile-note">{renderText(data.note)}</div>}
+      </div>
+      <div className="tile-source">{sourceLabel(data.source)}</div>
+      <ExpansionIndicator expansion={data.expansion} variant="dragon" />
+    </div>
+  );
+};
+
+export default GuildTile;

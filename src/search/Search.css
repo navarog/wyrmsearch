@@ -36,6 +36,10 @@
   img {
     width: 1em;
   }
+
+  .search-count-icon {
+    font-size: 1em;
+  }
 }
 
 .disabled {
@@ -394,5 +398,19 @@
     min-width: 500px;
     max-width: 700px;
     margin: min(10vh, 100px) auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .search-summary {
+    gap: 8px;
+  }
+
+  .search-count-container {
+    gap: 6px;
+  }
+
+  .search-count {
+    font-size: 1.15em;
   }
 }

@@ -1,5 +1,6 @@
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import SortIcon from "@mui/icons-material/Sort";
+import EmojiEventsOutlinedIcon from "@mui/icons-material/EmojiEventsOutlined";
 import {
   Accordion,
   AccordionDetails,
@@ -31,8 +32,9 @@ import {
   WhenPlayed,
   EndGame,
   OncePerRound,
+  DragonGuild,
 } from "@/assets";
-import cards from "@/assets/cards.json";
+import { entries } from "@/tiles/tiles";
 
 const cardIndex = FlexSearch.Document({
   tokenize: "full",
@@ -42,7 +44,7 @@ const cardIndex = FlexSearch.Document({
   },
 });
 
-cards
+[...entries]
   .sort((a, b) => a.sort_id - b.sort_id)
   .forEach((card) => cardIndex.add(card));
 
@@ -77,6 +79,7 @@ export function handleSearch(state, query) {
     : state.allCards.map((card) => card.id);
   const filteredIds = searchedIds.filter((id) => {
     const card = state.allCardsById[id];
+    if (!card) return false;
     
     // Type filter
     if (!query.type[card.type]) return false;
@@ -175,6 +178,8 @@ function Search({ cardState, triggerSearch }) {
     type: {
       Dragon: true,
       Cave: true,
+      Guild: true,
+      Objective: true,
     },
     personality: {
       Shy: true,
@@ -301,12 +306,12 @@ function Search({ cardState, triggerSearch }) {
             <div className="search-summary">
               <TextField
                 variant="standard"
-                label="Search the dragon and cave cards"
+                label="Search the cards, guilds and objectives"
                 className="search-input"
                 value={query.text}
                 onChange={(e) => setQuery({ ...query, text: e.target.value })}
                 onClick={(e) => e.stopPropagation()}
-                placeholder="Search the cards by its ability, title or number"
+                placeholder="Search by ability, title or number"
               />
               <div className="search-count-container">
                 <Tooltip title="Filter out all dragon cards">
@@ -341,6 +346,43 @@ function Search({ cardState, triggerSearch }) {
                   >
                     {stats.type.Cave || 0}
                     <img src={CaveCard} alt="Cave Cards" />
+                  </div>
+                </Tooltip>
+                <Tooltip title="Filter out all guild tiles">
+                  <div
+                    className={`search-count ${
+                      query.type.Guild ? "" : "disabled"
+                    }`}
+                    onClick={(e) => {
+                      setQuery({
+                        ...query,
+                        type: { ...query.type, Guild: !query.type.Guild },
+                      });
+                      e.stopPropagation();
+                    }}
+                  >
+                    {stats.type.Guild || 0}
+                    <img src={DragonGuild} alt="Guild Tiles" />
+                  </div>
+                </Tooltip>
+                <Tooltip title="Filter out all objective tiles">
+                  <div
+                    className={`search-count ${
+                      query.type.Objective ? "" : "disabled"
+                    }`}
+                    onClick={(e) => {
+                      setQuery({
+                        ...query,
+                        type: { ...query.type, Objective: !query.type.Objective },
+                      });
+                      e.stopPropagation();
+                    }}
+                  >
+                    {stats.type.Objective || 0}
+                    <EmojiEventsOutlinedIcon
+                      className="search-count-icon"
+                      titleAccess="Objective Tiles"
+                    />
                   </div>
                 </Tooltip>
               </div>

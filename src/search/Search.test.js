@@ -99,3 +99,44 @@ describe("resource filter", () => {
     expect(result).toHaveLength(caveCount);
   });
 });
+
+describe("guild and objective tiles", () => {
+  const { entries } = require("../tiles/tiles");
+  const entriesById = Object.fromEntries(entries.map((e) => [e.id, e]));
+  const state = { allCards: entries, allCardsById: entriesById, filteredCardIds: [] };
+  const find = (overrides) =>
+    handleSearch(state, { ...defaultQuery, type: { Dragon: true, Cave: true, Guild: true, Objective: true }, ...overrides })
+      .filteredCardIds.map((id) => entriesById[id]);
+
+  test("are listed after all cards, with their own type", () => {
+    const result = find({});
+    expect(result).toHaveLength(entries.length);
+    expect(result.slice(dragonCount + caveCount).map((e) => e.type)).toEqual(
+      [...Array(8).fill("Guild"), ...Array(9).fill("Objective")]
+    );
+  });
+
+  test("are found by the text search", () => {
+    expect(find({ text: "tithe" }).map((e) => e.name)).toEqual(["King's Guild"]);
+    expect(find({ text: "Seafarers" }).map((e) => e.id)).toEqual(["guild-seafarers-4-5"]);
+    expect(find({ text: "entice action" }).map((e) => e.id)).toContain("objective-entice-coins");
+  });
+
+  test("each type can be turned off on its own", () => {
+    const types = (type) => new Set(find({ type }).map((e) => e.type));
+    expect(types({ Dragon: true, Cave: true, Guild: false, Objective: true })).toEqual(
+      new Set(["Dragon", "Cave", "Objective"])
+    );
+    expect(types({ Dragon: false, Cave: false, Guild: true, Objective: false })).toEqual(new Set(["Guild"]));
+  });
+
+  test("follow the expansion filter", () => {
+    const academy = find({ expansion: { base: false, academy: true }, type: { Dragon: false, Cave: false, Guild: true, Objective: true } });
+    expect(academy).toHaveLength(8);
+    expect(academy.every((e) => e.expansion === "academy")).toBe(true);
+  });
+
+  test("ignore search hits that are not in the state", () => {
+    expect(() => handleSearch(initialState, { ...defaultQuery, text: "tithe" })).not.toThrow();
+  });
+});
