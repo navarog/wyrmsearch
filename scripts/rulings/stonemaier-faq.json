@@ -1,0 +1,55 @@
+{
+ "fetched": "2026-12-03",
+ "entries": [
+  {
+   "question": "Are \"if activated\" and \"once per round\" abilities optional?",
+   "answer": "Most abilities are optional, unless they offer a benefit to other players. If I have a dragon that gives everyone something, that dragon automatically activates. When it would activate, each player, including the owner of the dragon, can choose whether or not to use that dragon's ability, and that choice is independent.",
+   "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/"
+  },
+  {
+   "question": "If a dragon has an ability to convert 1 item into something else, how many times can you do the conversion?",
+   "answer": "You can do the conversion exactly as many times as noted on the card. If it says, \"Pay 1 cave card to gain 1 VP,\" you can do that once, not an unlimited number of times. If a card allows multiple conversions, it will say so on the card (e.g., \"Up to 3x,…\").",
+   "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/"
+  },
+  {
+   "question": "If I have full cave (4 dragons, no visible stop signs), does my adventurer return to Base Camp after they Explore that cave?",
+   "answer": "Yes, reaching a stop sign or the end of the cave returns the adventurer to Base Camp and ends your turn.",
+   "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/"
+  },
+  {
+   "question": "If an ability instructs me to play a dragon or cave at a discount or for free, do I still pay the Entice or Excavate coin cost to play that dragon or cave?",
+   "answer": "No, you only pay an action's coin cost when taking that action.\n\nFor \"play a dragon\" abilities found on cards and the dragon guilds, the only payment is the cost printed on the dragon card. You'll either discount that cost (typically by 1 food) or ignore that entire cost (if the benefit is to play it for free).\nFor \"play a cave\" abilities found on cards and the dragon guilds, the only payment is the egg cost in the 3rd and 4th columns on the player mat. So if you play a cave card for free and place it in the 3rd or 4th column, ignore the egg cost.\n\nEven though the cost to play the card is discounted or free with these types of abilities, further optional costs found on some dragons, caves, and the 4th row of the player mat are not discounted/free.",
+   "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/"
+  },
+  {
+   "question": "For the \"Markers on the Dragon Guild\" at the end of the game, does it refer to the number of actual markers or just the End Game points? Or both?",
+   "answer": "This refers to markers on the Dragon Guild aligned with END GAME scoring benefits.",
+   "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/"
+  },
+  {
+   "question": "What exactly do I gain when using this ability: \"Tuck a dragon card from your hand here to gain [any resource] of the cost printed on the tucked dragon.\"?",
+   "answer": "For these dragons, you gain any 1 resource (meat, milk, gem, or gold) in the cost of the tucked dragon card. You do not gain all resources in that cost, as there is only 1 \"any resource\" icon in the ability description. Coins are not a resource (they're not one of the colors of the \"any resource\" icon), so you can't gain coins or eggs from this ability.",
+   "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/"
+  },
+  {
+   "question": "If a dragon's ability reads \"in this cave,\" what is it referring to?",
+   "answer": "\"In this cave\" refers to the specific row in which the dragon is located (either the Crimson Cavern, Golden Grotto, or Amethyst Abyss), not  your entire player mat.",
+   "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/"
+  },
+  {
+   "question": "Why is the conversion rate in the Amethyst Abyss different than the benefits at the end of the other caves?",
+   "answer": "Here's designer Connie with the answer: \"The purple tunnel is overall weaker. Players in theory want 12 dragon cards over the course of the game (plus tucks) and somewhere around 27 or 28 food (plus caches) but only ever 9 cave cards (there are a few abilities that discard them, but not as many as tucks/caches). In playtesting, players built out purple much less than the other 2 tunnels, so made two adjustments – one was heavily slanting the hatchlings toward purple, the other was making the end of tunnel bonus stronger. The other piece of it too is that egg capacity overall is pretty limited, so you can't really abuse the end of tunnel ability that much. So even if you did nothing but build out purple, it won't get you very far, since you'd activate it 2 or 3 times then hit your egg capacity.\"",
+   "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/"
+  },
+  {
+   "question": "The Guild of Highlands allows players to play a dragon on top of any other dragon. If the new dragon that is played is a hatchling, the following rules apply:",
+   "answer": "(1) If the hatchling has an ability that looks for tucked cards, then the ability on the hatchling's second line activates once (and only once) at the moment the hatchling is played (playing the hatchling \"tucks\" the original dragon). Then, the active player should count the total number of dragon cards under that newly played hatchling. If the total number is 3 or greater, the hatchling's 3rd line ability is triggered. Proceed with all future turns as normal.\n\n(2) If the hatchling has an ability that looks for cached meat or milk, the act of playing the hatchling has no effect. If the dragon that is covered has cached milk or meat on it, those resources transfer to the hatchling, but the hatchling's ability does not trigger (by playing the hatchling, you are not caching a resource). On any future turn in which you cache a meat or a milk on that hatchling, activate that hatchling's ability as usual. Note, in rare circumstances, when you cache the next resource, there may be more than 3 matching resources on that hatchling. If this is the case, activate the hatchling's third-line ability at that point in time (ensure that this ability is only activated once per game).",
+   "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/"
+  },
+  {
+   "question": "Is it normal for me to run out of eggs and be unable to perform an Explore action?",
+   "answer": "It isn't impossible, but it's highly unlikely. Each player starts the game with 1 egg, and then gains another automatically at the beginning of round. Eggs are found on quite a few cave and dragon cards (the display of which is refreshed at the end of each round), and there are at least 2 ways to get an egg on the dragon guild. Each row of the player mat also produces an egg after you've played 3 dragons there. Also, you don't need eggs for three Explore actions each round (one per row), nor are eggs needed to Excavate cave cards until you reach the rightmost columns (also, 80% of dragons do not have an egg in their cost–only hatchlings have it). If you do run out of eggs, the game lets you carry over actions (coins) to the next round, allowing you to turn a weaker round into a really strong round.",
+   "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/"
+  }
+ ]
+}
