@@ -37,9 +37,10 @@ Cards are loaded from `src/assets/cards.json` with fields including:
 
 ### Search Implementation
 The `handleSearch` reducer in Search.jsx:
-1. Uses FlexSearch for text queries across name/ability/number fields
+1. Uses FlexSearch for text queries across name/ability/number fields (the index is built in `src/search/textSearch.mjs`)
 2. Filters results by card type and personality toggles
 3. Returns sorted card IDs for efficient rendering
+4. When the text matched nothing at all, returns the closest names instead (see "Name suggestions")
 
 ### Component Architecture
 - Cards are rendered based on type using polymorphic pattern in Card.jsx
@@ -68,6 +69,12 @@ The `handleSearch` reducer in Search.jsx:
 ### Footer
 - `src/footer/Footer.jsx` renders `SiteNote` (the disclaimer and sister links above the cards, visible at once) and `Footer` (after the last card, only once the whole list is shown, so infinite scroll does not push it away)
 - `src/footer/sites.json` is the shared list of the four card searches; keep it identical in wyrmsearch, finsearch and expeditions (`test/footer.test.mjs` pins it)
+
+### Name suggestions
+- When the text matches no entry at all, before any filter, `handleSearch` in Search.jsx shows the closest names instead, under a note that says they are a guess ("Nothing matches “mothdragn”. Showing the closest names instead."), so a typo at the table still finds its dragon. A text that matches anything keeps its own result, even an empty one after the filters
+- `src/suggest/suggest.mjs` is the matcher: wingsearch's edit distance over runs of words of each name (dragons, guilds and objectives; caves have no name), six guesses chosen from the closest sixty after the panel's filters and "Has rulings". `SuggestionNote.jsx` draws the note; App shows it above the cards
+- `src/suggest/` and `scripts/typo-fixture.mjs` are the same in wyrmsearch, finsearch and expeditions; `test/typo-search.test.mjs` pins their checksums, measures the typo set in `test/fixtures/typo-search.json` and checks the control queries against `test/fixtures/typo-controls.json`, which is never regenerated to make the test pass. After a change to the card data run `node scripts/typo-fixture.mjs` and update the counts in the test
+- The text index is in `src/search/textSearch.mjs`, so the test runs the same search in Node
 
 ### Analytics and the consent banner
 - Google Analytics is not in `public/index.html`. `src/consent/consent.js` loads Google's tag (the same snippet, the same id) only after the visitor presses "Accept"; before an answer and after "Decline" nothing is requested from Google
