@@ -11,6 +11,9 @@ Each comment has `author_name`, `date`, `parent` (so question -> answer
 threading is explicit) and a permanent `#comment-<id>` link, which is what the
 rulings cite.
 
+Also reads the publisher's own answers in the "Rules Questions" box of the
+FAQ page into `stonemaier-faq.json`.
+
 Writes `stonemaier-comments.json` next to this file: every comment, keyed by
 id. Incremental: comments are fetched newest first and the walk stops at the
 first page that holds nothing new, so a re-run costs one or two requests per
@@ -38,6 +41,8 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_PATH = os.path.join(HERE, 'stonemaier-comments.json')
+FAQ_PATH = os.path.join(HERE, 'stonemaier-faq.json')
+FAQ_URL = 'https://stonemaiergames.com/games/wyrmspan/rules-faq/'
 
 BASE = 'https://stonemaiergames.com/wp-json/wp/v2'
 UA = 'wyrmsearch-rulings/1.0 (+https://github.com/navarog/wyrmsearch)'
@@ -157,6 +162,28 @@ def fetch_page(db, pid, label, full, cache):
     return new
 
 
+def fetch_faq(cache=None):
+    """The publisher's own Q&A in the "Rules Questions" box of the FAQ page."""
+    req = urllib.request.Request(FAQ_URL, headers={'User-Agent': UA})
+    with urllib.request.urlopen(req, timeout=60) as f:
+        page = f.read().decode('utf-8')
+    if cache:
+        os.makedirs(cache, exist_ok=True)
+        with open(os.path.join(cache, 'games_wyrmspan_rules-faq.html'), 'w', encoding='utf-8') as f:
+            f.write(page)
+    time.sleep(DELAY)
+    start = page.find('>Rules Questions<')
+    if start < 0:
+        sys.exit('FAQ page layout changed: no "Rules Questions" box')
+    end = page.find('</div></div>', start)
+    box = page[start:end if end > 0 else None]
+    entries = []
+    for part in re.split(r'<p><strong>', box)[1:]:
+        q, _, a = part.partition('</strong>')
+        entries.append({'question': clean(q), 'answer': clean(a), 'url': FAQ_URL})
+    return entries
+
+
 def load():
     if os.path.exists(OUT_PATH):
         with open(OUT_PATH, encoding='utf-8') as f:
@@ -223,6 +250,12 @@ def main():
     with open(OUT_PATH, 'w', encoding='utf-8') as f:
         json.dump(db, f, indent=1, ensure_ascii=False, sort_keys=True)
         f.write('\n')
+    faq = fetch_faq(args.cache)
+    with open(FAQ_PATH, 'w', encoding='utf-8') as f:
+        json.dump({'fetched': time.strftime('%Y-%m-%d'), 'entries': faq}, f,
+                  indent=1, ensure_ascii=False)
+        f.write('\n')
+    print(f'{len(faq)} FAQ entries -> {os.path.relpath(FAQ_PATH)}')
     print(f'\n{len(db["comments"])} comments ({new} new) -> {os.path.relpath(OUT_PATH)}')
     stats(db)
 
