@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - **Start development server**: `npm start` - Runs the app at http://localhost:3000 with hot reload
 - **Run tests**: `npm test` - Launches Jest test runner in interactive watch mode  
-- **Card data tests**: `npm run test:data` - Node's built-in runner on `test/*.test.mjs`; checks `cards.json` fields, ids, icon files, unused assets and publisher card counts
+- **Card data tests**: `npm run test:data` - Node's built-in runner on every `test/**/*.test.mjs`; `test/data-contract.test.mjs` checks `cards.json` fields, ids, icon files, unused assets and publisher card counts
 - **Browser smoke tests**: `npm run build && npm run test:e2e` - Playwright against the production build served under `/wyrmsearch/` at desktop and phone sizes; analytics are blocked
 - **Visual diff**: `npm run visual:diff -- --base <base build> --head build` - HTML report of changed pixels per view; reports only, see README "Testing"
 - **Card id snapshot**: `test/fixtures/card-ids.json` maps id to card; after an intended change run `UPDATE_CARD_IDS=1 npm run test:data`
