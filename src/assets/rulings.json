@@ -2,7 +2,7 @@
  "1": [
   {
    "id": "c-genial-any-tuck",
-   "text": "The egg for each tuck comes on any tuck here, also from other abilities; only the first line needs the adventurer.",
+   "text": "Every card tucked here lays an egg, also when another ability tucks it; only the first line needs your adventurer.",
    "sources": [
     {
      "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-27/#comment-122257",
@@ -186,7 +186,7 @@
  "50": [
   {
    "id": "c-orthogonal-gryphdragon",
-   "text": "Count the dragons directly left, right, above and below this gryphdragon itself.",
+   "text": "Count only the dragons directly left, right, above and below this gryphdragon, not dragons next to other dragons.",
    "sources": [
     {
      "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-7/#comment-67519",
@@ -490,7 +490,7 @@
  "105": [
   {
    "id": "c-minor-sharpclaw",
-   "text": "It counts only the dragons in your own cave, and the loss is not optional.",
+   "text": "It counts only the aggressive dragons in this cave on your own mat, not other players', and the loss is not optional.",
    "sources": [
     {
      "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-13/#comment-70283",
@@ -580,7 +580,7 @@
  "128": [
   {
    "id": "c-orthogonal-gryphdragon",
-   "text": "Count the dragons directly left, right, above and below this gryphdragon itself.",
+   "text": "Count only the dragons directly left, right, above and below this gryphdragon, not dragons next to other dragons.",
    "sources": [
     {
      "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-7/#comment-67519",

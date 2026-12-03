@@ -646,7 +646,7 @@
      "name": "Red-Crested Gryphdragon"
     }
    ],
-   "text": "Count the dragons directly left, right, above and below this gryphdragon itself.",
+   "text": "Count only the dragons directly left, right, above and below this gryphdragon, not dragons next to other dragons.",
    "sources": [
     {
      "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-7/#comment-67519",
@@ -982,7 +982,7 @@
      "name": "Genial Mothdragon"
     }
    ],
-   "text": "The egg for each tuck comes on any tuck here, also from other abilities; only the first line needs the adventurer.",
+   "text": "Every card tucked here lays an egg, also when another ability tucks it; only the first line needs your adventurer.",
    "sources": [
     {
      "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-27/#comment-122257",
@@ -1087,7 +1087,7 @@
      "name": "Minor Sharpclaw"
     }
    ],
-   "text": "It counts only the dragons in your own cave, and the loss is not optional.",
+   "text": "It counts only the aggressive dragons in this cave on your own mat, not other players', and the loss is not optional.",
    "sources": [
     {
      "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-13/#comment-70283",
@@ -2886,6 +2886,72 @@
    ],
    "confidence": "low",
    "reason": "Posted without the site account, and the question does not name the card."
+  }
+ ],
+ "notUsed": [
+  {
+   "comment": 67349,
+   "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-5/#comment-67349",
+   "author": "Jamey Stegmaier",
+   "role": "publisher",
+   "date": "2024-02-23",
+   "reason": "Hedged (\"I don't have that card in front of me ... if I recall\"). The same point is covered by later answers on Playful Hornwyrm (68253)."
+  },
+  {
+   "comment": 132017,
+   "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-19/#comment-132017",
+   "author": "Jamey Stegmaier",
+   "role": "publisher-guest",
+   "date": "2025-08-29",
+   "reason": "Posted without the site account and corrected in the same thread by the signed-in answer 133830 (Fanged Broadwyrm only gains a resource when the adventurer activates it)."
+  },
+  {
+   "comment": 131705,
+   "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-19/#comment-131705",
+   "author": "Jamey Stegmaier",
+   "role": "publisher-guest",
+   "date": "2025-08-23",
+   "reason": "Posted without the site account; the card is not named, and if it is not a hatchling the answer contradicts 133830."
+  },
+  {
+   "comment": 191823,
+   "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-26/#comment-191823",
+   "author": "Jamey Stegmaier",
+   "role": "publisher",
+   "date": "2026-11-14",
+   "reason": "The second answer (\"Yes\") is to an unclear question and, read one way, contradicts 173642; not used."
+  },
+  {
+   "comment": 141453,
+   "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-22/#comment-141453",
+   "author": "Jamey Stegmaier",
+   "role": "publisher",
+   "date": "2025-12-28",
+   "reason": "Only its first point is used. Its second point (\"Cave cards in hand aren't worth anything\") disagrees with the rulebook (p. 15: 1 VP per 4 leftover items, cave cards included) and with the publisher's own reply 141971."
+  },
+  {
+   "comment": 124722,
+   "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-18/#comment-124722",
+   "author": "Jamey Stegmaier",
+   "role": "publisher-guest",
+   "date": "2025-05-21",
+   "reason": "Hedged (\"I don't think it's possible to run out\"); about running out of tokens, not a rule."
+  },
+  {
+   "comment": 141338,
+   "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-22/#comment-141338",
+   "author": "Jamey Stegmaier",
+   "role": "publisher-guest",
+   "date": "2025-12-27",
+   "reason": "Hedged (\"I think it's impossible ...\"); strategy advice, not a rule."
+  },
+  {
+   "comment": 91884,
+   "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-25/#comment-91884",
+   "author": "Jamey Stegmaier",
+   "role": "publisher",
+   "date": "2024-09-28",
+   "reason": "Describes a different card than the one asked about (the player meant cave card 54); the follow-up 91886 is used instead."
   }
  ]
 }

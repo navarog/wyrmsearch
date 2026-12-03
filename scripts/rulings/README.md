@@ -1,0 +1,62 @@
+# Official rulings
+
+Stonemaier answers Wyrmspan rules questions in the comments under its game
+pages. This folder turns those answers into short rulings shown on the cards
+they are about.
+
+## Files
+
+| file | what it is |
+|---|---|
+| `fetch_stonemaier.py` | Reads the comment threads through the site's public WordPress API, and the "Rules Questions" box of the FAQ page. Incremental; about one request a second. |
+| `stonemaier-comments.json` | Every comment from the Wyrmspan pages: link, date, author, role, text. |
+| `stonemaier-faq.json` | The publisher's own Q&A from the FAQ page. |
+| `rulings.json` | The rulings, written by hand from the two files above. This is the file to edit. |
+| `build.mjs` | Writes `src/assets/rulings.json` (what the app shows) and `pending.json`. |
+| `pending.json` | Rulings not rated high, each with the reason it waits. Generated. |
+| `review.mjs` | Writes a one-page HTML review of every ruling with its quotes. |
+
+The app reads only `src/assets/rulings.json`. Nothing here runs during the
+site build.
+
+## Who can make a ruling
+
+Anyone can type any name into a WordPress comment form, so a comment's role
+comes from the site account, not the name:
+
+- `publisher`: Jamey Stegmaier's account (user 1, 515 comments as of
+  2026-12-03) and Joe Aubrey (user 9, Stonemaier staff, 1 comment).
+- `publisher-guest`: the name "Jamey Stegmaier" posted without the account
+  (61 comments). They read like him, but cannot be told apart from anyone
+  else using the name, so they never make a high ruling on their own.
+- `automa`: David Studley ("studleygamer"), who designs the solo mode. Not
+  used for card rulings.
+- `staff-unconfirmed`: other signed-in accounts (2 comments).
+- `player`: everyone else.
+
+## Rules for writing a ruling
+
+- Only a publisher statement makes a ruling. A player's answer, or a hedged
+  publisher reply ("I think", "if I recall", "I'd have to check"), does not.
+- Stay close to the publisher's words, in one or two sentences. Quote the
+  words the ruling rests on in `quote`; the data test checks each quote is in
+  the cited comment.
+- A ruling may name several cards when they have the same printed wording;
+  say so in `note`.
+- When it is unclear whether an answer applies to a card, or two publisher
+  answers disagree, rate it `medium` or `low` with a `reason`. It then waits
+  in `pending.json` and is not shown.
+- Rulings not about one card have `scope: "general"`. They are kept but not
+  shown in the app yet.
+- Answers that were read and left out on purpose go in `notUsed`, with why.
+
+## Refreshing
+
+```
+python3 scripts/rulings/fetch_stonemaier.py      # new comments and the FAQ
+python3 scripts/rulings/fetch_stonemaier.py --stats
+# read the new threads, edit rulings.json
+node scripts/rulings/build.mjs
+npm run test:data
+node scripts/rulings/review.mjs /tmp/rulings-review.html
+```
