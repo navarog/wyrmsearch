@@ -58,3 +58,7 @@ The `handleSearch` reducer in Search.jsx:
 - `src/tiles/tiles.js` joins cards and tiles into `entries` (tiles sort after the cards); App.js and Search.jsx list and index `entries`, so tiles are found by the text search and have their own type toggles
 - Tile ids are strings (`guild-…`, `objective-…`), so they never collide with card ids; `cards.json` is unchanged, and the page description still counts cards only
 - `test/tiles.test.mjs` checks counts per box, ids, sources and icon tokens
+
+### Footer
+- `src/footer/Footer.jsx` renders `SiteNote` (the disclaimer and sister links above the cards, visible at once) and `Footer` (after the last card, only once the whole list is shown, so infinite scroll does not push it away)
+- `src/footer/sites.json` is the shared list of the four card searches; keep it identical in wyrmsearch, finsearch and expeditions (`test/footer.test.mjs` pins it)
