@@ -16,7 +16,7 @@ import "./Rulings.css";
 import { rulingsFor } from "./rulings";
 
 const theme = createTheme({
-  typography: { fontFamily: "'Acumin Pro Condensed', sans-serif" },
+  typography: { fontFamily: "'Barlow Condensed', sans-serif" },
 });
 
 function cardTitle(card) {
