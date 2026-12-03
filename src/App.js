@@ -9,6 +9,7 @@ import { RulingsBadge, RulingsFilter } from "./rulings/Rulings";
 import { hasRulings } from "./rulings/rulings";
 import Footer, { SiteNote } from "./footer/Footer";
 import ConsentBanner from "./consent/ConsentBanner";
+import SuggestionNote from "./suggest/SuggestionNote";
 
 const DISPLAYED_CARDS_INCREMENT = 30;
 
@@ -38,8 +39,10 @@ function App() {
   const setOnlyWithRulings = (on) => setQuery((view) => ({ ...view, rulings: on }));
 
   const idsWithRulings = useMemo(
-    () => cardState.filteredCardIds.filter(hasRulings),
-    [cardState.filteredCardIds]
+    // While the closest names are shown, the closest ones with rulings,
+    // chosen apart (see handleSearch).
+    () => cardState.guessIdsWithRulings || cardState.filteredCardIds.filter(hasRulings),
+    [cardState.guessIdsWithRulings, cardState.filteredCardIds]
   );
 
   const shownCardIds = onlyWithRulings
@@ -74,6 +77,11 @@ function App() {
           count={idsWithRulings.length}
         />
       </div>
+      {cardState.guessFor && shownCardIds.length > 0 && (
+        <div className="page-edge">
+          <SuggestionNote text={cardState.guessFor} />
+        </div>
+      )}
       <InfiniteScroll
         dataLength={displayedCardIds.length}
         next={displayMoreCards}
