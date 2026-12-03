@@ -24,12 +24,20 @@ const personality = (page, name) =>
 const sortButton = (page, name) => page.getByRole("button", { name, exact: true });
 const rulingsSwitch = (page) => page.getByRole("checkbox", { name: /^Has rulings/ });
 const params = (page) => Object.fromEntries(new URL(page.url()).searchParams);
+// The address and the list follow a click, a reload or Back a moment later,
+// so the checks after an action wait for them (expect.poll) instead of
+// reading them once.
+const expectParams = (page, expected) => expect.poll(() => params(page), { message: "the address" }).toEqual(expected);
 
 // What is on screen, in order: the text of the first 30 entries.
 const shownList = async (page) => {
   await expect(slots(page).first()).toBeVisible();
   return slots(page).evaluateAll((list) => list.map((slot) => slot.innerText));
 };
+const expectList = (page, expected) =>
+  expect
+    .poll(() => slots(page).evaluateAll((list) => list.map((slot) => slot.innerText)), { message: "the list on screen" })
+    .toEqual(expected);
 
 // Hides the cave cards and the tiles, keeps the shy dragons, sorts by
 // victory points, highest first.
@@ -76,13 +84,13 @@ test.describe("changing the view on the page", () => {
 
   test("a filtered and sorted view survives a reload", async ({ page }) => {
     await filterAndSort(page);
-    expect(params(page)).toEqual(FILTERED);
+    await expectParams(page, FILTERED);
     await expectFilteredList(page);
     const before = await shownList(page);
     await page.reload();
     await expect(cards(page).first()).toBeVisible();
-    expect(params(page)).toEqual(FILTERED);
-    expect(await shownList(page)).toEqual(before);
+    await expectParams(page, FILTERED);
+    await expectList(page, before);
     await expect(typeCounter(page, "Cave Cards")).toHaveClass(/disabled/);
     await openFilters(page);
     await expect(personality(page, "Shy")).not.toHaveClass(/disabled/);
@@ -96,6 +104,9 @@ test.describe("changing the view on the page", () => {
     await searchBox(page).fill("cache");
     await filterAndSort(page);
     await rulingsSwitch(page).check();
+    // The address and the list have taken the switch in before they are copied.
+    await expectParams(page, { q: "cache", ...FILTERED, rulings: "on" });
+    await expect(page.locator(".card-slot:not(:has(.rulings-badge))")).toHaveCount(0);
     const before = await shownList(page);
     expect(before.length).toBeGreaterThan(0);
     const copied = page.url();
@@ -104,10 +115,10 @@ test.describe("changing the view on the page", () => {
     await fresh.route(ANALYTICS, (route) => route.abort());
     const other = await fresh.newPage();
     await other.goto(copied);
-    expect(await shownList(other)).toEqual(before);
+    await expectList(other, before);
     await expect(searchBox(other)).toHaveValue("cache");
     await expect(rulingsSwitch(other)).toBeChecked();
-    expect(other.url()).toBe(copied);
+    await expect(other).toHaveURL(copied);
     await fresh.close();
     expectHealthyPage(page);
   });
@@ -119,35 +130,35 @@ test.describe("changing the view on the page", () => {
     const cavesOnly = await shownList(page);
     await openFilters(page);
     await sortButton(page, "Name").click();
-    expect(params(page)).toEqual({ kind: "cave,guild,objective", sort: "name" });
+    await expectParams(page, { kind: "cave,guild,objective", sort: "name" });
     // As it reads in the address bar.
     expect(new URL(page.url()).search).toBe("?kind=cave,guild,objective&sort=name");
 
     await page.goBack();
-    expect(params(page)).toEqual({ kind: "cave,guild,objective" });
+    await expectParams(page, { kind: "cave,guild,objective" });
     await expect(sortButton(page, "Number")).toHaveClass(/active/);
-    expect(await shownList(page)).toEqual(cavesOnly);
+    await expectList(page, cavesOnly);
 
     await page.goBack();
-    expect(params(page)).toEqual({});
+    await expectParams(page, {});
     await expect(typeCounter(page, "Dragon Cards")).not.toHaveClass(/disabled/);
-    expect(await shownList(page)).toEqual(full);
+    await expectList(page, full);
 
     await page.goForward();
-    expect(params(page)).toEqual({ kind: "cave,guild,objective" });
+    await expectParams(page, { kind: "cave,guild,objective" });
     await expect(page.locator(".dragon-card")).toHaveCount(0);
 
     await page.goForward();
-    expect(params(page)).toEqual({ kind: "cave,guild,objective", sort: "name" });
+    await expectParams(page, { kind: "cave,guild,objective", sort: "name" });
     await expect(sortButton(page, "Name")).toHaveClass(/active/);
     expectHealthyPage(page);
   });
 
   test("a search is one Back step, not one per letter", async ({ page }) => {
     await searchBox(page).pressSequentially("grazer");
-    await expect.poll(() => params(page)).toEqual({ q: "grazer" });
+    await expectParams(page, { q: "grazer" });
     await page.goBack();
-    expect(params(page)).toEqual({});
+    await expectParams(page, {});
     await expect(searchBox(page)).toHaveValue("");
     await expect(cards(page)).toHaveCount(30);
     expectHealthyPage(page);
@@ -155,16 +166,17 @@ test.describe("changing the view on the page", () => {
 
   test("the Has rulings switch is kept in the address", async ({ page }) => {
     await rulingsSwitch(page).check();
-    expect(params(page)).toEqual({ rulings: "on" });
+    await expectParams(page, { rulings: "on" });
+    // Only entries with rulings are left before the list is read.
+    await expect(page.locator(".card-slot:not(:has(.rulings-badge))")).toHaveCount(0);
     const withRulings = await shownList(page);
     expect(withRulings.length).toBeGreaterThan(0);
-    expect(await page.locator(".card-slot:not(:has(.rulings-badge))").count()).toBe(0);
     await page.reload();
     await expect(rulingsSwitch(page)).toBeChecked();
-    expect(await shownList(page)).toEqual(withRulings);
+    await expectList(page, withRulings);
     await page.goBack();
     await expect(rulingsSwitch(page)).not.toBeChecked();
-    expect(params(page)).toEqual({});
+    await expectParams(page, {});
     expectHealthyPage(page);
   });
 
@@ -173,7 +185,7 @@ test.describe("changing the view on the page", () => {
     await page.locator(".rulings-badge").first().click();
     await expect(page.getByRole("dialog")).toBeVisible();
     await page.goBack();
-    expect(params(page)).toEqual({});
+    await expectParams(page, {});
     await expect(page.getByRole("dialog")).toBeHidden();
     await expect(rulingsSwitch(page)).not.toBeChecked();
     expectHealthyPage(page);
@@ -186,7 +198,7 @@ test("Back from the first view leaves the site as before", async ({ page }) => {
   await page.goto("./?sort=name");
   await expect(cards(page).first()).toBeVisible();
   await page.goBack();
-  expect(page.url()).toBe("about:blank");
+  await expect(page).toHaveURL("about:blank");
 });
 
 test("a broken address shows the full list and is tidied", async ({ page }) => {
@@ -195,6 +207,6 @@ test("a broken address shows the full list and is tidied", async ({ page }) => {
   await expect(slots(page)).toHaveCount(30);
   await expect(typeCounter(page, "Dragon Cards")).toHaveText("263");
   // Only the part that makes sense is kept.
-  expect(params(page)).toEqual({ order: "desc" });
+  await expectParams(page, { order: "desc" });
   expectHealthyPage(page);
 });
