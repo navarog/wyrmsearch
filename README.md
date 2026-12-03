@@ -2,6 +2,13 @@
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+## Fonts
+
+Card and interface text is set in [Barlow Condensed](https://github.com/jpt/barlow) by Jeremy Tribby
+and card names in [Amarante](https://github.com/google/fonts/tree/main/ofl/amarante) by Sorkin Type,
+both under the SIL Open Font License 1.1. The font file, its licence and how it was made are in
+[src/assets/fonts](src/assets/fonts/README.md).
+
 ## Available Scripts
 
 In the project directory, you can run:

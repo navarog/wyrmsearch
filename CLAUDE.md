@@ -21,7 +21,7 @@ WyrmSearch is a React-based card search application for dragon and cave cards. T
 
 ### Key Technologies
 - **FlexSearch**: Full-text search engine for card indexing by name, ability, and number
-- **Material-UI (@mui/material)**: UI components including Accordion, TextField, and ThemeProvider with custom "Acumin Pro Condensed" font
+- **Material-UI (@mui/material)**: UI components including Accordion, TextField, and ThemeProvider with custom "Barlow Condensed" font
 - **react-infinite-scroll-component**: Handles paginated card display
 - **Custom text rendering**: Supports markdown-like syntax in card text ([icons], *bold*, VP tokens)
 

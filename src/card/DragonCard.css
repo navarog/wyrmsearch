@@ -96,7 +96,7 @@
 
       .number {
         font-size: 5cqw;
-        font-family: "Acumin Pro Condensed", sans-serif;
+        font-family: "Barlow Condensed", sans-serif;
         text-align: end;
         width: 12cqw;
       }
@@ -125,7 +125,7 @@
           justify-content: center;
           align-items: center;
           font-size: 8cqw;
-          font-family: "Acumin Pro Condensed", sans-serif;
+          font-family: "Barlow Condensed", sans-serif;
           font-weight: bolder;
           text-shadow: 0px 0px 0.18em white;
         }
@@ -134,7 +134,7 @@
       .per-text {
         text-align: center;
         font-size: 4cqw;
-        font-family: "Acumin Pro Condensed", sans-serif;
+        font-family: "Barlow Condensed", sans-serif;
         font-weight: normal;
         font-style: italic;
         margin-top: -1cqw;
@@ -144,7 +144,7 @@
       .size {
         font-size: 6cqw;
         font-weight: 600;
-        font-family: "Acumin Pro Condensed", sans-serif;
+        font-family: "Barlow Condensed", sans-serif;
         width: min-content;
         margin-left: auto;
         margin-right: auto;
@@ -182,7 +182,7 @@
     .ability {
       display: flex;
       flex-direction: column;
-      font-family: "Acumin Pro Condensed", sans-serif;
+      font-family: "Barlow Condensed", sans-serif;
       width: 100%;
       .ability-icon {
         width: 12cqw;
