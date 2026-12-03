@@ -49,7 +49,7 @@ The `handleSearch` reducer in Search.jsx:
 - `src/rulings/` renders the gavel marker, the rulings dialog and the "Has rulings" switch; App.js applies that filter after the search, so Search.jsx is untouched
 
 ### Guild and objective tiles
-- `src/assets/tiles.json` is hand-written from the publisher's rulebooks: the 4-5 player side of 8 guild tiles and 9 objective faces, each with its source document and page. Tiles the rulebooks do not show in full (the Guild of Magicians, every 2-3 player side, the other objective faces) are left out on purpose
+- `src/assets/tiles.json` is hand-written from the publisher's rulebooks: the 4-5 player side of 8 guild tiles and 11 objective faces, each with its source document and page. Tiles the rulebooks do not show in full (the Guild of Magicians, every 2-3 player side, the other objective faces) are left out on purpose
 - Icons in the text use the same `[Icon]`, `[VP-n]` and `*bold*` syntax as the cards
 - `src/tiles/tiles.js` joins cards and tiles into `entries` (tiles sort after the cards); App.js and Search.jsx list and index `entries`, so tiles are found by the text search and have their own type toggles
 - Tile ids are strings (`guild-…`, `objective-…`), so they never collide with card ids; `cards.json` is unchanged, and the page description still counts cards only

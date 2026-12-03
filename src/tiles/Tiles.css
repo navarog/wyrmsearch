@@ -2,6 +2,8 @@
 
 .card-slot.slot-guild {
   grid-column: span 2;
+  /* Guild tiles differ in height: line up their tops, not their bottoms */
+  align-self: start;
 }
 
 .guild-tile,
@@ -201,6 +203,10 @@
   .objective-note {
     font-size: max(11px, 6cqw);
     margin-top: 2cqw;
+  }
+
+  .tile-source {
+    padding: 0 9cqw 3cqw 12cqw;
   }
 
   .objective-automa {

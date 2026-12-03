@@ -136,7 +136,7 @@
     "name": "Hatchlings on your player mat",
     "automa": [0, 0, 1, 2],
     "expansion": "base",
-    "source": { "document": "Wyrmspan rulebook (r19)", "pages": [14] }
+    "source": { "document": "Wyrmspan rulebook (r19)", "pages": [1, 14] }
   },
   {
     "id": "objective-medium-dragons",
@@ -144,7 +144,7 @@
     "name": "Medium Dragons on your player mat",
     "automa": [0, 1, 2, 3],
     "expansion": "base",
-    "source": { "document": "Wyrmspan Automa rulebook (r6)", "pages": [5] }
+    "source": { "document": "Wyrmspan rulebook (r19)", "pages": [1] }
   },
   {
     "id": "objective-large-dragons",
@@ -169,6 +169,24 @@
     "automa": [0, 1, 3, 5],
     "expansion": "base",
     "source": { "document": "Wyrmspan rulebook (r19)", "pages": [14] }
+  },
+  {
+    "id": "objective-crimson-cavern",
+    "type": "Objective",
+    "name": "Dragons & cave cards in your Crimson Cavern",
+    "note": "(Include cave cards covered by a dragon.)",
+    "automa": [1, 2, 4, 5],
+    "expansion": "base",
+    "source": { "document": "Wyrmspan rulebook (r19)", "pages": [1] }
+  },
+  {
+    "id": "objective-amethyst-abyss",
+    "type": "Objective",
+    "name": "Dragons & cave cards in your Amethyst Abyss",
+    "note": "(Include cave cards covered by a dragon.)",
+    "automa": [1, 2, 4, 5],
+    "expansion": "base",
+    "source": { "document": "Wyrmspan rulebook (r19)", "pages": [1] }
   },
   {
     "id": "objective-cost-gold",

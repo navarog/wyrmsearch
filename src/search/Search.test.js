@@ -112,7 +112,7 @@ describe("guild and objective tiles", () => {
     const result = find({});
     expect(result).toHaveLength(entries.length);
     expect(result.slice(dragonCount + caveCount).map((e) => e.type)).toEqual(
-      [...Array(8).fill("Guild"), ...Array(9).fill("Objective")]
+      [...Array(8).fill("Guild"), ...Array(11).fill("Objective")]
     );
   });
 

@@ -3,7 +3,7 @@ import tileData from "../assets/tiles.json";
 
 // Guild tiles and objective tiles, typed in from the publisher's rulebooks
 // (see the "source" of each entry). Only tiles whose full text the rulebooks
-// show are included: the 4-5 player side of 8 guilds and 9 objective faces.
+// show are included: the 4-5 player side of 8 guilds and 11 objective faces.
 
 // Where players can download the rulebooks the sources refer to
 export const RULES_PAGE = "https://stonemaiergames.com/games/wyrmspan/rules-faq/";

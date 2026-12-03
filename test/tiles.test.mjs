@@ -3,8 +3,8 @@
 // Sources (Stonemaier's own PDFs, linked from stonemaiergames.com/games/wyrmspan/rules-faq/):
 // - Wyrmspan rulebook r19, 16 pages. p.1 component list: "4 (double-sided) Dragon Guild tiles",
 //   "10 (double-sided) objective tiles". The 4-5 player side of the 4 guilds is drawn on p.1
-//   (Seafarers also full size on p.12); 4 objective faces are drawn on p.14.
-// - Wyrmspan Automa rulebook r6, 8 pages. p.5 draws the "Medium Dragons" objective.
+//   (Seafarers also full size on p.12); 4 objective faces are drawn on p.1 and 4 others on p.14.
+// - Wyrmspan Automa rulebook r6, 8 pages (named as a possible source; no entry uses it now).
 // - Dragon Academy rulebook r10, 8 pages. p.1 component list: "5 double-sided Dragon Guild
 //   tiles", "7 double-sided objective tiles"; p.1 draws the 4-5 player side of 4 guilds and
 //   4 objective faces.
@@ -62,8 +62,8 @@ test("the site lists every side the rulebooks show in full, and only those", () 
   assert.equal(count(guilds, "base"), 4);
   assert.equal(count(guilds, "academy"), 4);
   assert.ok(guilds.every((g) => g.players === "4-5"));
-  // Base: 4 faces on p.14 and 1 in the Automa rulebook p.5; DA: 4 faces on p.1
-  assert.equal(count(objectives, "base"), 5);
+  // Base: 4 faces on p.1 and 4 on p.14 (Hatchlings is on both); DA: 4 faces on p.1
+  assert.equal(count(objectives, "base"), 7);
   assert.equal(count(objectives, "academy"), 4);
 });
 
@@ -81,9 +81,10 @@ test("existing tile ids are unchanged", () => {
   assert.deepEqual(tiles.map((t) => t.id).sort(), [
     "guild-gamblers-4-5", "guild-highlands-4-5", "guild-kings-4-5", "guild-merchants-4-5",
     "guild-plains-4-5", "guild-rainforest-4-5", "guild-seafarers-4-5", "guild-veterinary-4-5",
-    "objective-cached-resources", "objective-cost-gold", "objective-cost-meat", "objective-eggs",
-    "objective-entice-coins", "objective-hatchlings", "objective-large-dragons",
-    "objective-medium-dragons", "objective-printed-4-vp",
+    "objective-amethyst-abyss", "objective-cached-resources", "objective-cost-gold",
+    "objective-cost-meat", "objective-crimson-cavern", "objective-eggs", "objective-entice-coins",
+    "objective-hatchlings", "objective-large-dragons", "objective-medium-dragons",
+    "objective-printed-4-vp",
   ]);
 });
 
