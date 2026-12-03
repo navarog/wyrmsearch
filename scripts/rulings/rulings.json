@@ -1,0 +1,3009 @@
+{
+ "rulings": [
+  {
+   "id": "c-web-toed-serpent-column",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 94,
+     "name": "Pacifistic Web-Toed Serpent"
+    }
+   ],
+   "text": "Lay the eggs on the dragons in this dragon's column, as printed. A trailer that showed them laid along the row was an editing mistake.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-1/#comment-65403",
+     "comment": 65403,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-01-03",
+     "quote": "You've been playing correctly; it's just an editing mistake in the video.",
+     "question": 65395
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c-discount-no-entice-coin",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 234,
+     "name": "Cave card 52"
+    },
+    {
+     "id": 235,
+     "name": "Cave card 53"
+    },
+    {
+     "id": 236,
+     "name": "Cave card 54"
+    }
+   ],
+   "text": "Playing the dragon is not the Entice action, so there is no Entice coin to pay: you pay only the dragon's printed cost, minus the discount.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-3/#comment-66818",
+     "comment": 66818,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-02-03",
+     "quote": "No, just the cost printed on the dragon: You're just putting the dragon into play, not taking the Entice action.",
+     "question": 66817
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-21/#comment-136917",
+     "comment": 136917,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-11-02",
+     "quote": "Since you're not performing the Entice action, there's no coin to pay–you're only paying the cost printed on the dragon card (minus the discount).",
+     "question": 136916
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c-discount-from-hand",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 234,
+     "name": "Cave card 52"
+    },
+    {
+     "id": 235,
+     "name": "Cave card 53"
+    },
+    {
+     "id": 236,
+     "name": "Cave card 54"
+    }
+   ],
+   "text": "The dragon must come from your hand, not from the display.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-6/#comment-67421",
+     "comment": 67421,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-02-25",
+     "quote": "Unless an ability specifically says otherwise, you can only play cards from your hand.",
+     "question": 67416
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-25/#comment-91886",
+     "comment": 91886,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-09-28",
+     "quote": "Unless it says to play it from the display, the default is always to play it from your hand.",
+     "question": 91885
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-19/#comment-130940",
+     "comment": 130940,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-08-10",
+     "quote": "Only from your hand.",
+     "question": 130939
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c-discount-any-space",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 234,
+     "name": "Cave card 52"
+    },
+    {
+     "id": 235,
+     "name": "Cave card 53"
+    },
+    {
+     "id": 236,
+     "name": "Cave card 54"
+    }
+   ],
+   "text": "The dragon may go into any excavated space it can use, not only the cave where this card was placed.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-3/#comment-66965",
+     "comment": 66965,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-02-09",
+     "quote": "Any excavated space is eligible.",
+     "question": 66961
+    }
+   ],
+   "confidence": "high",
+   "note": "Asked about cave card 52; caves 53 and 54 have the same text."
+  },
+  {
+   "id": "c-discount-meaning",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 234,
+     "name": "Cave card 52"
+    },
+    {
+     "id": 235,
+     "name": "Cave card 53"
+    },
+    {
+     "id": 236,
+     "name": "Cave card 54"
+    }
+   ],
+   "text": "The discount takes 1 item off the dragon's printed cost; it does not mean you pay only 1. It cannot remove a coin, because coins are not resources.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-13/#comment-70230",
+     "comment": 70230,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-06-28",
+     "quote": "A discount is 1 less than the printed cost",
+     "question": 70227
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-23/#comment-149434",
+     "comment": 149434,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-03-04",
+     "quote": "Coins are not resources (resources are meat, milk, gold, and gem), so anything that discounts resources only applies to meat, milk, gold, and gems.",
+     "question": 149432
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c-discount-onto-new-cave",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 234,
+     "name": "Cave card 52"
+    },
+    {
+     "id": 235,
+     "name": "Cave card 53"
+    },
+    {
+     "id": 236,
+     "name": "Cave card 54"
+    }
+   ],
+   "text": "The dragon may be played onto the cave card you have just placed.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-18/#comment-120514",
+     "comment": 120514,
+     "author": "Jamey Stegmaier",
+     "role": "publisher-guest",
+     "date": "2025-04-12",
+     "quote": "You can!",
+     "question": 120501
+    }
+   ],
+   "confidence": "medium",
+   "reason": "Only source is a comment posted under the name Jamey Stegmaier without the site account; the question also did not name a card."
+  },
+  {
+   "id": "c-ancient-one-different",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 66,
+     "name": "Ancient One"
+    }
+   ],
+   "text": "The 2 benefits must be of different types (for example 1 dragon card and 1 resource), not 2 of the same.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-3/#comment-67404",
+     "comment": 67404,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-02-25",
+     "quote": "it's saying that the types of benefits you choose must be different (e.g., 1 dragon card and 1 food).",
+     "question": 67400
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c-free-cave-no-egg",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 240,
+     "name": "Cave card 58"
+    },
+    {
+     "id": 241,
+     "name": "Cave card 59"
+    },
+    {
+     "id": 242,
+     "name": "Cave card 60"
+    },
+    {
+     "id": 243,
+     "name": "Cave card 61"
+    },
+    {
+     "id": 244,
+     "name": "Cave card 62"
+    },
+    {
+     "id": 245,
+     "name": "Cave card 63"
+    },
+    {
+     "id": 246,
+     "name": "Cave card 64"
+    },
+    {
+     "id": 247,
+     "name": "Cave card 65"
+    }
+   ],
+   "text": "Playing the new cave card for free means no coin and no egg cost, even in the 3rd or 4th column.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-4/#comment-67032",
+     "comment": 67032,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-02-11",
+     "quote": "It completely removes the cost to placing the cave card (including the egg cost in columns 3 and 4).",
+     "question": 67023
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-26/#comment-108930",
+     "comment": 108930,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-12-27",
+     "quote": "Playing a cave for free negates both the coin and egg costs.",
+     "question": 108894
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-26/#comment-109815",
+     "comment": 109815,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-01-05",
+     "quote": "Since it says to play that cave card for free, you ignore the egg cost.",
+     "question": 109799
+    }
+   ],
+   "confidence": "high",
+   "note": "Asked about cave cards 60 and 65; caves 58 to 65 all say \"immediately play it for free\"."
+  },
+  {
+   "id": "c-endgame-conversion-once",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 85,
+     "name": "Northern Cavalier Wyvern"
+    },
+    {
+     "id": 86,
+     "name": "Equatorial Cavalier Wyvern"
+    },
+    {
+     "id": 143,
+     "name": "Playful Hornwyrn"
+    },
+    {
+     "id": 148,
+     "name": "Ophidian Recluse"
+    }
+   ],
+   "text": "Make the end-game conversion once. Where there are two options, choose one of them; you cannot repeat it to score more.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-7/#comment-67554",
+     "comment": 67554,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-03-03",
+     "quote": "you gain it once unless specifically noted otherwise.",
+     "question": 67553
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-11/#comment-68411",
+     "comment": 68411,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-04-11",
+     "quote": "At most you can gain 3 VP from this card",
+     "question": 68408
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-8/#comment-67970",
+     "comment": 67970,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-03-23",
+     "quote": "Nope, just once!",
+     "question": 67969
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-10/#comment-68253",
+     "comment": 68253,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-04-02",
+     "quote": "You can only use the conversion once.",
+     "question": 68252
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/",
+     "author": "Stonemaier Games, Rules & FAQ page",
+     "role": "publisher",
+     "date": null,
+     "faq": "If a dragon has an ability to convert 1 item into something else, how many times can you do the conversion?",
+     "quote": "You can do the conversion exactly as many times as noted on the card."
+    }
+   ],
+   "confidence": "high",
+   "note": "Answers name Equatorial Cavalier Wyvern, Ophidian Recluse and Playful Hornwyrm; Northern Cavalier Wyvern has the same two-option wording, and the FAQ answer covers all conversions."
+  },
+  {
+   "id": "c-tuck-gain-one-resource",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 79,
+     "name": "Hawkish Firevern"
+    },
+    {
+     "id": 150,
+     "name": "Fanged Broadwyrm"
+    },
+    {
+     "id": 151,
+     "name": "Shrieking Amphiptere"
+    }
+   ],
+   "text": "You gain 1 resource (meat, milk, gold or gem) shown in the tucked dragon's cost, not the whole cost. Coins and eggs in that cost cannot be gained.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/",
+     "author": "Stonemaier Games, Rules & FAQ page",
+     "role": "publisher",
+     "date": null,
+     "faq": "What exactly do I gain when using this ability: \"Tuck a dragon card from your hand here to gain [any resource] of the cost printed on the tucked dragon.\"?",
+     "quote": "For these dragons, you gain any 1 resource (meat, milk, gem, or gold) in the cost of the tucked dragon card. You do not gain all resources in that cost, as there is only 1 \"any resource\" icon in the ability description."
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-20/#comment-67463",
+     "comment": 67463,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-02-28",
+     "quote": "coins are not a resource (they're not one of the colors of the \"any resource\" icon), so you can't gain a coin from this ability.",
+     "question": 67462
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-12/#comment-69526",
+     "comment": 69526,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-05-25",
+     "quote": "Resources are milk, gold, gems, and meat, so no, you can't gain an egg or a coin.",
+     "question": 69525
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c-tuck-gain-only-when-explored",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 79,
+     "name": "Hawkish Firevern"
+    },
+    {
+     "id": 150,
+     "name": "Fanged Broadwyrm"
+    }
+   ],
+   "text": "This works only when your adventurer moves onto this dragon during Explore. Tucking a card here another way, for example at the end of the Golden Grotto, gains no resource.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-20/#comment-67534",
+     "comment": 67534,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-03-02",
+     "quote": "The Hawkish Firevern's ability is an \"if activated\" ability; so it's only activated when your adventurer meeple is on top of the card",
+     "question": 67530
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-26/#comment-111542",
+     "comment": 111542,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-01-21",
+     "quote": "you only activate the Hawkish Firevern's ability when your adventurer moves onto it during an Explore turn.",
+     "question": 111541
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-19/#comment-133830",
+     "comment": 133830,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-09-23",
+     "quote": "You only gain a resource from the tucked card when using this specific \"when explored\" ability (not \"whenever\").",
+     "question": 133828
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-26/#comment-173642",
+     "comment": 173642,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-09-09",
+     "quote": "So if you're at the end of the Golden Grotto, your adventurer isn't on the Broadwyrm and does not trigger its ability.",
+     "question": 173641
+    }
+   ],
+   "confidence": "high",
+   "note": "An earlier reply posted without the site account (132017) said the opposite for Fanged Broadwyrm; the signed-in reply later in the same thread (133830) corrects it."
+  },
+  {
+   "id": "c-shrieking-only-when-explored",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 151,
+     "name": "Shrieking Amphiptere"
+    }
+   ],
+   "text": "This works only when your adventurer moves onto this dragon during Explore. Tucking a card here another way, for example at the end of the Golden Grotto, gains no resource.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-16/#comment-107323",
+     "comment": 107323,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-12-16",
+     "quote": "You only gain the Shrieking Amphiptere's ability (which gains you exactly 1 resource) when your explorer activates it.",
+     "question": 107249
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-6/#comment-69291",
+     "comment": 69291,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-05-12",
+     "quote": "That ability triggers each time you tuck, no matter how you gain the tuck option.",
+     "question": 69290
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-11/#comment-68928",
+     "comment": 68928,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-04-25",
+     "quote": "Definitely, if you do what a hatchling wants you to do at any time, you gain the corresponding benefit.",
+     "question": 68926
+    }
+   ],
+   "confidence": "medium",
+   "reason": "The publisher answered this both ways for this card: yes in 2024 (69291, 68928), no in December 2024 (107323). The later answer matches every answer on Hawkish Firevern and Fanged Broadwyrm, which have the same text, but the owner should confirm before it is shown."
+  },
+  {
+   "id": "c-hawkish-coin-only-tuck",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 79,
+     "name": "Hawkish Firevern"
+    }
+   ],
+   "text": "You may tuck a dragon whose cost has no resource (only a coin, for example) just to have the tucked card; you gain nothing from its cost.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-8/#comment-67856",
+     "comment": 67856,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-03-15",
+     "quote": "That's correct!",
+     "question": 67855
+    }
+   ],
+   "confidence": "high",
+   "note": "Question: tuck a Tendering Mothdragon (cost: a coin) to gain the point for the tucked card and no resource."
+  },
+  {
+   "id": "c-savanna-dragonette",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 11,
+     "name": "Savanna Dragonette"
+    }
+   ],
+   "text": "You can keep caching milk here on later turns and gain a crystal each time; the 2 guild advancements for the 3rd milk come only once.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-20/#comment-67377",
+     "comment": 67377,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-02-24",
+     "quote": "Your example is exactly correct.",
+     "question": 67376
+    }
+   ],
+   "confidence": "high",
+   "note": "The player's example: cache milk to gain crystals indefinitely, advancing two on the guild only once."
+  },
+  {
+   "id": "c-egg-on-each-needs-room",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 106,
+     "name": "Puck's Horned Drake"
+    },
+    {
+     "id": 78,
+     "name": "Common Blue Gryphdragon"
+    }
+   ],
+   "text": "Eggs go only on dragons with room in their nests; a dragon with no nest, such as a hatchling, gets none. You need at least 3 dragons in the cave to use this.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-6/#comment-67422",
+     "comment": 67422,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-02-25",
+     "quote": "Correct, egg capacity always applies when laying eggs.",
+     "question": 67419
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-19/#comment-129909",
+     "comment": 129909,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-07-28",
+     "quote": "You can only place an egg if the dragon has room in their nest. This is a conditional benefit; to use it, you must have at least 3 dragons in this cave.",
+     "question": 129907
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c-gliding-taiga",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 103,
+     "name": "Gliding Taiga Drake"
+    }
+   ],
+   "text": "Up to 2x means up to 2 cards each round end. You gain the resource only when this dragon's own round-end ability tucks the card, not when another ability tucks under it.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-17/#comment-109369",
+     "comment": 109369,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-01-01",
+     "quote": "It's up to 2 cards (the 2x) tucked per round.",
+     "question": 109368
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-6/#comment-67423",
+     "comment": 67423,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-02-25",
+     "quote": "This ability only triggers at the end of the round, and only from itself (not other abilities).",
+     "question": 67420
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c-orthogonal-gryphdragon",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 50,
+     "name": "Aloof Gryphdragon"
+    },
+    {
+     "id": 128,
+     "name": "Red-Crested Gryphdragon"
+    }
+   ],
+   "text": "Count only the dragons directly left, right, above and below this gryphdragon, not dragons next to other dragons.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-7/#comment-67519",
+     "comment": 67519,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-03-01",
+     "quote": "It's referring to dragons that are adjacent to the Aloof Gryphdragon.",
+     "question": 67518
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-7/#comment-67725",
+     "comment": 67725,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-03-09",
+     "quote": "Orthogonal means directly to the left, right, up, or down.",
+     "question": 67721
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-27/#comment-116614",
+     "comment": 116614,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-03-02",
+     "quote": "you're looking at playful dragons immediately to the right, left, up and down of the dragon who wants to be near playful dragons.",
+     "question": 116608
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c-endgame-cache-double",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 16,
+     "name": "Common Grass Lindworm"
+    }
+   ],
+   "text": "Each milk on this dragon scores its 1 VP on top of the usual 1 VP for a cached resource, so 2 VP each.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-7/#comment-67611",
+     "comment": 67611,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-03-05",
+     "quote": "And yes, that is correct about the Common Grass Lindworm.",
+     "question": 67610
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-24/#comment-152153",
+     "comment": 152153,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-04-01",
+     "quote": "Double counting is correct.",
+     "question": 152152
+    }
+   ],
+   "confidence": "high",
+   "note": "The player's example scored 15 cached milk as 30 points."
+  },
+  {
+   "id": "c-endgame-tuck-double",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 17,
+     "name": "Keening Amphiptere"
+    }
+   ],
+   "text": "Each card tucked here scores its 1 VP on top of the usual 1 VP for a tucked card, so 2 VP each.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-17/#comment-109906",
+     "comment": 109906,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-01-06",
+     "quote": "if you have 3 cards tucked under the Keening Amphiptere, they're each worth 2 VP (for a total of 6 VP) at the end of the game instead of the standard 1.",
+     "question": 109905
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c-frugivorous",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 3,
+     "name": "Frugivorous Grazer"
+    }
+   ],
+   "text": "Each milk cached here by another ability gains you a crystal. Its own if-activated ability caches only 1 milk per visit.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-10/#comment-68354",
+     "comment": 68354,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-04-07",
+     "quote": "Yes, it's gain 1 per 1 cached. 2. No, the \"if activated\" ability is just to cache 1, so you can only cache 1 per visit.",
+     "question": 68353
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c-cackling",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 29,
+     "name": "Cackling Dragonette"
+    }
+   ],
+   "text": "Each card tucked here gives a guild advancement, so tucking 2 at once (for example at the end of the Golden Grotto) gives 2.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-22/#comment-68381",
+     "comment": 68381,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-04-09",
+     "quote": "You get a dragon guild advancement for every card you tuck behind the Cackling Dragonette, so you would get 2 guild in this example.",
+     "question": 68378
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c-free-dragon-coin",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 88,
+     "name": "Erudite Lung Dragon"
+    },
+    {
+     "id": 145,
+     "name": "Crafty Moray"
+    }
+   ],
+   "text": "Playing the dragon for free means no cost at all, including any coins or eggs in its cost.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-11/#comment-69160",
+     "comment": 69160,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-05-05",
+     "quote": "It does! Free is free. :)",
+     "question": 69159
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-14/#comment-73695",
+     "comment": 73695,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-07-24",
+     "quote": "That's right! :)",
+     "question": 73694
+    }
+   ],
+   "confidence": "high",
+   "note": "Erudite Lung Dragon: asked about a dragon with an extra coin in its cost. Crafty Moray: asked about eggs and coins in the cost."
+  },
+  {
+   "id": "c-erudite-no-space",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 88,
+     "name": "Erudite Lung Dragon"
+    }
+   ],
+   "text": "If you have no excavated space for the dragon, nothing happens.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-20/#comment-132256",
+     "comment": 132256,
+     "author": "Jamey Stegmaier",
+     "role": "publisher-guest",
+     "date": "2025-09-01",
+     "quote": "Unfortunately, without an excavated cave, nothing would happen.",
+     "question": 132242
+    }
+   ],
+   "confidence": "medium",
+   "reason": "Only source is a comment posted under the name Jamey Stegmaier without the site account."
+  },
+  {
+   "id": "c-solitary-remora",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 172,
+     "name": "Solitary Remora"
+    }
+   ],
+   "text": "\"Any\" means one: lay 1 egg on 1 adjacent dragon, not on each.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-22/#comment-68617",
+     "comment": 68617,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-04-15",
+     "quote": "The card says \"any\", not \"each\", so it's only 1 egg on 1 dragon.",
+     "question": 68616
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c-primeval-adjacent",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 60,
+     "name": "Primeval Wyrm"
+    }
+   ],
+   "text": "Adjacent dragons do not include this dragon itself.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-11/#comment-68656",
+     "comment": 68656,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-04-17",
+     "quote": "Adjacency does not include the dragon itself.",
+     "question": 68655
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c-left-neighbor-tie",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 113,
+     "name": "Avaricious Amphiptere"
+    },
+    {
+     "id": 46,
+     "name": "Owlatic Amphiptere"
+    },
+    {
+     "id": 102,
+     "name": "Miserly Amphiptere"
+    },
+    {
+     "id": 167,
+     "name": "Ringtail Serpent"
+    },
+    {
+     "id": 169,
+     "name": "Vanishing Creeper"
+    }
+   ],
+   "text": "A tie counts, including 0 against 0: if your left neighbour has no dragons in that cave, you have at least as many.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-13/#comment-69712",
+     "comment": 69712,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-06-05",
+     "quote": "You would even gain a crystal if you both had 0 dragons (a tie still counts for this ability).",
+     "question": 69696
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-12/#comment-69370",
+     "comment": 69370,
+     "author": "Joe Aubrey",
+     "role": "publisher",
+     "date": "2024-05-18",
+     "quote": "If they have 1 dragon and you also have 1 dragon, you have as many dragons as they do and you gain the benefit.",
+     "question": 69368
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-12/#comment-69406",
+     "comment": 69406,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-05-20",
+     "quote": "It doesn't! 0 still counts. :)",
+     "question": 69405
+    }
+   ],
+   "confidence": "high",
+   "note": "69712 names Avaricious Amphiptere; 69370 and 69406 answer the same \"at least as many dragons as your left neighbor\" wording without naming a card. 69370 is by Joe Aubrey."
+  },
+  {
+   "id": "c-prescient-keep",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 68,
+     "name": "Prescient Gryphdragon"
+    },
+    {
+     "id": 323,
+     "name": "Quarrelsome Firevern"
+    }
+   ],
+   "text": "Cards you draw and do not tuck go into your hand.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-12/#comment-69413",
+     "comment": 69413,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-05-21",
+     "quote": "you can draw that many cards, tuck up to 2 and whatever is not tucked is kept in your hand.",
+     "question": 69412
+    }
+   ],
+   "confidence": "high",
+   "note": "Asked about Prescient Gryphdragon; Quarrelsome Firevern ends with the same \"You may tuck up to 2 of them here.\""
+  },
+  {
+   "id": "c-genial-any-tuck",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 1,
+     "name": "Genial Mothdragon"
+    }
+   ],
+   "text": "Every card tucked here lays an egg, also when another ability tucks it; only the first line needs your adventurer.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-27/#comment-122257",
+     "comment": 122257,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-04-25",
+     "quote": "On hatchlings, it's only the first line that has the \"if activated by adventurer\" icon. The second line says \"Any time,\" so it really does mean any time.",
+     "question": 122251
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c-third-once",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 1,
+     "name": "Genial Mothdragon"
+    },
+    {
+     "id": 18,
+     "name": "Chittering Dragonette"
+    }
+   ],
+   "text": "The bonus for the 3rd card comes once per game, not for every 3rd card.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-12/#comment-69623",
+     "comment": 69623,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-05-30",
+     "quote": "You're correct–it's just once per game.",
+     "question": 69622
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-16/#comment-108085",
+     "comment": 108085,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-12-20",
+     "quote": "It's just a once-per-game ability when the third dragon is tucked, showing that the hatchling is all grown up.",
+     "question": 108084
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c-seedeating",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 10,
+     "name": "Seedeating Drake"
+    }
+   ],
+   "text": "Caching 2 milk here at once (for example at the end of the Crimson Cavern) lays 2 eggs.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-13/#comment-69680",
+     "comment": 69680,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-06-04",
+     "quote": "2 eggs. :)",
+     "question": 69677
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c-mellifera",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 12,
+     "name": "Mellifera Feydragon"
+    }
+   ],
+   "text": "Any meat cached here gains you a milk, also from other abilities such as the end of the Crimson Cavern.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-24/#comment-153383",
+     "comment": 153383,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-04-11",
+     "quote": "Yes, it triggers from any cache of meat on this dragon",
+     "question": 153382
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c-minor-sharpclaw",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 105,
+     "name": "Minor Sharpclaw"
+    }
+   ],
+   "text": "It counts only the aggressive dragons in this cave on your own mat, not other players', and the loss is not optional.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-13/#comment-70283",
+     "comment": 70283,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-07-02",
+     "quote": "your abilities only impact you and only look at your player mat (unless otherwise stated).",
+     "question": 70282
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-25/#comment-161008",
+     "comment": 161008,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-06-28",
+     "quote": "It's definitely mandatory.",
+     "question": 161007
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c-guild-markers",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 43,
+     "name": "Tawny Northern Drake"
+    }
+   ],
+   "text": "Count only your own markers, and only those on end-game scoring spaces of the Dragon Guild.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-14/#comment-78846",
+     "comment": 78846,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-08-10",
+     "quote": "This part of scoring is referring only to your markers on the dragon guild that are on end-game scoring spaces.",
+     "question": 78804
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/",
+     "author": "Stonemaier Games, Rules & FAQ page",
+     "role": "publisher",
+     "date": null,
+     "faq": "For the \"Markers on the Dragon Guild\" at the end of the game, does it refer to the number of actual markers or just the End Game points? Or both?",
+     "quote": "This refers to markers on the Dragon Guild aligned with END GAME scoring benefits."
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c-basilisk-own-markers",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 116,
+     "name": "Antediluvian Basilisk"
+    }
+   ],
+   "text": "Count only your own markers on the Dragon Guild, not other players'.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-14/#comment-78846",
+     "comment": 78846,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-08-10",
+     "quote": "This part of scoring is referring only to your markers on the dragon guild",
+     "question": 78804
+    }
+   ],
+   "confidence": "high",
+   "note": "The question named cards #44 and #117 and asked whether to count only your markers or everyone's."
+  },
+  {
+   "id": "c-basilisk-endgame-spaces",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 116,
+     "name": "Antediluvian Basilisk"
+    }
+   ],
+   "text": "Count only your markers on end-game scoring spaces of the Dragon Guild.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-14/#comment-78846",
+     "comment": 78846,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-08-10",
+     "quote": "This part of scoring is referring only to your markers on the dragon guild that are on end-game scoring spaces.",
+     "question": 78804
+    }
+   ],
+   "confidence": "medium",
+   "reason": "The answer is worded about end-game scoring, but this card tucks cards at round end and does not score, so it is unclear whether the end-game-spaces limit applies to it."
+  },
+  {
+   "id": "c-guarding-horned",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 62,
+     "name": "Guarding Horned Drake"
+    }
+   ],
+   "text": "The egg comes only from this dragon's own round-end tuck, once per round; cards tucked here in other ways give no egg.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-26/#comment-111542",
+     "comment": 111542,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-01-21",
+     "quote": "You can only activate the Guarding Horned Drake's ability once per round at the end of round. While there are other ways to tuck cards behind that card, doing so won't give you a bonus.",
+     "question": 111541
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c-blue-keeper",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 152,
+     "name": "Blue Keeper"
+    }
+   ],
+   "text": "Cache 1 resource and lay 1 egg, not 1 egg per resource.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-26/#comment-113373",
+     "comment": 113373,
+     "author": "Jamey Stegmaier",
+     "role": "publisher-guest",
+     "date": "2025-02-09",
+     "quote": "You are correct. That icon means \"any 1 resource\".",
+     "question": 113340
+    }
+   ],
+   "confidence": "medium",
+   "reason": "Only source is a comment posted under the name Jamey Stegmaier without the site account."
+  },
+  {
+   "id": "c-swap",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 248,
+     "name": "Cave card 66"
+    },
+    {
+     "id": 156,
+     "name": "Wily Lindworm"
+    }
+   ],
+   "text": "Pick any 2 dragons on your mat; they switch places with each other.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-10/#comment-68283",
+     "comment": 68283,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-04-04",
+     "quote": "You'll choose any 2 dragon cards on your mat, and swap them (dragon A goes to the position of dragon B, dragon B goes to the position of dragon A).",
+     "question": 68282
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-23/#comment-144038",
+     "comment": 144038,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-01-17",
+     "quote": "That means 2 dragons switch places on your mat.",
+     "question": 144037
+    }
+   ],
+   "confidence": "high",
+   "note": "Asked about the cave card; Wily Lindworm has the same swap text."
+  },
+  {
+   "id": "c-train-twice",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 338,
+     "name": "Cave card 76"
+    },
+    {
+     "id": 339,
+     "name": "Cave card 77"
+    }
+   ],
+   "text": "You may train the same fledgling twice, or two fledglings once each.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-22/#comment-142090",
+     "comment": 142090,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-01-03",
+     "quote": "Either–it's your choice.",
+     "question": 142089
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c-cave84-mat",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 346,
+     "name": "Cave card 84"
+    }
+   ],
+   "text": "Choose any 2 different \"when explored\" abilities printed on your mat, including those at the end of a cave, even if that cave is not full or your dragons do not reach it.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-23/#comment-148718",
+     "comment": 148718,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-02-26",
+     "quote": "You can choose any 2 different abilities that are printed on your player mat, even if the cave isn't full or if you haven't reached that part of the mat with dragons.",
+     "question": 148717
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-23/#comment-148824",
+     "comment": 148824,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-02-27",
+     "quote": "Any \"when explored\" ability on the mat (including at the end of caves) is eligible, but you can't choose the same ability twice.",
+     "question": 148823
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c-cave84-not-cards",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 346,
+     "name": "Cave card 84"
+    }
+   ],
+   "text": "Abilities on your dragon cards do not count, only those printed on the mat.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-23/#comment-150477",
+     "comment": 150477,
+     "author": "Jamey Stegmaier",
+     "role": "publisher-guest",
+     "date": "2026-03-15",
+     "quote": "it only applies to abilities printed on the mat, not on played cards.",
+     "question": 148824
+    }
+   ],
+   "confidence": "medium",
+   "reason": "Only source is a comment posted under the name Jamey Stegmaier without the site account (the card text already says \"printed on your player mat\")."
+  },
+  {
+   "id": "c-pugnacious-no-wrap",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 260,
+     "name": "Pugnacious Amphiptere"
+    }
+   ],
+   "text": "The mat does not wrap around: the Crimson Cavern is not adjacent to the Amethyst Abyss.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-21/#comment-137907",
+     "comment": 137907,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-11-16",
+     "quote": "The board doesn't wrap around, so the Crimson Cavern doesn't connect to the Amethyst Abyss.",
+     "question": 137901
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c-arrows",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 324,
+     "name": "Archaic Striated Serpent"
+    }
+   ],
+   "text": "Count the arrows printed on all your fledglings, whether or not they are trained.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-20/#comment-133794",
+     "comment": 133794,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-09-22",
+     "quote": "So you'll just look at all fledglings on your player mat and count the arrows printed on their cards. Their training status doesn't matter for this card.",
+     "question": 133793
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-23/#comment-144938",
+     "comment": 144938,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-01-24",
+     "quote": "You're just counting arrow icons.",
+     "question": 144937
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c-primordiasaur-coin",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 71,
+     "name": "Primordiasaur"
+    }
+   ],
+   "text": "A coin gained from the guild at the end of round 4 is kept and is worth 1 VP at the end of the game.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-20/#comment-133968",
+     "comment": 133968,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-09-24",
+     "quote": "You would gain the coin, and it's worth 1 VP at the end of the game.",
+     "question": 133966
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c-lupine",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 317,
+     "name": "Eastern Lupine Serpent"
+    }
+   ],
+   "text": "The 2 round-end abilities must be different, and an untrained fledgling's purple ability cannot be chosen.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-24/#comment-150691",
+     "comment": 150691,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-03-17",
+     "quote": "They need to be different abilities.",
+     "question": 150689
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-20/#comment-134368",
+     "comment": 134368,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-09-30",
+     "quote": "Before a fledgling has been fully trained, its purple ability is inactive, and no in-game ability may activate it.",
+     "question": 134358
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c-fledgling-self",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 292,
+     "name": "Precocious Amphiptere"
+    },
+    {
+     "id": 293,
+     "name": "Blooming Sharpclaw"
+    }
+   ],
+   "text": "Their end-game ability counts the fledgling itself when its own cost qualifies.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/dragon-academy/comment-page-5/#comment-144544",
+     "comment": 144544,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-01-21",
+     "quote": "They do! :)",
+     "question": 144529
+    }
+   ],
+   "confidence": "medium",
+   "reason": "The question mixed up the fledgling's cost with its training cost, and a later answer (144430) says only the cost at the upper left counts, so it is unclear what \"They do\" confirms."
+  },
+  {
+   "id": "c-penurious",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 110,
+     "name": "Penurious Red Wyrm"
+    }
+   ],
+   "text": "Gain any resource for each aggressive dragon in this cave, this one included; you may cache up to 2 of them here and keep the rest.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-24/#comment-151820",
+     "comment": 151820,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-03-28",
+     "quote": "if you have 3 aggressive dragons (2 others and the Penurious Red wyrm itself), you will gain any 3 resources (e.g., 2 milk and 1 gem). You can then cache 2 of them on the Wyrm",
+     "question": 151818
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c-zestful",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 282,
+     "name": "Zestful Feydragon"
+    }
+   ],
+   "text": "A dragon you play with this at round end can use its own round-end ability in the same round.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-25/#comment-161281",
+     "comment": 161281,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-07-01",
+     "quote": "Yes, you would trigger its \"end of round\" ability in the same round it enters play.",
+     "question": 161271
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-25/#comment-159265",
+     "comment": 159265,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-06-08",
+     "quote": "The rules say that you can activate end of round abilities in any order–they don't happen simultaneously.",
+     "question": 159264
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c-contrary",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 153,
+     "name": "Contrary Lung Dragon"
+    }
+   ],
+   "text": "Caching the meat is optional; you may keep it in your supply.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-25/#comment-161574",
+     "comment": 161574,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-07-03",
+     "quote": "154 says to gain 1 meat, so it goes into your supply unless you choose to cache it",
+     "question": 161571
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "c-capable",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 279,
+     "name": "Capable Dragonette"
+    }
+   ],
+   "text": "\"Here\" means only this dragon: eggs that do not fit are not placed elsewhere.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-24/#comment-149715",
+     "comment": 149715,
+     "author": "Jamey Stegmaier",
+     "role": "publisher-guest",
+     "date": "2026-03-07",
+     "quote": "Since it specifies \"here,\" the power only lets you gain eggs on this dragon if they have room.",
+     "question": 149714
+    }
+   ],
+   "confidence": "medium",
+   "reason": "Only source is a comment posted under the name Jamey Stegmaier without the site account."
+  },
+  {
+   "id": "c-hirsute",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 337,
+     "name": "Hirsute Horned Colossus"
+    }
+   ],
+   "text": "Only the coins in a dragon's cost at the upper left count, not coins in a fledgling's training cost.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-21/#comment-139131",
+     "comment": 139131,
+     "author": "Jamey Stegmaier",
+     "role": "publisher-guest",
+     "date": "2025-12-05",
+     "quote": "That dragon is only looking at the Leningrad coat to play dragons (upper left).",
+     "question": 139114
+    }
+   ],
+   "confidence": "medium",
+   "reason": "Only source is a comment posted under the name Jamey Stegmaier without the site account, and its wording is garbled; a signed-in answer (144430) says the same for the Merchants Guild."
+  },
+  {
+   "id": "c-beetlesmasher",
+   "scope": "card",
+   "cards": [
+    {
+     "id": 288,
+     "name": "Barb-Scaled Beetlesmasher"
+    }
+   ],
+   "text": "Fledglings count as fledglings whether or not they are trained.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/dragon-academy/comment-page-5/#comment-151396",
+     "comment": 151396,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-03-24",
+     "quote": "Yes, they're fledglings whether or not you've fully trained them.",
+     "question": 151389
+    }
+   ],
+   "confidence": "low",
+   "reason": "Unclear what it answers. The player asked whether this fledgling's end-game ability scores before it is fully trained; the Dragon Academy rulebook says an untrained fledgling's purple ability is inactive."
+  },
+  {
+   "id": "g-optional",
+   "scope": "general",
+   "text": "Most abilities are optional. An ability that gives other players something must be activated, and each player then chooses whether to use it.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/",
+     "author": "Stonemaier Games, Rules & FAQ page",
+     "role": "publisher",
+     "date": null,
+     "faq": "Are \"if activated\" and \"once per round\" abilities optional?",
+     "quote": "Most abilities are optional, unless they offer a benefit to other players."
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-4/#comment-66983",
+     "comment": 66983,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-02-09",
+     "quote": "If a player has an ability that helps other players, they must activate it.",
+     "question": 66976
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-play-benefit-cost",
+   "scope": "general",
+   "text": "A benefit that lets you play a dragon or a cave is not the Entice or Excavate action, so you never pay that action's coin. You still pay the dragon's printed cost, or a cave's egg cost in columns 3 and 4, unless the benefit says \"for free\".",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/",
+     "author": "Stonemaier Games, Rules & FAQ page",
+     "role": "publisher",
+     "date": null,
+     "faq": "If an ability instructs me to play a dragon or cave at a discount or for free, do I still pay the Entice or Excavate coin cost to play that dragon or cave?",
+     "quote": "No, you only pay an action's coin cost when taking that action."
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-26/#comment-109793",
+     "comment": 109793,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-01-05",
+     "quote": "You still pay the cost on the dragon unless specifically noted otherwise by the benefit.",
+     "question": 109792
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-22/#comment-141981",
+     "comment": 141981,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-01-02",
+     "quote": "if you have a card that says \"play a cave for free,\" you ignore the egg cost. If you have a card that says, \"play a cave\", you must pay the egg cost.",
+     "question": 141975
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-free-is-free",
+   "scope": "general",
+   "text": "\"For free\" means no cost at all: no resources, coins or eggs in a dragon's cost, and no egg cost for a cave in columns 3 and 4. \"Excavate for free\" and \"play a cave for free\" mean the same.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-6/#comment-67470",
+     "comment": 67470,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-02-29",
+     "quote": "Free means free–no cost at all. :)",
+     "question": 67467
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-26/#comment-109815",
+     "comment": 109815,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-01-05",
+     "quote": "If a benefit says to play a dragon or cave card for free, these are the costs you ignore.",
+     "question": 109799
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-15/#comment-89101",
+     "comment": 89101,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-09-17",
+     "quote": "There's no difference between those two.",
+     "question": 89097
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-optional-costs",
+   "scope": "general",
+   "text": "Playing a card for free does not waive the optional costs in its own ability (for example \"you may discard 1 dragon to gain 2 resources\").",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-18/#comment-124995",
+     "comment": 124995,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-05-25",
+     "quote": "if a cave card says, \"You may discard 1 dragon from hand to gain 2 resources,\" that cost (1 dragon card) is not free just because an ability said you could play the cave card for free.",
+     "question": 124992
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-coins-not-resources",
+   "scope": "general",
+   "text": "Coins are not resources (resources are meat, milk, gold and gem). The 2-for-1 exchange works only between resources, any time and as often as you like.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-18/#comment-120377",
+     "comment": 120377,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-04-10",
+     "quote": "Coins are not resources.",
+     "question": 120375
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-23/#comment-149434",
+     "comment": 149434,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-03-04",
+     "quote": "Coins are not resources (resources are meat, milk, gold, and gem)",
+     "question": 149432
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-9/#comment-68249",
+     "comment": 68249,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-04-02",
+     "quote": "There's no limit to how often or how many times you can use the 2:1 conversion for resources (milk, gems, meat, and gold).",
+     "question": 68247
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-from-hand",
+   "scope": "general",
+   "text": "You play dragons and caves only from your hand unless an ability says otherwise. \"Draw a dragon/cave card\" lets you take a face-up card from the display or the top card of the deck.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-12/#comment-69594",
+     "comment": 69594,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-05-29",
+     "quote": "You can only entice or excavate cards in your hand (unless specifically indicated otherwise).",
+     "question": 69593
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-7/#comment-67533",
+     "comment": 67533,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-03-02",
+     "quote": "you get to choose from the face-up cards or the random top card of the deck.",
+     "question": 67532
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-refill-end-of-turn",
+   "scope": "general",
+   "text": "The card display is refilled only at the end of a turn, so it can have gaps while abilities resolve; unless a card says otherwise you can always draw from the top of the deck instead.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-18/#comment-67100",
+     "comment": 67100,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-02-12",
+     "quote": "You only ever refresh the card display at the end of a turn. So for the type of ability you describe, there will be some empty spaces on the card display board. Unless otherwise indicated, you can always draw from the top of the deck instead.",
+     "question": 67099
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-hatchling-second-line",
+   "scope": "general",
+   "text": "A hatchling's second line (\"Any time you cache/tuck here\") triggers whenever anything caches or tucks on it, including other abilities and the first time. It does not let you cache or tuck at will.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-7/#comment-67524",
+     "comment": 67524,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-03-01",
+     "quote": "It does indeed mean \"any time\", not just when activating the hatchling.",
+     "question": 67523
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-28/#comment-141944",
+     "comment": 141944,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-01-02",
+     "quote": "If you have another card or ability elsewhere that prompts you to cache and you put the milk on the hatchling, that triggers the ability too.",
+     "question": 141943
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-28/#comment-141949",
+     "comment": 141949,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-01-02",
+     "quote": "You can't just do it whenever you want.",
+     "question": 141948
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-26/#comment-173642",
+     "comment": 173642,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-09-09",
+     "quote": "Yes, it's any time you cache a resource, including the first time",
+     "question": 173641
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-hatchling-third-once",
+   "scope": "general",
+   "text": "A hatchling's bonus for the 3rd item comes once per game, at the moment the 3rd item is placed; the other lines keep working afterwards.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-26/#comment-172405",
+     "comment": 172405,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-08-31",
+     "quote": "It's a one-time thing per hatchling.",
+     "question": 172339
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-20/#comment-67373",
+     "comment": 67373,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-02-24",
+     "quote": "the first two abilities are still possible even after you've trigged the third ability (which can only be triggered once per game).",
+     "question": 67366
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-hatchling-per-item",
+   "scope": "general",
+   "text": "A hatchling gives its benefit once for each item cached or tucked, so tucking 2 cards gives 2 benefits. An ability that says to cache 1 lets you cache only 1.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-9/#comment-68189",
+     "comment": 68189,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-03-30",
+     "quote": "If the ability says to cache 1 resource, you can only cache 1 resource at that time. 2. You get 1 benefit for each resource/card that is cached/tucked.",
+     "question": 68184
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-6/#comment-67471",
+     "comment": 67471,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-02-29",
+     "quote": "if you tuck 2 cards, you'll gain 2 resources.",
+     "question": 67468
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-cache-from-supply",
+   "scope": "general",
+   "text": "Resources you cache come from your supply. Cached resources are no longer in your supply: they cannot be spent, do not count toward the 9-resource limit, and cannot pay a fledgling's training.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-18/#comment-119962",
+     "comment": 119962,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-04-06",
+     "quote": "it's from your supply (tokens you've acquired/gained).",
+     "question": 119952
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-9/#comment-68157",
+     "comment": 68157,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-03-29",
+     "quote": "You can only spend resources from your supply (cached resources aren't in your supply).",
+     "question": 68155
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-8/#comment-67997",
+     "comment": 67997,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-03-24",
+     "quote": "cached resources don't apply to the limit (nor can they be spent 2:1).",
+     "question": 67995
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-24/#comment-153948",
+     "comment": 153948,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-04-16",
+     "quote": "Caching is indeed different than spending, so you cannot use that food to train a fledgling.",
+     "question": 153920
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-any-dragon-yours",
+   "scope": "general",
+   "text": "\"Any dragon\" means any of your own dragons, whether or not its ability mentions caching or tucking; it never means an opponent's.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-26/#comment-170352",
+     "comment": 170352,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-08-23",
+     "quote": "All abilities refer to your dragons, so this is referring to any of your dragons, not the dragons of opponents.",
+     "question": 170205
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-26/#comment-190848",
+     "comment": 190848,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-11-10",
+     "quote": "So yes, at the end of the Golden Grotto, \"any dragon\" means any dragon on your player mat.",
+     "question": 190845
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-10/#comment-68314",
+     "comment": 68314,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-04-05",
+     "quote": "Those abilities do mean any dragon.",
+     "question": 68313
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-orthogonal",
+   "scope": "general",
+   "text": "Orthogonally adjacent means directly left, right, above or below, and never includes the dragon itself.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-7/#comment-67725",
+     "comment": 67725,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-03-09",
+     "quote": "Orthogonal means directly to the left, right, up, or down.",
+     "question": 67721
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-11/#comment-68656",
+     "comment": 68656,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-04-17",
+     "quote": "Adjacency does not include the dragon itself.",
+     "question": 68655
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-eggs",
+   "scope": "general",
+   "text": "Every egg needs a free nest. Laid eggs come from the general supply, cannot be moved later, and are lost if there is no room. Eggs you pay may come from any nest on your mat.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-8/#comment-67991",
+     "comment": 67991,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-03-24",
+     "quote": "You must have a nest (storage space) for every egg",
+     "question": 67990
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-13/#comment-69874",
+     "comment": 69874,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-06-10",
+     "quote": "All unlaid eggs are kept in a public supply (the general pool)–that's where they come from if you lay eggs.",
+     "question": 69855
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-19/#comment-129909",
+     "comment": 129909,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-07-28",
+     "quote": "You can't move eggs around",
+     "question": 129907
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-23/#comment-148320",
+     "comment": 148320,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-02-21",
+     "quote": "If you run out of egg capacity (very rare), you lose the excess eggs.",
+     "question": 148316
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-7/#comment-67560",
+     "comment": 67560,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-03-04",
+     "quote": "Whenever you pay an egg, the egg can come from any of your nests (on dragons or at the lower left of your player mat).",
+     "question": 67555
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-limit-nine",
+   "scope": "general",
+   "text": "Discard down to 9 cards, coins and resources at the end of each of your turns, the last one too. Only unspent items in your supply count, and you may use the 2-for-1 exchange to get down to 9.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-9/#comment-68216",
+     "comment": 68216,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-03-31",
+     "quote": "You discard down to 9 in your supply at the end of every single turn you take in the game",
+     "question": 68215
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-18/#comment-67021",
+     "comment": 67021,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-02-10",
+     "quote": "the coin limit is only looking at unspent coins in your supply",
+     "question": 67020
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-8/#comment-67997",
+     "comment": 67997,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-03-24",
+     "quote": "You most certainly could discard your way down to 9.",
+     "question": 67995
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-pass-final",
+   "scope": "general",
+   "text": "Once you pass you are out for the round. Coins you gain after that carry over to the next round; after round 4 each is worth 1 VP.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-9/#comment-68233",
+     "comment": 68233,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-04-01",
+     "quote": "Once you've passed out of a round, you can't get back in (including the last round, after which each coin is worth 1 VP).",
+     "question": 68231
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-16/#comment-115456",
+     "comment": 115456,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-02-21",
+     "quote": "If you've passed out of the round and you gain a coin, you'll just carry it over to the next round",
+     "question": 115432
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-income",
+   "scope": "general",
+   "text": "Income is 6 coins and 1 egg at the start of each round. Spent coins do not come back, and coins gained during a round do not raise your income.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-17/#comment-118278",
+     "comment": 118278,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-03-22",
+     "quote": "At the beginning of each round, you gain 6 coins and 1 egg. There's nothing in the game about gaining any previously spent coins back",
+     "question": 118275
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-8/#comment-67988",
+     "comment": 67988,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-03-24",
+     "quote": "gaining coins during the round does not increase your income",
+     "question": 67986
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-explore-limits",
+   "scope": "general",
+   "text": "You explore one cave per turn, and the same cave at most 3 times a round.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-15/#comment-95966",
+     "comment": 95966,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-10-19",
+     "quote": "If you explore a row on your player mat, that's your entire turn",
+     "question": 95959
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-7/#comment-67604",
+     "comment": 67604,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-03-05",
+     "quote": "The maximum number of times you can explore the same cave in a round is 3.",
+     "question": 67603
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-explore-order",
+   "scope": "general",
+   "text": "Explore benefits are gained one at a time before you check for a stop icon, so a dragon played during your explore lets you keep going.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-12/#comment-69580",
+     "comment": 69580,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-05-28",
+     "quote": "You gain all explore benefits one at a time before considering stop icons, so you could indeed continue exploring in that situation.",
+     "question": 69579
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-excavate",
+   "scope": "general",
+   "text": "You cannot excavate a space that is already excavated, but you may excavate further spaces in a cave before it has dragons.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-7/#comment-67575",
+     "comment": 67575,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-03-04",
+     "quote": "You can only excavate a space that has not been excavated.",
+     "question": 67574
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-15/#comment-90451",
+     "comment": 90451,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-09-23",
+     "quote": "Yes, you can excavate the next space in any row even if there isn't a dragon in any previous space.",
+     "question": 90443
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-fourth-column",
+   "scope": "general",
+   "text": "The 4th-column bonus (pay 3 items in any mix for 1 coin) is used once, when you cover that space. Take it before or after the cave card's own benefit; a card placed by that benefit is fully resolved first.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-5/#comment-67239",
+     "comment": 67239,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-02-17",
+     "quote": "It's a one-time, one-use ability at the moment you cover it with a cave card.",
+     "question": 67227
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-4/#comment-67038",
+     "comment": 67038,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-02-11",
+     "quote": "It's any combination, and it says \"1x\"–you can only do it once per slot.",
+     "question": 67037
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-12/#comment-69336",
+     "comment": 69336,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-05-15",
+     "quote": "If the when played benefit results in another card placement, you'll complete that placement (with benefits) before returning to any ungained benefit from the orginal cave placement.",
+     "question": 69335
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-when-played-once",
+   "scope": "general",
+   "text": "A cave card's \"when played\" benefit is used only when it is placed (an \"up to 3x\" is all at that moment), and a covered cave card has no further effect. A cave card placed by another ability still gives its benefit.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-16/#comment-108931",
+     "comment": 108931,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-12-27",
+     "quote": "A cave card does not have any value after it's covered. Abilities like the one you described are \"when played\" abilities, so they can only be used at the moment that you play the cave card.",
+     "question": 108909
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-5/#comment-67245",
+     "comment": 67245,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-02-17",
+     "quote": "Definitely, whenever you place a cave card, you gain it's \"when played\" benefit",
+     "question": 67244
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-objectives-visible",
+   "scope": "general",
+   "text": "Objectives count only dragons on your mat: tucked dragons and cards in hand do not count.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-12/#comment-69379",
+     "comment": 69379,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-05-19",
+     "quote": "No, tucked dragons are no longer considered dragons.",
+     "question": 69378
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-16/#comment-109283",
+     "comment": 109283,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-12-31",
+     "quote": "No, cards in your hand don't impact any objectives or goals (unless they very specifically tell you to look at cards in hand).",
+     "question": 109282
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-objective-cost",
+   "scope": "general",
+   "text": "For the \"printed cost of 0–2\" and \"3+\" objectives, count all icons in the dragon's cost together; \"3+\" means 3 or more.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-9/#comment-68190",
+     "comment": 68190,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-03-30",
+     "quote": "This is for a total combined 0 to 2 cost across all icons in its cost.",
+     "question": 68186
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-16/#comment-109361",
+     "comment": 109361,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-01-01",
+     "quote": "3 or more.",
+     "question": 109360
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-objective-ties",
+   "scope": "general",
+   "text": "In objective scoring, tied players both take the points for that place, and a player with nothing for the objective goes on 0. A dragon with both icons the objective asks for counts once.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-11/#comment-68376",
+     "comment": 68376,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-04-08",
+     "quote": "If two players are tied for 2nd place, they both gain the points for 2nd place.",
+     "question": 68373
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-11/#comment-69296",
+     "comment": 69296,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-05-12",
+     "quote": "If you don't have anything the objective is asking for, you put your token at the 0 victory point level.",
+     "question": 69295
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-10/#comment-68298",
+     "comment": 68298,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-04-04",
+     "quote": "You count each dragon once (even if it has both icons)",
+     "question": 68297
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-guild-position",
+   "scope": "general",
+   "text": "For the Dragon Guild position objective, each player always has exactly 1 marker; compare markers, the cubes only record half loops.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-21/#comment-138297",
+     "comment": 138297,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-11-22",
+     "quote": "Each player always has exactly 1 marker on the guild",
+     "question": 138296
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-goals-this-round",
+   "scope": "general",
+   "text": "Objectives that count coins or eggs spent look only at the current round: everything spent is cleared at the end of each round. The egg objective counts eggs you still have, not ones spent.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-25/#comment-158688",
+     "comment": 158688,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-05-31",
+     "quote": "No, for any goal tile you only look at what happened that specific round.",
+     "question": 158687
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-22/#comment-140092",
+     "comment": 140092,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-12-15",
+     "quote": "But yes, at the end of the round, everything you spent is returned to the supply.",
+     "question": 140091
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-21/#comment-138225",
+     "comment": 138225,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-11-21",
+     "quote": "That goal is looking at eggs that you still have, not eggs you've spent.",
+     "question": 138193
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-endgame-double",
+   "scope": "general",
+   "text": "End-game abilities that score cached resources or tucked cards add to the usual 1 VP for each, so those items count twice.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-24/#comment-152153",
+     "comment": 152153,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-04-01",
+     "quote": "Double counting is correct.",
+     "question": 152152
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-22/#comment-141453",
+     "comment": 141453,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-12-28",
+     "quote": "the + is what indicates that it's in addition to the standard scoring for tucked cards.",
+     "question": 141452
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-tie",
+   "scope": "general",
+   "text": "If players are still tied after the tiebreaker, they share the win.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-27/#comment-120093",
+     "comment": 120093,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-04-07",
+     "quote": "After the first tiebreaker, players share the win. :)",
+     "question": 120081
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-tuck-limit",
+   "scope": "general",
+   "text": "There is no limit to how many cards can be tucked under a dragon.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-4/#comment-66993",
+     "comment": 66993,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-02-10",
+     "quote": "Over the course of the game? No limit.",
+     "question": 66992
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-empty-deck",
+   "scope": "general",
+   "text": "When a deck runs out, shuffle its discard pile to form a new one.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-5/#comment-67329",
+     "comment": 67329,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-02-22",
+     "quote": "That's correct!",
+     "question": 67327
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-may",
+   "scope": "general",
+   "text": "\"May\" means you choose; \"lose VP\" penalties are not optional.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-27/#comment-117242",
+     "comment": 117242,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-03-10",
+     "quote": "If it says \"may,\" you have a choice.",
+     "question": 117240
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-25/#comment-161008",
+     "comment": 161008,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-06-28",
+     "quote": "It's definitely mandatory.",
+     "question": 161007
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-start-resources",
+   "scope": "general",
+   "text": "The 3 resources you choose at setup may all be the same.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-17/#comment-119385",
+     "comment": 119385,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-04-03",
+     "quote": "Yes, they can.",
+     "question": 119357
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-round-end-order",
+   "scope": "general",
+   "text": "Round-end abilities are activated one at a time in any order you like; there is no snapshot.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-25/#comment-159265",
+     "comment": 159265,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-06-08",
+     "quote": "There's no \"end of round snapshot.\" The rules say that you can activate end of round abilities in any order–they don't happen simultaneously.",
+     "question": 159264
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-highlands-habitat",
+   "scope": "general",
+   "text": "Guild of Highlands: the new dragon must still go in a cave it is allowed in.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-4/#comment-67033",
+     "comment": 67033,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-02-11",
+     "quote": "Unless a card says otherwise, dragons can only go in their preferred habitats–you can't ignore that.",
+     "question": 67024
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-22/#comment-140645",
+     "comment": 140645,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-12-20",
+     "quote": "You must play the dragon card in an eligible cave for that dragon.",
+     "question": 140641
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-highlands-transfer",
+   "scope": "general",
+   "text": "Guild of Highlands: the covered dragon becomes a tucked card, and its tucked cards, cached resources and eggs move to the new dragon. This is a transfer, not a tuck or cache, so it triggers no hatchling ability; eggs beyond the new dragon's capacity are lost.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-19/#comment-127953",
+     "comment": 127953,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-07-03",
+     "quote": "The covered dragon is now a tucked card.",
+     "question": 127951
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-20/#comment-136959",
+     "comment": 136959,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-11-03",
+     "quote": "It's a transfer, not an actual tuck or cache, so it wouldn't trigger the final ability.",
+     "question": 136945
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-19/#comment-128557",
+     "comment": 128557,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-07-11",
+     "quote": "The new dragon can only store a number of eggs up to its printed capacity, and any surplus eggs are discarded.",
+     "question": 128533
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-15/#comment-88556",
+     "comment": 88556,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2024-09-15",
+     "quote": "You would lose the eggs.",
+     "question": 88548
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-highlands-endgame",
+   "scope": "general",
+   "text": "Guild of Highlands end-game bonus: count cave cards on your mat, so 9 at most.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-23/#comment-146307",
+     "comment": 146307,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-02-03",
+     "quote": "9 points max–it's looking for cave cards on your mat.",
+     "question": 146306
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-magicians-swap",
+   "scope": "general",
+   "text": "Guild of Magicians: swapping a hatchling onto a space with tucked cards is not a tuck.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-20/#comment-134440",
+     "comment": 134440,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-10-01",
+     "quote": "You're correct that this is not a tuck action.",
+     "question": 134419
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-da-income",
+   "scope": "general",
+   "text": "Dragon Academy: the income you pick when you pass replaces the base game's 6 coins and 1 egg. Everyone still starts the game with 6 coins and 1 egg.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-23/#comment-148393",
+     "comment": 148393,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-02-22",
+     "quote": "The only income you gain is the income printed on the board (your selected space when you passed).",
+     "question": 148392
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-21/#comment-138031",
+     "comment": 138031,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-11-18",
+     "quote": "Each player starts the game with 6 coins and 1 egg.",
+     "question": 137999
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-fledgling-icons",
+   "scope": "general",
+   "text": "Dragon Academy: objectives look at the icons printed on a fledgling whether or not it is trained, but an untrained fledgling's purple ability cannot be activated. A fledgling's printed VP counts as unknown, so it qualifies for \"3 or fewer VP\".",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-25/#comment-162961",
+     "comment": 162961,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-07-16",
+     "quote": "For that goal tile, you're really just looking for the icon, not the status of the card. If you want to actually activate an ability, though, the status of the card needs to legally allow it.",
+     "question": 162960
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/dragon-academy/comment-page-5/#comment-150999",
+     "comment": 150999,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-03-20",
+     "quote": "The printed value of a fledgling is unknown, so this goal includes fledglings even if their actual value is higher",
+     "question": 150995
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-merchants",
+   "scope": "general",
+   "text": "Merchants Guild: only coins in a dragon's cost at the upper left count, not coins paid to train a fledgling.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-23/#comment-144430",
+     "comment": 144430,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2026-01-20",
+     "quote": "It's only looking at coins at the upper left of the card (that is a card's cost).",
+     "question": 144398
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-kings-tithe",
+   "scope": "general",
+   "text": "King's Guild: pay the tithe when you place the token.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/dragon-academy/comment-page-4/#comment-133952",
+     "comment": 133952,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-09-24",
+     "quote": "You pay the tithe when placing the token on the King's Guild.",
+     "question": 133950
+    }
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "g-gamblers",
+   "scope": "general",
+   "text": "Gamblers Guild: when you take the cost of the drawn dragon you keep the card; it is discarded only if you take the coin. For its end-game draw, fledglings drawn count with those on your mat.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-21/#comment-137870",
+     "comment": 137870,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-11-15",
+     "quote": "That's right!",
+     "question": 137869
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-20/#comment-133391",
+     "comment": 133391,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-09-17",
+     "quote": "You temporarily consider them as dragons you have in play, so they're 1 VP per total fledgling",
+     "question": 133389
+    }
+   ],
+   "confidence": "high",
+   "note": "137870 confirms the player's reading: gain the cost (minus coins) and keep the card; discard only for the coin."
+  },
+  {
+   "id": "g-guild-timing",
+   "scope": "general",
+   "text": "When several players gain guild advancements from one chain of effects, the active player takes all of theirs first, then each other player clockwise.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-19/#comment-128153",
+     "comment": 128153,
+     "author": "Jamey Stegmaier",
+     "role": "publisher",
+     "date": "2025-07-07",
+     "quote": "the active player gains all of their dragon guild advancements first, then the next player clockwise to them gains all of theirs, and so on around the table.",
+     "question": 128152
+    }
+   ],
+   "confidence": "medium",
+   "reason": "The question names a \"Rainforest Guild\" and \"Renown\", which are not Wyrmspan terms as written in this app; check it is about Wyrmspan before using it."
+  },
+  {
+   "id": "g-ignore-resource-cost",
+   "scope": "general",
+   "text": "An ability that ignores a dragon's resource cost does not cover coins in that cost.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-15/#comment-103163",
+     "comment": 103163,
+     "author": "Jamey Stegmaier",
+     "role": "publisher-guest",
+     "date": "2024-11-29",
+     "quote": "Buy coins aren't resources—milk, gold, gems, and meat are resources—so if there any coins on the dragon card's cost, you must still pay them."
+    }
+   ],
+   "confidence": "low",
+   "reason": "Posted without the site account, and the question it answers is missing from the thread, so it is unclear which ability it is about."
+  },
+  {
+   "id": "g-free-training",
+   "scope": "general",
+   "text": "Playing a dragon for free, or fully training a fledgling for free, means you pay no coin or egg either.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/dragon-academy/comment-page-4/#comment-133663",
+     "comment": 133663,
+     "author": "Jamey Stegmaier",
+     "role": "publisher-guest",
+     "date": "2025-09-21",
+     "quote": "In both cases, you don't pay the coin.",
+     "question": 133655
+    },
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/dragon-academy/comment-page-4/#comment-133664",
+     "comment": 133664,
+     "author": "Jamey Stegmaier",
+     "role": "publisher-guest",
+     "date": "2025-09-21",
+     "quote": "If the benefit is to play it for free, there's no egg cost.",
+     "question": 133656
+    }
+   ],
+   "confidence": "medium",
+   "reason": "Only sources are comments posted under the name Jamey Stegmaier without the site account; it agrees with the signed-in \"free means free\" answers."
+  },
+  {
+   "id": "g-card-limit-turn",
+   "scope": "general",
+   "text": "The 9-card limit is checked only at the end of your turn, not after round income.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-21/#comment-137509",
+     "comment": 137509,
+     "author": "Jamey Stegmaier",
+     "role": "publisher-guest",
+     "date": "2025-11-10",
+     "quote": "It only applies at the end of your turn.",
+     "question": 137504
+    }
+   ],
+   "confidence": "medium",
+   "reason": "Only source is a comment posted under the name Jamey Stegmaier without the site account."
+  },
+  {
+   "id": "g-guild-cannot-pay",
+   "scope": "general",
+   "text": "If you cannot pay the cost of a guild benefit, you do not gain it.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-22/#comment-143057",
+     "comment": 143057,
+     "author": "Jamey Stegmaier",
+     "role": "publisher-guest",
+     "date": "2026-01-10",
+     "quote": "If you can't pay for the cost on that guild, you can't gain the benefit.",
+     "question": 143040
+    }
+   ],
+   "confidence": "medium",
+   "reason": "Only source is a comment posted under the name Jamey Stegmaier without the site account; the reply then adds \"I think\" about the alternatives."
+  },
+  {
+   "id": "g-fledgling-adventurer-goal",
+   "scope": "general",
+   "text": "Each fledgling counts as 1 dragon for the objective about dragons with the adventurer icon.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-20/#comment-134087",
+     "comment": 134087,
+     "author": "Jamey Stegmaier",
+     "role": "publisher-guest",
+     "date": "2025-09-26",
+     "quote": "Fledglings each count as 1 dragon for this goal.",
+     "question": 134065
+    }
+   ],
+   "confidence": "medium",
+   "reason": "Only source is a comment posted under the name Jamey Stegmaier without the site account."
+  },
+  {
+   "id": "g-sets-once",
+   "scope": "general",
+   "text": "For end-game scoring by sets of dragon types, each dragon can be in only one set.",
+   "sources": [
+    {
+     "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-16/#comment-109159",
+     "comment": 109159,
+     "author": "Jamey Stegmaier",
+     "role": "publisher-guest",
+     "date": "2024-12-29",
+     "quote": "You are correct, Wes.",
+     "question": 109155
+    }
+   ],
+   "confidence": "low",
+   "reason": "Posted without the site account, and the question does not name the card."
+  }
+ ],
+ "notUsed": [
+  {
+   "comment": 67349,
+   "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-5/#comment-67349",
+   "author": "Jamey Stegmaier",
+   "role": "publisher",
+   "date": "2024-02-23",
+   "reason": "Hedged (\"I don't have that card in front of me ... if I recall\"). The same point is covered by later answers on Playful Hornwyrm (68253)."
+  },
+  {
+   "comment": 132017,
+   "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-19/#comment-132017",
+   "author": "Jamey Stegmaier",
+   "role": "publisher-guest",
+   "date": "2025-08-29",
+   "reason": "Posted without the site account and corrected in the same thread by the signed-in answer 133830 (Fanged Broadwyrm only gains a resource when the adventurer activates it)."
+  },
+  {
+   "comment": 131705,
+   "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-19/#comment-131705",
+   "author": "Jamey Stegmaier",
+   "role": "publisher-guest",
+   "date": "2025-08-23",
+   "reason": "Posted without the site account; the card is not named, and if it is not a hatchling the answer contradicts 133830."
+  },
+  {
+   "comment": 191823,
+   "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-26/#comment-191823",
+   "author": "Jamey Stegmaier",
+   "role": "publisher",
+   "date": "2026-11-14",
+   "reason": "The second answer (\"Yes\") is to an unclear question and, read one way, contradicts 173642; not used."
+  },
+  {
+   "comment": 141453,
+   "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-22/#comment-141453",
+   "author": "Jamey Stegmaier",
+   "role": "publisher",
+   "date": "2025-12-28",
+   "reason": "Only its first point is used. Its second point (\"Cave cards in hand aren't worth anything\") disagrees with the rulebook (p. 15: 1 VP per 4 leftover items, cave cards included) and with the publisher's own reply 141971."
+  },
+  {
+   "comment": 124722,
+   "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-18/#comment-124722",
+   "author": "Jamey Stegmaier",
+   "role": "publisher-guest",
+   "date": "2025-05-21",
+   "reason": "Hedged (\"I don't think it's possible to run out\"); about running out of tokens, not a rule."
+  },
+  {
+   "comment": 141338,
+   "url": "https://stonemaiergames.com/games/wyrmspan/rules-faq/comment-page-22/#comment-141338",
+   "author": "Jamey Stegmaier",
+   "role": "publisher-guest",
+   "date": "2025-12-27",
+   "reason": "Hedged (\"I think it's impossible ...\"); strategy advice, not a rule."
+  },
+  {
+   "comment": 91884,
+   "url": "https://stonemaiergames.com/games/wyrmspan/comment-page-25/#comment-91884",
+   "author": "Jamey Stegmaier",
+   "role": "publisher",
+   "date": "2024-09-28",
+   "reason": "Describes a different card than the one asked about (the player meant cave card 54); the follow-up 91886 is used instead."
+  }
+ ]
+}
