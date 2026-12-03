@@ -59,6 +59,13 @@ no update. Known data problems are listed at the top of
 `test/tiles.test.mjs` checks the guild and objective tiles in
 `src/assets/tiles.json`, which are not cards and stay out of the data contract.
 
+**The footer and the sister sites.** `src/footer/sites.json` lists the four
+card searches (Wingspan, Wyrmspan, Finspan, Expeditions) with their
+addresses. The same file is in the wyrmsearch, finsearch and expeditions
+repos, and `test/footer.test.mjs`, also the same in all three, pins the whole
+list. To change an address, change `sites.json` and the list in
+`test/footer.test.mjs` in all three repos.
+
 **Browser smoke tests** (`e2e/`, Playwright) against the production build,
 served locally under `/wyrmsearch/`, at 1280×800 and 390×844:
 
