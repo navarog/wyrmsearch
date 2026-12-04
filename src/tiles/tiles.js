@@ -8,7 +8,7 @@ import tileData from "../assets/tiles.json";
 // Where players can download the rulebooks the sources refer to
 export const RULES_PAGE = "https://stonemaiergames.com/games/wyrmspan/rules-faq/";
 
-function searchText(tile) {
+export function searchText(tile) {
   const parts = tile.rows ? tile.rows.map((row) => row.text) : [];
   if (tile.note) parts.push(tile.note);
   return parts.join(" ");
@@ -21,9 +21,11 @@ export const tiles = tileData.map((tile, index) => ({
   sort_id: cards.length + index,
 }));
 
-export function sourceLabel(source) {
-  const pages = source.pages.length > 1 ? "pp." : "p.";
-  return `${source.document}, ${pages} ${source.pages.join(", ")}`;
+// `t` is the lookup of the language shown (src/i18n/i18n.mjs). The name of
+// the document stays as it is: it is the title of an English rulebook.
+export function sourceLabel(source, t) {
+  const values = { document: source.document, pages: source.pages.join(", ") };
+  return source.pages.length > 1 ? t("{document}, pp. {pages}", values) : t("{document}, p. {pages}", values);
 }
 
 // Everything the site lists: dragons, caves, guilds and objectives
