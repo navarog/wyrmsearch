@@ -257,6 +257,33 @@ for (const how of REFUSALS) {
     await expect(typeCounter(page, "Cave Cards")).not.toHaveClass(/disabled/);
     expectHealthyPage(page);
   });
+
+  // The other order: a search that is in the address, then a filter the
+  // browser refuses. When the address catches up, the filter is an entry of
+  // its own, not written over the search's.
+  test(`a filter that was refused after a search is still a Back step of its own (${how})`, async ({ page }) => {
+    await refusing(page, how);
+    await page.goto("./");
+    await expect(cards(page).first()).toBeVisible();
+    await searchBox(page).pressSequentially("gr");
+    await expectParams(page, { find: "gr" });
+    await page.evaluate(() => (window.refuseHistory = true));
+    await typeCounter(page, "Cave Cards").click();
+    await expect(typeCounter(page, "Cave Cards")).toHaveClass(/disabled/);
+    await expect(page.locator(".cave-card")).toHaveCount(0);
+    expect(params(page)).toEqual({ find: "gr" });
+    await page.evaluate(() => (window.refuseHistory = false));
+    await expectParams(page, { find: "gr", kind: "dragon,guild,objective" });
+    // Back undoes the filter and keeps the search. The next Back undoes the search.
+    await page.goBack();
+    await expectParams(page, { find: "gr" });
+    await expect(searchBox(page)).toHaveValue("gr");
+    await expect(typeCounter(page, "Cave Cards")).not.toHaveClass(/disabled/);
+    await page.goBack();
+    await expectParams(page, {});
+    await expect(searchBox(page)).toHaveValue("");
+    expectHealthyPage(page);
+  });
 }
 
 test("Back from an address that was tidied leaves the site too", async ({ page }) => {
@@ -352,6 +379,20 @@ test("a broken address keeps the parameters of others, letter for letter", async
   await expect(slots(page)).toHaveCount(30);
   await expect(typeCounter(page, "Dragon Cards")).toHaveText("263");
   await expect.poll(() => new URL(page.url()).search).toBe("?b=%7e+x&a&utm_source=bgg");
+  expectHealthyPage(page);
+});
+
+test("a fragment in the address stays through every change of the view", async ({ page }) => {
+  const end = () => new URL(page.url()).search + new URL(page.url()).hash;
+  // An old link: the name of the search text is put right, the fragment stays.
+  await page.goto("./?q=cache#top");
+  await expect(searchBox(page)).toHaveValue("cache");
+  await expect.poll(end).toBe("?find=cache#top");
+  await typeCounter(page, "Cave Cards").click();
+  await expect.poll(end).toBe("?find=cache&kind=dragon,guild,objective#top");
+  await page.goBack();
+  await expect.poll(end).toBe("?find=cache#top");
+  await expect(typeCounter(page, "Cave Cards")).not.toHaveClass(/disabled/);
   expectHealthyPage(page);
 });
 
