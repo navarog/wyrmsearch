@@ -16,7 +16,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 const panel = (page) => page.locator("#panel1-content");
-const texts = (rows) => rows.map((row) => row.text);
+const elements = (rows) => rows.map((row) => row.element);
 
 /** Presses buttons matching `selector` in the panel until none is left that can be pressed. */
 async function pressEach(page, selector) {
@@ -45,19 +45,23 @@ test("every text of the filter panel can be read as the panel opens", async ({ p
   // What the reading must have met: a "Clear" that can be pressed, a sorting
   // that is not chosen and the three caves, which start switched off.
   expect(rows.filter((row) => row.text === "Clear" && !row.disabled).length, "Clear buttons that can be pressed").toBeGreaterThan(0);
-  expect(texts(rows)).toContain("Victory Points");
-  for (const cave of ["Crimson", "Golden", "Amethyst"]) {
-    expect(texts(rows).some((text) => text.startsWith(cave)), `the ${cave} chip was read`).toBe(true);
-  }
+  expect(rows.find((row) => row.text === "Victory Points")?.element, "a sorting that is not chosen").toBe("button.type-filter");
+  expect(elements(rows), "the caves, switched off").toEqual(
+    expect.arrayContaining(["button.cave-icon.crimson", "button.cave-icon.golden", "button.cave-icon.amethyst"])
+  );
   expectHealthyPage(page);
 });
 
 test("every text of the filter panel can be read with every group cleared", async ({ page }) => {
   await openFilters(page);
   await pressEach(page, ".filter-clear-all");
+  // The expansions have no "Clear": switch one off by its chip.
+  await panel(page).locator(".expansion-filter.active").first().click();
+  await expect(panel(page).locator(".expansion-filter:not(.active)")).toHaveCount(1);
   const rows = await expectReadable(panel(page), "the filter panel with every group cleared");
-  expect(texts(rows).some((text) => text.startsWith("Hatchling")), "a switched-off type chip was read").toBe(true);
-  expect(texts(rows).some((text) => text.startsWith("Base Game")), "a switched-off expansion chip was read").toBe(true);
+  expect(rows.find((row) => row.text.startsWith("Hatchling"))?.element, "a type chip, switched off").toBe("button.type-filter");
+  expect(elements(rows), "an expansion chip, switched off").toContain("button.expansion-filter");
+  expect(rows.filter((row) => row.text === "All" && !row.disabled).length, "All buttons that can be pressed").toBeGreaterThan(0);
   expectHealthyPage(page);
 });
 
@@ -67,7 +71,9 @@ test("every text of the filter panel can be read with every chip switched on", a
   for (const cave of await caves.all()) await cave.click();
   await expect(panel(page).locator(".cave-icon.active")).toHaveCount(await caves.count());
   const rows = await expectReadable(panel(page), "the filter panel with every chip on");
-  expect(rows.filter((row) => row.element.includes("cave-icon")).length, "cave chips read").toBe(3);
+  expect(elements(rows), "the caves, switched on").toEqual(
+    expect.arrayContaining(["button.cave-icon.crimson.active", "button.cave-icon.golden.active", "button.cave-icon.amethyst.active"])
+  );
   expectHealthyPage(page);
 });
 
