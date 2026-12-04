@@ -1,0 +1,146 @@
+/* The ⓘ of a dragon's silhouette sits on the card's top left corner, as the
+   rulings marker sits on the top right one. The card's name keeps 15% of the
+   card's width free on each side, so neither covers a letter. Under the card
+   there is no room for it on a phone, where the rows are 12px apart. */
+.silhouette-info {
+  position: absolute;
+  top: -10px;
+  /* No further out than the list's side padding (2vw on a phone). */
+  left: -4px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: #46342f;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* A white disc under the glyph's ring, so that the ⓘ reads on the card's
+   paper and on any part of the page's background picture. */
+.silhouette-info::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  border-radius: 50%;
+  background-color: white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.silhouette-info:hover,
+.silhouette-info[aria-expanded="true"] {
+  color: #6b4f47;
+}
+
+.silhouette-info:focus-visible {
+  outline: 2px solid #2b2b2b;
+  outline-offset: 2px;
+}
+
+.silhouette-info:focus-visible::before {
+  box-shadow: 0 0 0 4px white;
+}
+
+/* What takes the press: 24px by 24px for a mouse. */
+.silhouette-info::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 24px;
+  height: 24px;
+}
+
+/* For a finger it is 44px by 44px. The room is taken from the ⓘ's own card,
+   to the right and below: to the left the next card's rulings marker is 1px
+   away on a phone. */
+@media (pointer: coarse), (max-width: 699.98px) {
+  .silhouette-info::after {
+    top: -2px;
+    left: 0;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* The ⓘ is of no use on paper. */
+@media print {
+  .silhouette-info {
+    display: none;
+  }
+}
+
+/* The panel that the ⓘ opens. Two classes, so that these win over the
+   library's own style for the panel, which is loaded later. */
+.MuiPopover-paper.silhouette-credit {
+  box-sizing: border-box;
+  max-width: min(300px, calc(100vw - 32px));
+  padding: 10px 12px 6px;
+  background-color: white;
+  color: #2b2b2b;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.silhouette-credit:focus {
+  outline: none;
+}
+
+.silhouette-credit p {
+  margin: 0 0 6px;
+}
+
+/* A button that looks like the footer's links. */
+.silhouette-credit-all {
+  display: block;
+  min-height: 28px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.silhouette-credit-all:focus-visible {
+  outline: 2px solid #2b2b2b;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (pointer: coarse), (max-width: 699.98px) {
+  .silhouette-credit-all {
+    min-height: 44px;
+  }
+}
+
+/* The credits of all silhouettes. */
+.silhouette-credits-title {
+  padding-right: 48px !important;
+}
+
+.silhouette-credits-close {
+  position: absolute !important;
+  right: 8px;
+  top: 8px;
+}
+
+.silhouette-credits p {
+  margin: 0;
+  color: #2b2b2b;
+}
+
+.silhouette-credits p + p {
+  margin-top: 0.8em;
+}

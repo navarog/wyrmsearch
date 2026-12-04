@@ -10,6 +10,63 @@
   width: 100%;
   position: relative;
   overflow: hidden;
+  /* The card is a layer of its own, so the silhouette can lie under its
+     content (z-index: -1) and still over its paper. */
+  isolation: isolate;
+
+  /* The silhouette of the card's dragon, where the printed card has the art.
+     The file is the grey shape on white. Multiplied onto the card's paper,
+     its white leaves the paper as it is and its grey darkens it.
+     The browser draws whatever a multiplied picture lies on as one group,
+     and a group's soft colour runs (the cost bar, a fledgling's lower band)
+     come out a shade different, one step of 255, here and there. So the
+     picture does not lie on the card itself: it lies on this layer, which
+     holds a second copy of the card's paper, exactly over the first, and
+     nothing else. The layer is cut to the picture's own box, so outside
+     that box the card is drawn as it was before, to the pixel.
+
+     The picture is 450x685 with the shape placed as on Wingsearch's birds:
+     its box is centred at 54.3% of the picture's width and 47.7% of its
+     height. That point is put on the middle of the free space between the
+     two columns: 40% of the card's width, half way down the middle band.
+     The bands share out the card's height less the lower band's padding
+     (2 x 1.8cqw) as 19%, 51.5% and 29.5%, so that is 19% + 51.5% / 2 of it.
+     At 60% of the card's width no shape reaches under the columns. */
+  .silhouette-layer {
+    --shape-width: 60cqw;
+    --shape-height: calc(var(--shape-width) * 685 / 450);
+    --shape-left: calc(40cqw - 0.543 * var(--shape-width));
+    --shape-top: calc(0.4475 * (100% - 3.6cqw) - 0.477 * var(--shape-height));
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    clip-path: inset(
+      var(--shape-top)
+      calc(100% - var(--shape-left) - var(--shape-width))
+      calc(100% - var(--shape-top) - var(--shape-height))
+      var(--shape-left)
+    );
+    background-color: white;
+    background-size: cover;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .silhouette {
+    position: absolute;
+    left: var(--shape-left);
+    top: var(--shape-top);
+    width: var(--shape-width);
+    height: var(--shape-height);
+    mix-blend-mode: multiply;
+  }
+
+  /* Without the blending the picture would be a white box on the card. */
+  @supports not (mix-blend-mode: multiply) {
+    .silhouette-layer {
+      display: none;
+    }
+  }
 
   .text-icon {
     height: 1.1em;

@@ -4,6 +4,7 @@ import VP from "../assets/icons/VP.svg";
 import EggCapacity from "../assets/icons/EggCapacity.svg";
 import BlueStar from "../assets/icons/BlueStar.svg";
 import ExpansionIndicator from "./ExpansionIndicator";
+import { hasSilhouette, silhouetteUrl } from "../silhouettes/silhouettes";
 import shyBackground from "../assets/card-backgrounds/dragon-card-background-shy.png";
 import playfulBackground from "../assets/card-backgrounds/dragon-card-background-playful.png";
 import helpfulBackground from "../assets/card-backgrounds/dragon-card-background-helpful.png";
@@ -107,6 +108,23 @@ const DragonCard = ({ data }) => {
   const backgroundImage = backgroundMap[data.personality.toLowerCase()];
   return (
     <div className="dragon-card" style={{ backgroundImage: `url("${backgroundImage}")` }}>
+      {/* The dragon's silhouette, behind everything else on the card. It
+          says nothing the name does not, hence the empty alt. The layer
+          around it holds a second copy of the card's paper for the picture
+          to be multiplied onto; DragonCard.css says why. */}
+      {hasSilhouette(data.id) && (
+        <div className="silhouette-layer" style={{ backgroundImage: `url("${backgroundImage}")` }}>
+          <img
+            className="silhouette"
+            src={silhouetteUrl(data.id)}
+            alt=""
+            width="450"
+            height="685"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      )}
       <div className="upper-container">{data.name.toUpperCase()}</div>
       <div className="middle-container">
         <div className="left-column">
