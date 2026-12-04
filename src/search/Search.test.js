@@ -62,6 +62,29 @@ describe("sorting by name, descending", () => {
   });
 });
 
+describe("sorting by points", () => {
+  // Caves have no points: they follow the dragons, by number, either way
+  for (const sortOrder of ["asc", "desc"]) {
+    test(`lists the dragons first, then the caves by number (${sortOrder})`, () => {
+      const result = search({ sortBy: "vp", sortOrder });
+      expect(result.slice(0, dragonCount).every((card) => card.type === "Dragon")).toBe(true);
+      const caves = result.slice(dragonCount);
+      expect(caves).toHaveLength(caveCount);
+      const caveSortIds = caves.map((card) => card.sort_id);
+      expect(caveSortIds).toEqual([...caveSortIds].sort((a, b) => a - b));
+    });
+  }
+
+  test("a small dragon for the Golden Grotto comes first, not a cave", () => {
+    const result = search({
+      sortBy: "vp",
+      size: { Hatchling: false, Fledgling: false, Small: true, Medium: false, Large: false },
+      cave: { "Crimson Cavern": false, "Golden Grotto": true, "Amethyst Abyss": false },
+    });
+    expect(result[0]).toMatchObject({ type: "Dragon", size: "Small", "Golden Grotto": "x" });
+  });
+});
+
 describe("ability filter", () => {
   const countTypes = (result) => ({
     Dragon: result.filter((card) => card.type === "Dragon").length,
