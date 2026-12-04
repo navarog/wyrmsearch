@@ -37,6 +37,7 @@ import { entries } from "@/tiles/tiles";
 import { hasRulings } from "@/rulings/rulings";
 import { nameSuggester, suggestIds } from "@/suggest/suggest.mjs";
 import { textSearch } from "./textSearch.mjs";
+import { compareEntries } from "./sorting.mjs";
 
 const searchText = textSearch(entries);
 
@@ -146,41 +147,12 @@ export function handleSearch(state, query) {
     };
   }
 
-  // Sort the filtered cards
-  const sortedIds = filteredIds.sort((a, b) => {
-    const cardA = state.allCardsById[a];
-    const cardB = state.allCardsById[b];
-    let comparison = 0;
-    
-    switch(query.sortBy) {
-      case "number":
-        comparison = cardA.sort_id - cardB.sort_id;
-        break;
-      case "name":
-        // Cave cards have no name: keep them after the dragons, by number,
-        // whichever way the names are sorted
-        if (!cardA.name || !cardB.name) {
-          if (cardA.name || cardB.name) return cardA.name ? -1 : 1;
-          return cardA.sort_id - cardB.sort_id;
-        }
-        // Objective names can hold icons, e.g. "[Egg] on your player mat"
-        comparison = cardA.name
-          .replace(/[[\]]/g, "")
-          .localeCompare(cardB.name.replace(/[[\]]/g, ""));
-        break;
-      case "vp":
-        comparison = (cardA.VP || 0) - (cardB.VP || 0);
-        break;
-      case "size":
-        const sizeOrder = { "Hatchling": 1, "Fledgling": 2, "Small": 3, "Medium": 4, "Large": 5 };
-        comparison = (sizeOrder[cardA.size] || 0) - (sizeOrder[cardB.size] || 0);
-        break;
-      default:
-        comparison = cardA.sort_id - cardB.sort_id;
-    }
-    
-    return query.sortOrder === "desc" ? -comparison : comparison;
-  });
+  // Sort the filtered cards; entries without the key (caves have no name and
+  // no points) come last, see sorting.mjs
+  const compare = compareEntries(query.sortBy, query.sortOrder);
+  const sortedIds = filteredIds.sort((a, b) =>
+    compare(state.allCardsById[a], state.allCardsById[b])
+  );
 
   return { ...state, filteredCardIds: sortedIds, guessIdsWithRulings: null, guessFor: null };
 }
