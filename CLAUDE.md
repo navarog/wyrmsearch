@@ -43,7 +43,7 @@ Cards are loaded from `src/assets/cards.json` with fields including:
 The `handleSearch` reducer in Search.jsx:
 1. Uses FlexSearch for text queries across name/ability/number fields (the index is built in `src/search/textSearch.mjs`)
 2. Filters results by card type and personality toggles
-3. Returns sorted card IDs for efficient rendering
+3. Returns sorted card IDs for efficient rendering; `src/search/sorting.mjs` holds the comparison and a table of which kinds have which sort key (caves have no name and no points, tiles no points); entries without the key come after the others, in card number order, either way round (`test/sorting.test.mjs`)
 4. When the text matched nothing at all, returns the closest names instead (see "Name suggestions")
 
 ### Component Architecture
