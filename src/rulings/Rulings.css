@@ -14,7 +14,9 @@
 .rulings-badge {
   position: absolute;
   top: -0.6em;
-  right: -0.6em;
+  /* No further out than the list's side padding (2vw on a phone), so the
+     page does not get wider than the screen. */
+  right: -0.4em;
   z-index: 20;
   display: flex;
   align-items: center;

@@ -26,9 +26,12 @@ test("the rulings badge of a first-row card is on screen and takes a tap everywh
   const badges = await firstRowBadges(page);
   expect(badges.length, "cards with rulings in the first row").toBeGreaterThan(0);
   const viewport = page.viewportSize();
+  // The page itself does not get wider than the screen (no sideways scrolling).
+  expect(await page.evaluate(() => document.documentElement.scrollWidth), "page width").toBeLessThanOrEqual(viewport.width);
   for (const badge of badges) {
-    await badge.scrollIntoViewIfNeeded();
     const box = await badge.boundingBox();
+    expect(box.y, "top edge on screen").toBeGreaterThanOrEqual(0);
+    expect(box.y + box.height, "bottom edge on screen").toBeLessThanOrEqual(viewport.height);
     expect(box.x, "left edge on screen").toBeGreaterThanOrEqual(0);
     expect(box.x + box.width, "right edge on screen").toBeLessThanOrEqual(viewport.width);
     // Two pixels in from each edge, inside the rounded ends, and the middle:
