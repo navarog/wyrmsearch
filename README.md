@@ -167,6 +167,20 @@ UPDATE_TYPO_SNAPSHOT=1 npm run test:data  # re-record test/fixtures/typo-measure
 and read the diff of those two files: it shows what the data change did to
 the search. The test itself, the same in the three repos, does not change.
 
+`e2e/readable-text.spec.mjs` checks that the search panel's own text can be
+read: the field's label and hint while the field is in use, and every label
+and button of the filter panel as it opens, with every group cleared, with
+every chip switched on and with the pointer over "Clear". It reads the
+colours the browser computed for each text and for the ground under it and
+requires the contrast line of WCAG 2: 4.5:1, or 3:1 for large text. A button
+that cannot be pressed has no line there and is left out; the count chips
+beside the field and the faces of the cards are not looked at. A text the
+reading cannot judge fails the check too: one over a picture or a gradient,
+or one whose colour is written in a way it does not read (`oklch()`, for one).
+`e2e/contrast.mjs` does the reading, and `e2e/contrast.spec.mjs` holds it
+against colours whose contrast is known; both are the same in the three React
+repos and pinned by `test/readable-text.test.mjs`.
+
 `test/silhouettes.test.mjs` and `e2e/silhouettes.spec.mjs` check the dragon
 silhouettes. The data test holds three things together: the list of ids the
 site reads (`src/assets/silhouettes.json`), the pictures in
