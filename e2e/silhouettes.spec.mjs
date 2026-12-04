@@ -10,6 +10,7 @@
 //   a panel that Escape closes, and the credits of all silhouettes.
 import { readFileSync } from "node:fs";
 import { test, expect, expectHealthyPage, pageAtRest, ANALYTICS } from "./fixtures.mjs";
+import { expectReadable } from "./contrast.mjs";
 
 const json = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const IDS = json("src/assets/silhouettes.json");
@@ -380,48 +381,24 @@ test("the credit's words and the ⓘ keep their contrast", async ({ page }) => {
   const glyphRatio = contrast(rgba(glyph.colour).rgb, rgba(glyph.ground).rgb);
   expect(glyphRatio).toBeGreaterThanOrEqual(3);
 
-  // The panel: every paragraph and the link to all credits against the panel's ground.
+  // The words, read by the suite's own check of contrast (e2e/contrast.mjs):
+  // 4.5:1, or 3:1 for large text. The panel has two sentences and the link
+  // to the credits of all.
   await info.click();
   await expect(panel(page)).toBeVisible();
-  const words = (root) =>
-    root.evaluate((el) => {
-      // The nearest ground that is not see-through, from the element up.
-      const groundOf = (node) => {
-        for (let up = node; up; up = up.parentElement) {
-          const colour = getComputedStyle(up).backgroundColor;
-          if (!/rgba\(.*, 0\)$/.test(colour) && colour !== "transparent") return colour;
-        }
-        return "rgb(255, 255, 255)";
-      };
-      return [...el.querySelectorAll("p, button, h2")].map((part) => ({
-        text: part.textContent.slice(0, 30),
-        colour: getComputedStyle(part).color,
-        ground: groundOf(part),
-        size: parseFloat(getComputedStyle(part).fontSize),
-      }));
-    });
-  const ratios = [];
-  for (const part of await words(panel(page))) {
-    expect(rgba(part.ground).opaque, part.text).toBe(true);
-    expect(part.size).toBeGreaterThanOrEqual(15);
-    ratios.push(contrast(rgba(part.colour).rgb, rgba(part.ground).rgb));
-  }
-  expect(ratios.length).toBe(3);
-
-  // The credits of all.
+  const inPanel = await expectReadable(panel(page), "the panel of the ⓘ");
+  expect(inPanel.length).toBe(3);
+  // The credits of all: the title and three paragraphs.
   await allCredits(page).click();
   await expect(credits(page)).toBeVisible();
-  for (const part of await words(credits(page))) {
-    if (!part.text) continue; // the close button holds an icon only
-    expect(rgba(part.ground).opaque, part.text).toBe(true);
-    ratios.push(contrast(rgba(part.colour).rgb, rgba(part.ground).rgb));
-  }
-  expect(ratios.length).toBe(7);
+  const inCredits = await expectReadable(credits(page), "the credits of all silhouettes");
+  expect(inCredits.length).toBe(4);
+  const words = [...inPanel, ...inCredits];
+  expect(Math.min(...words.map((row) => row.size))).toBeGreaterThanOrEqual(15);
   test.info().annotations.push({
     type: "lowest contrast",
-    description: `glyph ${glyphRatio.toFixed(2)}, words ${Math.min(...ratios).toFixed(2)}`,
+    description: `glyph ${glyphRatio.toFixed(2)}, words ${Math.min(...words.map((row) => row.ratio))}`,
   });
-  expect(Math.min(...ratios)).toBeGreaterThanOrEqual(4.5);
 });
 
 /** Waits until a panel has stopped growing: it opens with a short movement. */
