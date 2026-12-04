@@ -9,12 +9,13 @@
 // view and the plain address stays plain. An unknown value of one of these
 // parameters is ignored; a parameter that is not the view's is left alone.
 
-// The search text. Not `q`: Google's tag looks in the address bar by itself
-// for `q`, `s`, `search`, `query` and `keyword` when it starts (its "Site
-// search", switched on for this site), and sends what it finds there to
-// Google Analytics as a search term. No parameter the site writes may have
-// one of those names; test/address-guards.test.mjs checks it. See "View in
-// the address" in CLAUDE.md.
+// The search text. Not `q`: with "Site search" on in the Analytics property
+// (it was on for this site until December 2026 and can be switched on
+// again), Google's tag looks in the address bar by itself for `q`, `s`,
+// `search`, `query` and `keyword` when it starts, and sends what it finds
+// there to Google Analytics as a search term. No parameter the site writes
+// may have one of those names; test/address-guards.test.mjs checks it. See
+// "View in the address" in CLAUDE.md.
 const TEXT_PARAM = "find";
 
 // The name the search text had at first, in early December 2026. Links with
