@@ -720,6 +720,28 @@ test.describe("Google Analytics and the view", () => {
     expectHealthyPage(page);
   });
 
+  test("the links name only the site by the time the address is given a view, not a moment after", async ({ page }) => {
+    // What the links say at the moment the site changes the address.
+    await page.addInitScript(() => {
+      window.linksWhenWritten = [];
+      for (const name of ["pushState", "replaceState"]) {
+        const original = History.prototype[name];
+        History.prototype[name] = function (...args) {
+          window.linksWhenWritten.push(
+            [...document.querySelectorAll(".site-links a")].map((link) => link.getAttribute("referrerpolicy"))
+          );
+          return original.apply(this, args);
+        };
+      }
+    });
+    await page.goto("./");
+    await expect(cards(page).first()).toBeVisible();
+    await typeCounter(page, "Cave Cards").click();
+    await expectParams(page, { kind: "dragon,guild,objective" });
+    expect(await page.evaluate(() => window.linksWhenWritten)).toEqual([["origin", "origin", "origin"]]);
+    expectHealthyPage(page);
+  });
+
   test("on the plain address a link to a sister site names the page, as before", async ({ page }) => {
     await page.goto("./");
     await expect(cards(page).first()).toBeVisible();
