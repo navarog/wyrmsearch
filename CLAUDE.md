@@ -51,6 +51,10 @@ The `handleSearch` reducer in Search.jsx:
 - Text rendering supports icon replacement and personality highlighting
 - Infinite scroll manages display performance for large card sets
 
+### Readable text
+- The search panel's own text is held to the contrast line of WCAG 2 (4.5:1, or 3:1 for large text) by `e2e/readable-text.spec.mjs`, which reads the computed colours in the browser (`e2e/contrast.mjs`). `e2e/contrast.spec.mjs` holds that reading against colours whose contrast is known; both files are the same in wyrmsearch, finsearch and expeditions, and `test/readable-text.test.mjs` pins them. A new label, chip or button in the panel has to reach the line in each of its states; a button that cannot be pressed has none. The check also fails on a text it cannot judge: one over a picture or gradient, or a colour it does not read (it reads hex, `rgb()` and `color-mix(in srgb, …)`; not `oklch()` and the like). The count chips beside the field and the card faces are not checked
+- The cave chips keep the caves' three colours. Their text is black, and white only on the full crimson; a cave that is switched off shows its colour at half strength behind the same text. Do not fade a chip with `opacity`: it fades the text with the ground
+
 ### Rulings
 - `scripts/rulings/` holds Stonemaier's public answers (comment threads and FAQ) and `rulings.json`, the hand-written rulings; see its README.md
 - `node scripts/rulings/build.mjs` writes `src/assets/rulings.json` (high-confidence card rulings only, keyed by card id) and `scripts/rulings/pending.json`

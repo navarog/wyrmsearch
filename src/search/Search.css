@@ -20,6 +20,19 @@
   max-width: 270px;
 }
 
+/* While the field is in use the header behind it is grey (#d8d8d4), and the
+   theme's blue (#1976d2) is 3.2:1 on that. This blue is 4.6:1. */
+.search-input .MuiInputLabel-root.Mui-focused {
+  color: #145ea8;
+}
+
+/* The hint in the empty field, in the grey of the label at rest (5.1:1)
+   instead of the theme's 42% (2.5:1). */
+.search-input .MuiInputBase-input::placeholder {
+  color: rgba(0, 0, 0, 0.6);
+  opacity: 1;
+}
+
 .search-count-container {
   display: flex;
   gap: 10px;
@@ -126,7 +139,7 @@
 
 .filter-clear-all {
   background-color: #e67e22;
-  color: white;
+  color: #000;
 }
 
 .filter-clear-all:hover:not(:disabled) {
@@ -135,6 +148,7 @@
 
 .filter-clear-all:disabled {
   background-color: #bdc3c7;
+  color: white;
   cursor: not-allowed;
   opacity: 0.6;
 }
@@ -186,7 +200,7 @@
 
 .filter-clear-all {
   background-color: #e67e22;
-  color: white;
+  color: #000;
 }
 
 .filter-clear-all:hover:not(:disabled) {
@@ -195,6 +209,7 @@
 
 .filter-clear-all:disabled {
   background-color: #bdc3c7;
+  color: white;
   cursor: not-allowed;
   opacity: 0.6;
 }
@@ -209,7 +224,7 @@
   transition: all 0.2s ease;
   font-family: 'Barlow Condensed', sans-serif;
   background-color: transparent;
-  color: #7f8c8d;
+  color: #5f6b6d;
   outline: 1px solid #bdc3c7;
   margin-right: 8px;
   margin-bottom: 8px;
@@ -332,9 +347,11 @@
   font-weight: 600;
 }
 
+/* Black text reads on the gold, on the amethyst and on all three colours at
+   half strength; white reads only on the full crimson. */
 .search-details .cave-icon {
   border: none;
-  color: white;
+  color: #000;
   font-weight: 600;
   padding: 10px 16px;
 }
@@ -353,6 +370,7 @@
 
 .search-details .cave-icon.active.crimson {
   background-color: #b25552;
+  color: white;
   box-shadow: 0 2px 8px rgba(178, 85, 82, 0.5);
 }
 
@@ -366,8 +384,18 @@
   box-shadow: 0 2px 8px rgba(165, 125, 159, 0.5);
 }
 
-.search-details .cave-icon:not(.active) {
-  opacity: 0.5;
+/* A cave that is switched off shows its colour at half strength, as before,
+   but no longer fades its text with it. */
+.search-details .cave-icon.crimson:not(.active) {
+  background-color: rgba(178, 85, 82, 0.5);
+}
+
+.search-details .cave-icon.golden:not(.active) {
+  background-color: rgba(241, 198, 74, 0.5);
+}
+
+.search-details .cave-icon.amethyst:not(.active) {
+  background-color: rgba(165, 125, 159, 0.5);
 }
 
 .expansion-filter {
@@ -380,7 +408,7 @@
   transition: all 0.2s ease;
   font-family: 'Barlow Condensed', sans-serif;
   background-color: transparent;
-  color: #7f8c8d;
+  color: #5f6b6d;
   outline: 1px solid #bdc3c7;
   margin-right: 8px;
   margin-bottom: 8px;
