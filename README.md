@@ -2,6 +2,18 @@
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+## Contributors
+
+Wyrmsearch is made and maintained by [@navarog](https://github.com/navarog).
+
+[@fadeltd](https://github.com/fadeltd) built the dragon card filters (resource cost, ability type
+and cave) and the sort orders ([#3](https://github.com/navarog/wyrmsearch/pull/3)), and corrected
+the ability type of Pugnacious Amphiptere and Sagacious Spitter
+([#6](https://github.com/navarog/wyrmsearch/pull/6)).
+
+The same list is in [CONTRIBUTORS.md](CONTRIBUTORS.md). Contributions are welcome: open an issue
+or a pull request.
+
 ## Fonts
 
 Card and interface text is set in [Barlow Condensed](https://github.com/jpt/barlow) by Jeremy Tribby
