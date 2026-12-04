@@ -80,6 +80,15 @@ The `handleSearch` reducer in Search.jsx:
 - Tile ids are strings (`guild-…`, `objective-…`), so they never collide with card ids; `cards.json` is unchanged, and the page description still counts cards only
 - `test/tiles.test.mjs` checks counts per box, ids, sources and icon tokens
 
+### Dragon silhouettes
+- `public/silhouettes/<id>.webp` is the silhouette of the dragon with that card id: one grey shape on white, 450x685, no transparency. `src/assets/silhouettes.json` lists the ids that have one, `public/silhouettes/shapes.json` is the record of how each was cut, and `public/silhouettes/README.md` says how they were made and how to add one
+- The shapes were cut from the publisher's card art by a script. The art, the script that reads it and the names of the publisher's files are not in the repository and must not be added, so a shape cannot be remade here. Never draw or generate a shape
+- `src/card/DragonCard.jsx` draws the picture only when `hasSilhouette(data.id)` (`src/silhouettes/silhouettes.js`), as a lazy `<img>` from the site's own folder; a dragon without one asks for nothing and is shown as before
+- The picture is multiplied (`mix-blend-mode`) onto `.silhouette-layer`, which holds a second copy of the card's paper and is cut to the picture's box; `src/card/DragonCard.css` says why. Outside that box the card is drawn as before, to the pixel; keep it so when the placing changes (the layer's `--shape-…` properties place both the picture and the cut)
+- `src/silhouettes/SilhouetteCredit.jsx` is the credit: the ⓘ on the card's top left corner (App.js draws it in the card's slot, like the rulings marker on the right), its panel and the dialog with the credits of all. Its words say how the shapes were made ("cut from the publisher's card art by a script, with no drawing"), name no owner of the art themselves and point to the footer's notice; `test/silhouettes.test.mjs` holds them to that. Back or Forward closes an open panel
+- To add a shape: the file, its id in `silhouettes.json` (ascending) and its entry in `shapes.json` with size and SHA-256; `npm run test:data` checks the three against each other
+- `e2e/silhouettes.spec.mjs` goes through the whole list (every picture asked for once, from the site; none missing; nothing from another host) and checks the credit's keyboard, press area and contrast. Because the pictures are lazy, `imagesSettled` in `e2e/fixtures.mjs` does not wait for one outside the window, and `scripts/visual-diff.mjs` asks for all of them before a capture
+
 ### Footer
 - `src/footer/Footer.jsx` renders `SiteNote` (the links to the sister sites above the cards, visible at once) and `Footer` (after the last card, only once the whole list is shown, so infinite scroll does not push it away)
 - The notice "This is not an official Stonemaier Games app and has no official connection to Wyrmspan" stands in the footer only, in the words of Wingsearch's footer: a plain line of its own, the last one before the "Analytics choice" link. `e2e/footer.spec.mjs` checks that nothing above the cards says it

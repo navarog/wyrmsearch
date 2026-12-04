@@ -22,6 +22,16 @@ both under the SIL Open Font License 1.1. Both are served from the site itself, 
 Fonts. The font files, their licences and where they come from are in
 [src/assets/fonts](src/assets/fonts/README.md).
 
+## Dragon silhouettes
+
+The grey shape in the middle of a dragon card is a silhouette of the card's dragon, in the style of
+the bird silhouettes on Wingsearch. The shapes are outlines cut from the publisher's card art by a
+script, with no drawing. The art itself is not shown on the site and is not in this repository.
+The pictures, the record of how each one was cut and the full account of how they were made are in
+[public/silhouettes](public/silhouettes/README.md). Not every dragon has a silhouette yet; a dragon
+without one is shown as before. On the site the credit is behind the small "i" on the top left
+corner of a card that has one.
+
 ## Available Scripts
 
 In the project directory, you can run:
@@ -156,6 +166,26 @@ UPDATE_TYPO_SNAPSHOT=1 npm run test:data  # re-record test/fixtures/typo-measure
 
 and read the diff of those two files: it shows what the data change did to
 the search. The test itself, the same in the three repos, does not change.
+
+`test/silhouettes.test.mjs` and `e2e/silhouettes.spec.mjs` check the dragon
+silhouettes. The data test holds three things together: the list of ids the
+site reads (`src/assets/silhouettes.json`), the pictures in
+`public/silhouettes/` and the record beside them. Every listed dragon has a
+picture and every picture a listed dragon, every picture is a WebP of 450×685
+without transparency, and neither the record nor the README there names a
+file of the publisher's. The browser test goes through the whole list and
+checks that every listed dragon's picture is asked for once, from the site
+itself, that a dragon without one, a cave card and a tile ask for nothing,
+and that nothing is asked of another host, before the analytics question is
+answered or after. It also checks that the picture takes no room and changes
+no pixel of the card outside its own box, and the credit behind the "i": the
+keyboard, Escape, the size of the area a finger can press, the contrast of
+its words, and that nothing covers it on a first visit.
+
+The pictures are lazy (`loading="lazy"`): the browser asks for one when its
+card comes near the window. So `imagesSettled` in `e2e/fixtures.mjs` does not
+wait for a lazy picture outside the window, and the visual comparison below
+asks for all of them before it takes a capture.
 
 **Visual comparison** of two builds, for example `master` and your branch.
 It takes the same screenshots of both, then writes
