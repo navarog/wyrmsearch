@@ -71,7 +71,7 @@ test("a full view reads as short, plain words", () => {
   query.rulings = true;
   assert.equal(
     toSearchParams(query),
-    "q=cache&kind=dragon&personality=shy&cave=golden&sort=vp&order=desc&rulings=on"
+    "find=cache&kind=dragon&personality=shy&cave=golden&sort=vp&order=desc&rulings=on"
   );
 });
 
@@ -80,7 +80,7 @@ test("lists keep their commas readable, and a comma in the search text reads bac
   query.type.Guild = false;
   query.type.Objective = false;
   query.text = "egg, milk";
-  assert.equal(toSearchParams(query), "q=egg,+milk&kind=dragon,cave");
+  assert.equal(toSearchParams(query), "find=egg,+milk&kind=dragon,cave");
   assert.deepEqual(roundTrip(query), query);
 });
 
@@ -123,7 +123,7 @@ test("the filter values match the ones in the card and tile data", () => {
 
 test("parameter names and value names are unique", () => {
   const params = GROUPS.map((g) => g.param);
-  assert.equal(new Set([...params, "q", "sort", "order", "rulings"]).size, params.length + 4);
+  assert.equal(new Set([...params, "find", "sort", "order", "rulings"]).size, params.length + 4);
   for (const g of GROUPS) {
     const names = Object.values(g.values);
     assert.equal(new Set(names).size, names.length, g.key);

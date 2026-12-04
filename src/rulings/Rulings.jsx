@@ -14,6 +14,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import { useEffect, useState } from "react";
 import "./Rulings.css";
 import { rulingsFor } from "./rulings";
+import { onBackOrForward } from "../search/useViewInAddress";
 
 const theme = createTheme({
   typography: { fontFamily: "'Barlow Condensed', sans-serif" },
@@ -71,11 +72,10 @@ export function RulingsBadge({ card }) {
   const [open, setOpen] = useState(false);
   // Back and Forward change the list (the view is kept in the address); close
   // the dialog then, so it never stays open over a list that changed under it.
+  // The browser's own event stops at useViewInAddress, which passes it on.
   useEffect(() => {
     if (!open) return undefined;
-    const close = () => setOpen(false);
-    window.addEventListener("popstate", close);
-    return () => window.removeEventListener("popstate", close);
+    return onBackOrForward(() => setOpen(false));
   }, [open]);
   const count = rulingsFor(card.id).length;
   if (count === 0) {

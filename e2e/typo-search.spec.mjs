@@ -81,7 +81,7 @@ test("the guesses follow the Has rulings switch", async ({ page }) => {
   await expect(slots(page)).toHaveCount(1);
   await expect(slots(page).first()).toContainText("GENIAL MOTHDRAGON");
   await expect(note(page)).toBeVisible();
-  await expect(page).toHaveURL(/[?&]q=mothdragn&rulings=on$/);
+  await expect(page).toHaveURL(/[?&]find=mothdragn&rulings=on$/);
 });
 
 test("Has rulings counts the closest names with rulings, not those among the six", async ({ page }) => {
@@ -100,7 +100,7 @@ test("Has rulings counts the closest names with rulings, not those among the six
 
 test("a shared link with a typo shows the same guesses, and Back and Forward work as before", async ({ page, browser }) => {
   await searchBox(page).fill("mothdragn");
-  await expect(page).toHaveURL(/\?q=mothdragn$/);
+  await expect(page).toHaveURL(/\?find=mothdragn$/);
   await expect(slots(page)).toHaveCount(2);
 
   // The same address in a fresh browser.
