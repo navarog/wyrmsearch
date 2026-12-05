@@ -208,7 +208,12 @@ test("the parts no shape may lie under are parts of the dragon card", () => {
     const classes = [...selector.matchAll(/\.([A-Za-z-]+)/g)].map((match) => match[1]);
     assert.ok(classes.length > 0, `${name}: ${selector}`);
     for (const className of classes)
-      assert.match(card, new RegExp(`className=(\\{[^}]*)?["\`][^"\`]*\\b${className}\\b`), `${name} (${selector}): no part of the card has the class ${className}`);
+      // The whole class name, alone or beside others: `.egg` is not `egg-icon`.
+      assert.match(
+        card,
+        new RegExp(`className=(\\{[^}]*)?["\`]([^"\`]*\\s)?${className}(\\s[^"\`]*)?["\`]`),
+        `${name} (${selector}): no part of the card has the class ${className}`
+      );
   }
   // The browser test uses this measure, on every card of the list.
   const spec = read("e2e", "silhouette-places.spec.mjs");
