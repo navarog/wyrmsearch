@@ -157,6 +157,10 @@ test("the credit says how the shapes were made and names no owner of the art its
   // A name that is written the same in every language is put in as a value.
   for (const text of said) assert.doesNotMatch(text, /Wingsearch/, text);
   assert.match(credit, /as the bird silhouettes on \{site\} are\.", \{ site: "Wingsearch" \}\)/);
+  // The names a screen reader says are texts too: of the mark and its
+  // panel, with the card's name put in, of the list, and of its close button.
+  for (const text of ["Silhouette credit for {name}", "Silhouette credits", "Silhouette credits ({count})", "Close"])
+    assert.ok(said.includes(text), `not handed to the lookup: ${text}`);
   // Nothing is said past the lookup: no words between two tags, and no
   // label or title written out as an attribute.
   assert.equal(credit.match(/>[^<>{}]*[A-Za-z][^<>{}]*<\//)?.[0], undefined, "words between tags");
