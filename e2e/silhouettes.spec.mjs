@@ -152,25 +152,19 @@ test("the picture lies behind the card's content and takes no room", async ({ pa
   // The layer it lies on is under the card's content.
   expect(await card.locator(".silhouette-layer").evaluate((layer) => getComputedStyle(layer).zIndex)).toBe("-1");
 
-  // 60% of the card's width, inside the card, with the middle of the shape's
-  // place (54.3% of the picture's width, 47.7% of its height) on the middle
-  // of the free space: 40% of the card's width, the middle of the middle band.
+  // 60% of the card's width, in its own proportions, inside the card. Where
+  // on the card the shape stands is e2e/silhouette-places.spec.mjs's to say.
   const place = await card.evaluate((el) => {
     const inner = { x: el.getBoundingClientRect().x + el.clientLeft, y: el.getBoundingClientRect().y + el.clientTop, width: el.clientWidth, height: el.clientHeight };
     const img = el.querySelector("img.silhouette").getBoundingClientRect();
-    const band = el.querySelector(".middle-container").getBoundingClientRect();
     return {
       width: img.width / inner.width,
       shape: img.height / img.width,
-      middleX: (img.x + 0.543 * img.width - inner.x) / inner.width,
-      offBandMiddle: (img.y + 0.477 * img.height - (band.y + band.height / 2)) / inner.height,
       inside: img.x >= inner.x && img.x + img.width <= inner.x + inner.width && img.y >= inner.y && img.y + img.height <= inner.y + inner.height,
     };
   });
   expect(place.width).toBeCloseTo(0.6, 2);
   expect(place.shape).toBeCloseTo(685 / 450, 2);
-  expect(place.middleX).toBeCloseTo(0.4, 2);
-  expect(Math.abs(place.offBandMiddle)).toBeLessThan(0.005);
   expect(place.inside).toBe(true);
 
   // Nothing on the card moves when the picture and its layer are taken away.
