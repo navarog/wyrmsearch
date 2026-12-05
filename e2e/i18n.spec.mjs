@@ -90,13 +90,32 @@ languageTests(fixtures, {
         await expect(page.getByRole("dialog")).toBeVisible();
       },
     },
+    {
+      name: "the credit of a dragon's silhouette",
+      address: "",
+      open: async (page) => {
+        await page.locator(".silhouette-info").first().click();
+        await expect(page.locator(".silhouette-credit")).toBeVisible();
+      },
+    },
+    {
+      name: "the credits of all silhouettes",
+      address: "",
+      open: async (page) => {
+        await page.locator(".silhouette-info").first().click();
+        await page.locator(".silhouette-credit-all").click();
+        await expect(page.locator(".silhouette-credits")).toBeVisible();
+      },
+    },
   ],
   // What stays English, by name: the titles of the rulebooks a tile is
-  // from, and who gave a ruling.
+  // from, who gave a ruling, and the sister site that the credits of the
+  // silhouettes name.
   allow: {
     texts: [
       ...new Set(tiles.map((tile) => tile.source.document)),
       ...new Set(Object.values(rulings).flat().flatMap((ruling) => ruling.sources.map((source) => source.author))),
+      "Wingsearch",
     ],
   },
 });

@@ -12,6 +12,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { interfaceTexts } from "../scripts/i18n-texts.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (...parts) => readFileSync(join(root, ...parts));
@@ -132,15 +133,35 @@ test("the card draws a picture only for a listed dragon, lazily, from the site's
 });
 
 test("the credit says how the shapes were made and names no owner of the art itself", () => {
+  const FILE = "src/silhouettes/SilhouetteCredit.jsx";
   const credit = read("src", "silhouettes", "SilhouetteCredit.jsx").toString();
-  const words = credit.replace(/\s+/g, " ");
-  assert.match(words, /cut from the publisher's card art by a script, with no drawing/);
+  // What the credit says is what it hands to the lookup (README, "Languages"),
+  // each sentence whole; scripts/i18n-texts.mjs reads the texts off the code.
+  const said = interfaceTexts(root)
+    .texts.filter((entry) => entry.files.includes(FILE))
+    .flatMap((entry) => (entry.kind === "plural" ? [entry.one, entry.text] : [entry.text]));
+  // The panel of one card and the list of all say how in the same words.
+  const how = said.filter((text) => text.includes("cut from the publisher's card art by a script, with no drawing"));
+  assert.equal(how.length, 2, "the panel and the list each say how the shapes were made");
   // The cards' own art: the page's background picture is art of the game too.
-  assert.match(words, /The card's own art is not shown\./);
-  assert.match(words, /The cards' own art is not shown, and no part of it is in the shapes\./);
-  assert.match(words, /The note at the foot of the page/);
+  assert.ok(said.includes("The card's own art is not shown. The note at the foot of the page says whose the game and its art are."));
+  assert.ok(
+    said.some((text) =>
+      text.startsWith("The cards' own art is not shown, and no part of it is in the shapes. The note at the foot of the page, after the last card,")
+    )
+  );
   // Whose the game and its art are is the footer's sentence, not the credit's.
-  assert.doesNotMatch(words, /Stonemaier/);
+  assert.doesNotMatch(credit.replace(/\s+/g, " "), /Stonemaier/);
   const footer = read("src", "footer", "Footer.jsx").toString().replace(/\s+/g, " ");
   assert.match(footer, /card names, text and art belong to Stonemaier Games/);
+  // A name that is written the same in every language is put in as a value.
+  for (const text of said) assert.doesNotMatch(text, /Wingsearch/, text);
+  assert.match(credit, /as the bird silhouettes on \{site\} are\.", \{ site: "Wingsearch" \}\)/);
+  // Nothing is said past the lookup: no words between two tags, and no
+  // label or title written out as an attribute.
+  assert.equal(credit.match(/>[^<>{}]*[A-Za-z][^<>{}]*<\//)?.[0], undefined, "words between tags");
+  assert.equal(credit.match(/\b(aria-label|title|alt|placeholder)="[^"]*[A-Za-z]/)?.[0], undefined, "a label written out");
+  // The picture itself has no description to translate: it is decoration,
+  // and the card's name says which dragon it is.
+  assert.match(read("src", "card", "DragonCard.jsx").toString(), /className="silhouette"\s+src=\{silhouetteUrl\(data\.id\)\}\s+alt=""/);
 });

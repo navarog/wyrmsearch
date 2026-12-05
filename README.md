@@ -220,7 +220,11 @@ A picture that does not arrive, because its request fails or is answered 404
 or the connection is gone, must leave no broken-picture box: the card is then
 shown without a silhouette and without the "i", and the pictures are tried
 again when the connection is back. And where nested style rules are not read,
-the picture is not drawn at all.
+the picture is not drawn at all. Every text of the credit goes through the
+lookup (see "Languages"): the data test reads them off the code and holds
+the words to what they must say, the made-up-language test opens the panel
+and the credits of all, and the silhouettes' own browser test reads both
+word for word in that language.
 
 The pictures are lazy (`loading="lazy"`): the browser asks for one when its
 card comes near the window. So `imagesSettled` in `e2e/fixtures.mjs` does not
@@ -296,7 +300,7 @@ Not through the lookup, on purpose: the page's title, its description and
 the preview texts in `public/index.html` (see "Analytics" below); the
 site's name for a home screen (`manifest.json` and the tag beside it in
 `index.html`); the `<noscript>` line, which is shown only where no script
-runs; the names of the games; the titles of the rulebooks a tile is from, the names of those who gave a ruling, with the colon before and the date after them; and numbers.
+runs; the names of the games, and Wingsearch's name in the credits of the silhouettes; the titles of the rulebooks a tile is from, the names of those who gave a ruling, with the colon before and the date after them; and numbers.
 
 Words that are drawn in a picture stay as drawn in every language: SHY,
 PLAYFUL, HELPFUL and AGGRESSIVE on the four personality chips

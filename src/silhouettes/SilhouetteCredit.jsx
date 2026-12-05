@@ -3,6 +3,10 @@
 // all silhouettes. The same pattern as the credit of a plate on Wingsearch.
 // The words say what a shape is and how it was made, name no owner of the
 // art themselves and point to the footer's sentence, which does.
+//
+// Every text goes through the lookup (src/i18n/i18n.mjs), each sentence
+// whole, so that a language can say it its own way. The sister site's name
+// is put in as a value: it is written the same in every language.
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import CloseIcon from "@mui/icons-material/Close";
 import {
@@ -19,6 +23,7 @@ import "./Silhouettes.css";
 import { silhouetteCount, useSilhouette } from "./silhouettes";
 import { entries } from "../tiles/tiles";
 import { onBackOrForward } from "../search/useViewInAddress";
+import { useT } from "../i18n/language";
 
 const theme = createTheme({
   typography: { fontFamily: "'Barlow Condensed', sans-serif" },
@@ -26,10 +31,12 @@ const theme = createTheme({
 
 const dragonCount = entries.filter((entry) => entry.type === "Dragon").length;
 
-// How the shapes were made, in the same words in the panel and in the list.
-const HOW = "cut from the publisher's card art by a script, with no drawing";
+// How the shapes were made is said in the same words in the panel and in the
+// list: "cut from the publisher's card art by a script, with no drawing"
+// (test/silhouettes.test.mjs holds both texts to them).
 
 export function SilhouetteCreditsDialog({ open, onClose }) {
+  const t = useT();
   const titleId = useId();
   const without = dragonCount - silhouetteCount;
   return (
@@ -43,29 +50,30 @@ export function SilhouetteCreditsDialog({ open, onClose }) {
         aria-labelledby={titleId}
       >
         <DialogTitle id={titleId} className="silhouette-credits-title">
-          Silhouette credits ({silhouetteCount})
+          {t("Silhouette credits ({count})", { count: silhouetteCount })}
         </DialogTitle>
         {/* Beside the title, not in it: the dialog is named by the title. */}
-        <IconButton aria-label="Close" onClick={onClose} className="silhouette-credits-close">
+        <IconButton aria-label={t("Close")} onClick={onClose} className="silhouette-credits-close">
           <CloseIcon />
         </IconButton>
         <DialogContent dividers className="silhouette-credits">
           <p>
-            The grey shapes on the dragon cards are silhouettes made for this
-            site. Each one is the outline of the dragon on its card, {HOW},
-            and softened at the edges as the bird silhouettes on Wingsearch
-            are.
+            {t("The grey shapes on the dragon cards are silhouettes made for this site. Each one is the outline of the dragon on its card, cut from the publisher's card art by a script, with no drawing, and softened at the edges as the bird silhouettes on {site} are.", { site: "Wingsearch" })}
           </p>
           <p>
-            The cards' own art is not shown, and no part of it is in the shapes.
-            The note at the foot of the page, after the last card, says whose
-            the game and its art are. The publisher's files of the art are
-            not part of this site.
+            {t("The cards' own art is not shown, and no part of it is in the shapes. The note at the foot of the page, after the last card, says whose the game and its art are. The publisher's files of the art are not part of this site.")}
           </p>
           <p>
-            {silhouetteCount} of the {dragonCount} dragon cards have a
-            silhouette
-            {without > 0 && `; the other ${without} have none yet`}.
+            {/* How many are left takes the form the language has for that
+                number; the other two numbers are put in as they are. */}
+            {without > 0
+              ? t.plural(
+                  without,
+                  "{shown} of the {dragons} dragon cards have a silhouette; the other {count} has none yet.",
+                  "{shown} of the {dragons} dragon cards have a silhouette; the other {count} have none yet.",
+                  { shown: silhouetteCount, dragons: dragonCount }
+                )
+              : t("{shown} of the {dragons} dragon cards have a silhouette.", { shown: silhouetteCount, dragons: dragonCount })}
           </p>
         </DialogContent>
       </Dialog>
@@ -74,6 +82,7 @@ export function SilhouetteCreditsDialog({ open, onClose }) {
 }
 
 export function SilhouetteCredit({ card }) {
+  const t = useT();
   const withSilhouette = useSilhouette(card.id);
   const button = useRef(null);
   // "panel" is the credit of this card's shape, "list" the credits of all.
@@ -87,7 +96,7 @@ export function SilhouetteCredit({ card }) {
   if (!withSilhouette) {
     return null;
   }
-  const label = `Silhouette credit for ${card.name}`;
+  const label = t("Silhouette credit for {name}", { name: card.name });
   return (
     <>
       <button
@@ -115,15 +124,13 @@ export function SilhouetteCredit({ card }) {
           }}
         >
           <p>
-            The grey shape is a silhouette of this card's dragon: its outline,{" "}
-            {HOW}, and softened at the edges.
+            {t("The grey shape is a silhouette of this card's dragon: its outline, cut from the publisher's card art by a script, with no drawing, and softened at the edges.")}
           </p>
           <p>
-            The card's own art is not shown. The note at the foot of the page says
-            whose the game and its art are.
+            {t("The card's own art is not shown. The note at the foot of the page says whose the game and its art are.")}
           </p>
           <button type="button" className="silhouette-credit-all" onClick={() => setShown("list")}>
-            Silhouette credits
+            {t("Silhouette credits")}
           </button>
         </Popover>
       )}

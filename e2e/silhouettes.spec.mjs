@@ -7,10 +7,12 @@
 // - The picture lies behind the card's content, takes no room and leaves the
 //   card's paper as it is where the picture is white.
 // - The credit: an ⓘ on the card that the keyboard reaches and a finger hits,
-//   a panel that Escape closes, and the credits of all silhouettes.
+//   a panel that Escape closes, and the credits of all silhouettes. In
+//   another language every text of it is said in that language.
 import { readFileSync } from "node:fs";
 import { test, expect, expectHealthyPage, pageAtRest, ANALYTICS } from "./fixtures.mjs";
 import { expectReadable } from "./contrast.mjs";
+import { CODE, languageFile, madeUp, speak } from "./made-up-language.mjs";
 
 const json = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const IDS = json("src/assets/silhouettes.json");
@@ -425,6 +427,46 @@ test("the keyboard reaches the ⓘ, its panel closes on Escape and the focus ret
   await page.keyboard.press("Escape");
   await expect(credits(page)).toHaveCount(0);
   await expect(info).toBeFocused();
+  expectHealthyPage(page);
+});
+
+test("in another language the credit says every text in it, with the names and numbers put in", async ({ page }) => {
+  // A made-up language that lives in the tests only (e2e/made-up-language.mjs):
+  // English in wide letters. The cards keep their English names here.
+  await speak(page, { file: languageFile() });
+  await page.goto(`./?lang=${CODE}&find=${encodeURIComponent(WITH.name)}`);
+  await expect(page.locator("html")).toHaveAttribute("lang", CODE);
+  await expect(page.locator(".card-slot")).toHaveCount(1);
+  const said = (text, values = {}) => madeUp(text).replace(/\{(\w+)\}/g, (whole, name) => String(values[name] ?? whole));
+
+  // The ⓘ and its panel are named with the card's own name.
+  const name = said("Silhouette credit for {name}", { name: WITH.name });
+  await expect(infos(page)).toHaveAccessibleName(name);
+  await infos(page).click();
+  const panelInIt = page.getByRole("dialog", { name, exact: true });
+  await expect(panelInIt.locator("p")).toHaveText([
+    said(`The grey shape is a silhouette of this card's dragon: its outline, ${HOW}, and softened at the edges.`),
+    said("The card's own art is not shown. The note at the foot of the page says whose the game and its art are."),
+  ]);
+
+  // The credits of all: the sister site's name stays as it is written.
+  await page.getByRole("button", { name: said("Silhouette credits"), exact: true }).click();
+  const list = page.getByRole("dialog", { name: said("Silhouette credits ({count})", { count: IDS.length }), exact: true });
+  await expect(list.locator(".silhouette-credits p")).toHaveText([
+    said(
+      `The grey shapes on the dragon cards are silhouettes made for this site. Each one is the outline of the dragon on its card, ${HOW}, and softened at the edges as the bird silhouettes on {site} are.`,
+      { site: "Wingsearch" }
+    ),
+    said(
+      "The cards' own art is not shown, and no part of it is in the shapes. The note at the foot of the page, after the last card, says whose the game and its art are. The publisher's files of the art are not part of this site."
+    ),
+    said("{shown} of the {dragons} dragon cards have a silhouette; the other {count} have none yet.", {
+      shown: IDS.length,
+      dragons: DRAGONS.length,
+      count: DRAGONS.length - IDS.length,
+    }),
+  ]);
+  await expect(list.getByRole("button", { name: said("Close"), exact: true })).toBeVisible();
   expectHealthyPage(page);
 });
 
