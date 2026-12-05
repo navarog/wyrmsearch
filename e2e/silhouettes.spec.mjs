@@ -596,6 +596,44 @@ for (const width of [null, 960]) {
   });
 }
 
+test("on the narrowest window with two cards in a row no ⓘ meets the rulings marker beside it", async ({ page }) => {
+  // Two cards stand in a row from 323px of width; there the gap between
+  // them is at its smallest. Every card of this list has a rulings marker.
+  await page.setViewportSize({ width: 323, height: 700 });
+  await open(page, "./?rulings=on");
+  await pageAtRest(page);
+  const found = await page.evaluate(() => {
+    const rect = (el) => {
+      const box = el.getBoundingClientRect();
+      return { left: box.left, right: box.right, top: box.top, bottom: box.bottom };
+    };
+    const markers = [...document.querySelectorAll(".rulings-badge")].map(rect);
+    const columns = new Set([...document.querySelectorAll(".card-slot")].map((slot) => Math.round(slot.getBoundingClientRect().left))).size;
+    const meetings = [];
+    let nearest = Infinity;
+    for (const info of document.querySelectorAll(".silhouette-info")) {
+      const own = rect(info);
+      const after = getComputedStyle(info, "::after");
+      const press = { left: own.left + parseFloat(after.left), top: own.top + parseFloat(after.top) };
+      press.right = press.left + parseFloat(after.width);
+      press.bottom = press.top + parseFloat(after.height);
+      for (const marker of markers) {
+        for (const area of [own, press]) {
+          const inRow = area.top < marker.bottom && marker.top < area.bottom;
+          if (inRow && area.left < marker.right && marker.left < area.right) meetings.push(info.getAttribute("aria-label"));
+          if (inRow && marker.left < area.left) nearest = Math.min(nearest, area.left - marker.right);
+        }
+      }
+    }
+    return { columns, infos: document.querySelectorAll(".silhouette-info").length, markers: markers.length, meetings, nearest };
+  });
+  expect(found.columns).toBe(2);
+  expect(found.infos).toBeGreaterThan(10);
+  expect(found.markers).toBeGreaterThan(10);
+  expect(found.meetings).toEqual([]);
+  expect(found.nearest).toBeGreaterThan(0);
+});
+
 test("on paper the ⓘ is left out and the silhouette stays", async ({ page }) => {
   await open(page);
   await page.emulateMedia({ media: "print" });

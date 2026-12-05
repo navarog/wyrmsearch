@@ -5,8 +5,10 @@
 .silhouette-info {
   position: absolute;
   top: -10px;
-  /* No further out than the list's side padding (2vw on a phone). */
-  left: -4px;
+  /* No further out than the list's side padding (2vw on a phone), and clear
+     of the rulings marker of the card on its left: with two cards in a row
+     the gap between them is 3vw, from 9.7px, and that marker takes 6.4px. */
+  left: -3px;
   z-index: 20;
   display: flex;
   align-items: center;
@@ -60,8 +62,8 @@
 }
 
 /* For a finger it is 44px by 44px. The room is taken from the ⓘ's own card,
-   to the right and below: to the left the next card's rulings marker is 1px
-   away on a phone. */
+   to the right and below: to the left stands the next card's rulings marker,
+   a pixel or two away on a phone. */
 @media (pointer: coarse), (max-width: 699.98px) {
   .silhouette-info::after {
     top: -2px;
