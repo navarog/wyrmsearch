@@ -113,7 +113,12 @@ test("a language's words are laid over each printing, in the card's own order", 
 const readJson = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const cards = readJson("src/assets/cards.json");
 const record = readJson("scripts/printings.json");
-const tiles = readJson("src/assets/tiles.json").map((tile, index) => ({ ...tile, sort_id: cards.length + index }));
+// The tiles as src/tiles/tiles.js joins them (it imports JSON, which Node cannot).
+const tiles = readJson("src/assets/tiles.json").map((tile, index) => ({
+  ...tile,
+  ability: [...(tile.rows || []).map((row) => row.text), ...(tile.note ? [tile.note] : [])].join(" "),
+  sort_id: cards.length + index,
+}));
 const iconNames = new Set(
   readdirSync(new URL("../src/assets/icons", import.meta.url))
     .filter((name) => name.endsWith(".svg"))
@@ -209,7 +214,7 @@ test("the site's own search finds each of them by the words of either printing",
   const titanic = id("Dragon", 131);
   // Words that only the first printing has, then words that only the second has.
   assert.deepEqual(search("set of dragon sizes"), [titanic]);
-  assert.deepEqual(search("hatchling, fledgling"), [titanic]);
+  assert.deepEqual(search("fledgling, small"), [titanic]);
   const caves = [id("Cave", 50), id("Cave", 51)];
   assert.deepEqual(search("opponent gains 1 benefit"), caves);
   for (const cave of caves) assert.ok(search("all opponents gain").includes(cave), `cave ${cave}`);
