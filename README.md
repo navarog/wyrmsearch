@@ -260,7 +260,12 @@ side of what is to be seen is where the rule puts it, to a px and a half, and
 its middle is within 4% of the card's width of the 48% point (within 2.5% for
 the measured dragons, and on the point for a moved shape). Over the whole
 list of dragons no shape may lie under the points, the size, the eggs, the
-caves, the number, the cost or the ability.
+caves, the number, the cost or the ability. `e2e/under-a-part.mjs` says when
+a shape lies under a part: at half its grey or more it reaches deeper into
+the part's box than 1% of the card's width (a thin end that reaches far in
+does), or takes more than that of a corner of the box. An edge that runs
+along a side of the box does neither. The data test holds that measure on
+made-up pixels.
 
 The pictures are lazy (`loading="lazy"`): the browser asks for one when its
 card comes near the window. So `imagesSettled` in `e2e/fixtures.mjs` does not

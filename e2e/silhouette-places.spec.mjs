@@ -13,10 +13,12 @@
 //   dragon), what is to be seen of the shape stands where the rule says,
 //   and its middle is near the 48% point;
 // - over the whole list of dragons no shape lies under the points, the size,
-//   the eggs, the caves, the cost or the ability.
+//   the eggs, the caves, the cost or the ability (e2e/under-a-part.mjs says
+//   when a shape lies under a part).
 import { readFileSync } from "node:fs";
 import { test, expect, expectHealthyPage, pageAtRest } from "./fixtures.mjs";
 import { HALF, GREY, LIMIT, MIDDLE, asText, boxInPage, placesFrom } from "../scripts/silhouette-places.mjs";
+import { PARTS, liesUnder, reachInto, underPartsInPage } from "./under-a-part.mjs";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const IDS = JSON.parse(read("src/assets/silhouettes.json"));
@@ -252,65 +254,25 @@ test("over the whole list no shape lies under the card's points, size, eggs, cav
   await expect.poll(() => page.evaluate(() => [...document.querySelectorAll("img.silhouette")].every((img) => img.complete && img.naturalWidth > 0)), { timeout: 120_000 }).toBe(true);
   await page.evaluate(() => document.fonts.ready);
 
-  const found = await page.evaluate(
-    async ([level, size]) => {
-      const canvas = Object.assign(document.createElement("canvas"), { width: size[0], height: size[1] });
-      const ctx = canvas.getContext("2d", { willReadFrequently: true });
-      const PARTS = {
-        "the points": ".VP img",
-        "the size": ".size",
-        per: ".per-text",
-        "an egg": ".egg-icon",
-        "a cave": ".habitats > *",
-        "the number": ".number",
-        "the cost": ".cost",
-        "the ability": ".lower-container",
-      };
-      const out = { cards: 0, pictures: 0, under: [] };
-      for (const card of document.querySelectorAll(".dragon-card")) {
-        out.cards++;
-        const img = card.querySelector("img.silhouette");
-        if (!img) continue;
-        out.pictures++;
-        await img.decode();
-        ctx.drawImage(img, 0, 0, size[0], size[1]);
-        const { data } = ctx.getImageData(0, 0, size[0], size[1]);
-        const place = img.getBoundingClientRect();
-        const px = size[0] / place.width;
-        const width = card.clientWidth;
-        for (const [name, selector] of Object.entries(PARTS)) {
-          for (const part of card.querySelectorAll(selector)) {
-            const box = part.getBoundingClientRect();
-            // The part's box in the picture's pixels.
-            const left = Math.max(0, Math.floor((box.left - place.left) * px));
-            const right = Math.min(size[0], Math.ceil((box.right - place.left) * px));
-            const top = Math.max(0, Math.floor((box.top - place.top) * px));
-            const bottom = Math.min(size[1], Math.ceil((box.bottom - place.top) * px));
-            // How far the shape reaches into it, at half its grey or more: the
-            // box round those pixels, and the lesser of its two sides.
-            let reach = [Infinity, Infinity, -1, -1];
-            for (let y = top; y < bottom; y++) {
-              for (let x = left; x < right; x++) {
-                const i = (y * size[0] + x) * 4;
-                if ((data[i] + data[i + 1] + data[i + 2]) / 3 > level) continue;
-                reach = [Math.min(reach[0], x), Math.min(reach[1], y), Math.max(reach[2], x + 1), Math.max(reach[3], y + 1)];
-              }
-            }
-            if (reach[2] < 0) continue;
-            const deep = Math.min(reach[2] - reach[0], reach[3] - reach[1]) / px / width;
-            out.under.push({ card: card.querySelector(".upper-container").textContent, part: name, deep });
-          }
-        }
-      }
-      return out;
-    },
-    [HALF, PICTURE]
-  );
+  const found = await page.evaluate(underPartsInPage, [HALF, PICTURE, PARTS, reachInto.toString()]);
   expect(found.cards).toBe(DRAGONS.length);
   expect(found.pictures).toBe(IDS.length);
-  // A corner of a soft edge that reaches a px into a part's box is not "under" it: 1% of the card's width.
-  const under = found.under.filter((hit) => hit.deep > 0.01).map((hit) => `${hit.card}: under ${hit.part} by ${(hit.deep * 100).toFixed(1)}% of the card's width`);
+  // A shape lies under a part when it reaches deeper into the part's box
+  // than 1% of the card's width (a thin end that reaches far in does), or
+  // takes more than that of a corner, across and down. An edge along a side
+  // of the box or the corner of a soft edge does neither.
+  const LIMIT_UNDER = 0.01;
+  // Every part was found on the cards, and is large enough for a shape to lie that deep in it.
+  for (const name of Object.keys(PARTS)) expect(found.seen[name] || 0, `${name}: not found on any card with a picture`).toBeGreaterThan(0);
+  expect(found.least, "the narrowest part, as a share of the card's width").toBeGreaterThan(3 * LIMIT_UNDER);
+  const share = (value) => `${(value * 100).toFixed(2)}%`;
+  const under = found.under
+    .filter((hit) => liesUnder(hit, LIMIT_UNDER))
+    .map((hit) => `${hit.card}: under ${hit.part}, ${share(hit.deep)} of the card's width deep, ${share(hit.side)} on its lesser side`);
   expect(under).toEqual([]);
-  test.info().annotations.push({ type: "reaches into a part's box by less than 1%", description: found.under.map((hit) => `${hit.card} ${hit.part} ${(hit.deep * 100).toFixed(2)}`).join("; ") || "none" });
+  test.info().annotations.push({
+    type: "reaches into a part's box by less than 1%",
+    description: found.under.map((hit) => `${hit.card} ${hit.part} ${share(hit.deep)} deep, ${share(hit.side)} wide`).join("; ") || "none",
+  });
   expectHealthyPage(page);
 });

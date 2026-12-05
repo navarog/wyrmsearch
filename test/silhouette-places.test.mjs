@@ -8,13 +8,16 @@
 //
 // Whether the list is what the pictures give needs a WebP decoder, so that
 // is checked in the browser (e2e/silhouette-places.spec.mjs), as is the place
-// of the shapes on the card.
+// of the shapes on the card. The browser test also goes through the whole
+// list for a shape under another part of its card; the measure it uses for
+// "under" (e2e/under-a-part.mjs) is held here, on made-up pixels.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { LIMIT, MIDDLE, PICTURE_WIDTH, asText, isOff, moveOf, placesFrom } from "../scripts/silhouette-places.mjs";
+import { HALF, LIMIT, MIDDLE, PICTURE_WIDTH, asText, isOff, moveOf, placesFrom } from "../scripts/silhouette-places.mjs";
+import { PARTS, liesUnder, reachInto } from "../e2e/under-a-part.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (...parts) => readFileSync(join(root, ...parts), "utf8");
@@ -139,4 +142,77 @@ test("the script that lists the moved shapes reads the pictures and the card lis
   // No address is opened: the browser only decodes the files it is handed.
   assert.equal(script.match(/https?:\/\//), null);
   assert.equal(script.match(/\.goto\(/), null);
+});
+
+test("a shape lies under a part when a thin end of it reaches far into the part's box, or when it takes a corner of it", () => {
+  // Made-up pixels: white, with some of them as grey as a shape, and a part's box from (100, 100) to (160, 200).
+  const [width, height] = [200, 220];
+  const BOX = [100, 100, 160, 200];
+  const GREY = 161;
+  const pixels = (...areas) => {
+    const data = new Uint8ClampedArray(width * height * 4).fill(255);
+    for (const [left, top, right, bottom, grey = GREY, keep = () => true] of areas)
+      for (let y = top; y < bottom; y++) for (let x = left; x < right; x++) if (keep(x, y)) data.fill(grey, (y * width + x) * 4, (y * width + x) * 4 + 3);
+    return data;
+  };
+  const reach = (data, box = BOX) => reachInto(data, width, height, HALF, box);
+  // 1% of the card's width, in pixels of a picture that is drawn 60% of the card's width wide.
+  const ONE = (0.01 / 0.6) * PICTURE[0];
+  assert.equal(ONE, 7.5);
+
+  // Nothing of the shape in the box, a shape beside the box, and a grey lighter than half the shape's.
+  assert.deepEqual(reach(pixels()), { count: 0, deep: 0, side: 0 });
+  assert.deepEqual(reach(pixels([20, 20, 100, 100], [160, 100, 200, 220], [0, 200, 200, 220])), { count: 0, deep: 0, side: 0 });
+  assert.deepEqual(reach(pixels([110, 110, 150, 190, Math.ceil(HALF) + 1])), { count: 0, deep: 0, side: 0 });
+
+  // A thin end, 2 pixels wide, that comes in at the top and reaches 30 pixels down.
+  const thin = reach(pixels([130, 60, 132, 130]));
+  assert.deepEqual(thin, { count: 60, deep: 29.5, side: 2 });
+  assert.equal(liesUnder(thin, ONE), true, "a thin end that reaches far in lies under the part");
+  assert.ok(thin.side < ONE, "and it is its depth that says so, not its width");
+
+  // A shape that cuts across the top left corner: 14 pixels along each side.
+  const corner = reach(pixels([80, 80, 114, 114, GREY, (x, y) => x - 100 + (y - 100) < 14]));
+  assert.equal(corner.side, 14);
+  assert.ok(corner.deep < ONE, `a corner cut is nowhere deep: ${corner.deep}`);
+  assert.equal(liesUnder(corner, ONE), true, "a shape across a corner lies under the part");
+
+  // A shape that covers a good piece of the box.
+  assert.deepEqual(reach(pixels([90, 90, 140, 150])), { count: 2000, deep: 29.5, side: 40 });
+  assert.equal(liesUnder(reach(pixels([90, 90, 140, 150])), ONE), true);
+
+  // An edge that runs along a side of the box, 3 pixels in, and the corner of a soft edge: neither is under.
+  const along = reach(pixels([90, 90, 170, 103]));
+  assert.deepEqual(along, { count: 180, deep: 2.5, side: 3 });
+  assert.equal(liesUnder(along, ONE), false);
+  const soft = reach(pixels([90, 90, 103, 103]));
+  assert.deepEqual(soft, { count: 9, deep: 2.5, side: 3 });
+  assert.equal(liesUnder(soft, ONE), false);
+  // At the limit itself: not under; beyond it: under.
+  assert.equal(liesUnder({ deep: ONE, side: ONE }, ONE), false);
+  assert.equal(liesUnder({ deep: ONE + 0.5, side: 1 }, ONE), true);
+  assert.equal(liesUnder({ deep: 1, side: ONE + 0.5 }, ONE), true);
+
+  // A box that does not end at a whole pixel: a pixel is in it when its middle is.
+  assert.deepEqual(reach(pixels([100, 100, 101, 101]), [100.75, 100, 160, 200]), { count: 0, deep: 0, side: 0 });
+  assert.deepEqual(reach(pixels([100, 100, 101, 101]), [100.25, 100, 160, 200]), { count: 1, deep: 0.25, side: 0.75 });
+  // A box that reaches beyond the picture: its sides are where they are, not where the picture ends.
+  const beyond = reach(pixels([0, 120, 3, 122]), [-40, 100, 30, 200]);
+  assert.deepEqual(beyond, { count: 6, deep: 21.5, side: 2 });
+});
+
+test("the parts no shape may lie under are parts of the dragon card", () => {
+  const card = read("src", "card", "DragonCard.jsx") + read("src", "card", "Card.jsx");
+  assert.deepEqual(Object.keys(PARTS), ["the points", "the size", "per", "an egg", "a cave", "the number", "the cost", "the ability"]);
+  for (const [name, selector] of Object.entries(PARTS)) {
+    const classes = [...selector.matchAll(/\.([A-Za-z-]+)/g)].map((match) => match[1]);
+    assert.ok(classes.length > 0, `${name}: ${selector}`);
+    for (const className of classes)
+      assert.match(card, new RegExp(`className=(\\{[^}]*)?["\`][^"\`]*\\b${className}\\b`), `${name} (${selector}): no part of the card has the class ${className}`);
+  }
+  // The browser test uses this measure, on every card of the list.
+  const spec = read("e2e", "silhouette-places.spec.mjs");
+  assert.match(spec, /page\.evaluate\(underPartsInPage, \[HALF, PICTURE, PARTS, reachInto\.toString\(\)\]\)/);
+  assert.match(spec, /\.filter\(\(hit\) => liesUnder\(hit, LIMIT_UNDER\)\)/);
+  assert.match(spec, /const LIMIT_UNDER = 0\.01;/);
 });
