@@ -43,6 +43,59 @@ of their picture, because a long thin tail has faded in the softening; their pic
 by one. `node scripts/silhouette-places.mjs` works out which and how far, from the pictures alone,
 and writes `src/assets/silhouette-places.json`.
 
+## Printings
+
+A card of the base game that the Dragon Academy expansion brings an updated card for shows both
+printings: the words of the base game's card and the words of the updated card, one under the
+other, each under the name of its box ("Base Game", "Dragon Academy"). A player without the
+expansion has the first, a player with it the second, and the two give other points. Nothing has to
+be pressed to see either.
+
+"DA" on a card is the mark of the Dragon Academy expansion: its cards print it, the updated cards
+too. The expansion's rulebook (p. 1) says to replace five dragon cards and two cave cards of the
+base game with their updated versions:
+
+| card | Base Game | Dragon Academy |
+|---|---|---|
+| 119 Chameleon Coatl | 2 points for each medium dragon, at most 8 | 3 for each, at most 12 |
+| 124 Mosaic Guardian | 2 points for each large dragon, at most 8 | 3 for each, at most 12 |
+| 131 Titanic Coatl | 4 points for each set of hatchling, small, medium and large | 6 for each set, which now needs a fledgling too |
+| 132 Lilliputian Fae | 2 points for each small dragon, at most 8 | 3 for each, at most 12 |
+| 134 Customary Grazer | 3 points for each hatchling, at most 9 | 4 for each, at most 12 |
+| caves 50 and 51 | the guild symbol is one of the four benefits to choose from; "Each opponent gains" | three benefits, without the guild symbol; "All opponents gain" |
+
+The two printings of a card differ in the words of the ability and in nothing else: the points on
+the card, its size, cost, caves and number are the same. So an entry is still one card, and every
+sorting and every filter reads the entry itself; only the text search and the expansion filter
+look at the printings:
+
+- the search finds the card by the words of either printing;
+- the expansion filter lists it when a box it came in is switched on, so with "Base Game" off the
+  list holds the expansion's own cards and the seven it updates, each still with both printings.
+  The two buttons count the entries of each box, and these seven count for both;
+- the card keeps the base game's number and has no "DA" mark: the entry is the base game's card.
+
+**The data.** `src/assets/cards.json` is written by `python scripts/cards_to_json.py` from the
+sheet "Master" of `scripts/cards.xlsx` (it needs pandas and openpyxl; with pandas 2.3.3 and
+openpyxl 3.1.5 it writes the file byte for byte). The sheet has one row for a card, so the second
+printing is not in it: `scripts/printings.json` lists the cards that were printed twice, each with
+its printings in the order they were printed. A printing has the box it came in (`expansion`), the
+words it prints (`ability`), where those words were read (`source`, a sentence) and, where a source
+says something else, a `note`. The script puts them into the card's entry as `printings`; every
+other card has `"printings": null`. The card's row in the sheet holds the words of the first
+printing, and the script stops when the two do not say the same.
+
+To add a card that was printed twice: its entry in `scripts/printings.json`, the first printing's
+words in its row of `cards.xlsx`, run the script, and add the card to the list in
+`test/printings.test.mjs`. After a change of the card data the typo fixtures are recorded again
+(see "Testing").
+
+`src/printings/` holds the rules (`printings.mjs`, pure functions) and the list the card draws
+(`Printings.jsx`). On a dragon card the two printings stand in the place of the one ability, in
+letters at 85% of the usual size, so that the longest pair ends inside the card and the rest of the
+card is drawn as it was. On a cave card the dark foot of the picture is drawn higher, so that the
+white words stay on a dark ground.
+
 ## Available Scripts
 
 In the project directory, you can run:
@@ -99,6 +152,10 @@ no update. Known data problems are listed at the top of
 `test/data-contract.test.mjs`; delete an entry once the card is fixed.
 `test/tiles.test.mjs` checks the guild and objective tiles in
 `src/assets/tiles.json`, which are not cards and stay out of the data contract.
+`test/printings.test.mjs` checks the cards that were printed twice (see
+"Printings"): that they are the seven the expansion updates and no other,
+what each printing carries, that `cards.json` has what `scripts/printings.json`
+records, and the search and the expansion filter on them.
 
 **The footer and the sister sites.** `src/footer/sites.json` lists the four
 card searches (Wingspan, Wyrmspan, Finspan, Expeditions) with their
@@ -200,6 +257,17 @@ UPDATE_TYPO_SNAPSHOT=1 npm run test:data  # re-record test/fixtures/typo-measure
 
 and read the diff of those two files: it shows what the data change did to
 the search. The test itself, the same in the three repos, does not change.
+
+`test/printings.test.mjs` and `e2e/printings.spec.mjs` check the cards that
+were printed twice (see "Printings"). The browser test goes through every
+card with two printings at both window sizes: both printings are shown, each
+under the name of its box and with its own words and symbols; nothing is cut
+off; neither printing lies on the other, on the ability's symbol or on
+another part of the card; the ability's place of a dragon is where it is on
+a dragon with one printing; and the white words of a cave stand on the dark
+foot of its picture. It goes through other window widths once more, searches
+by words that only one of the two printings has, and tries the expansion
+filter both ways. A card with one printing must be drawn as before.
 
 `e2e/readable-text.spec.mjs` checks that the search panel's own text can be
 read: the field's label and hint while the field is in use, and every label
@@ -375,7 +443,7 @@ shown, if the list says `rulings: true`. A ruling the language has no text
 for is shown in English.
 
 **Card texts** are laid over the English cards by the card's id
-(`src/search/catalogue.js`): a card's `name` and `ability`; a tile's `name`, `note` and the `text` of each of its rows (`rows: [{ text: "…" }, …]`, in the tile's own order). Nothing else of a card can be
+(`src/search/catalogue.js`): a card's `name` and `ability`, and for a card that was printed twice the `ability` of each printing (`printings: [{ ability: "…" }, { ability: "…" }]`, in the card's own order; see "Printings"); a tile's `name`, `note` and the `text` of each of its rows (`rows: [{ text: "…" }, …]`, in the tile's own order). Nothing else of a card can be
 changed by a language. The text search and the name suggestions are built
 from the texts shown, so a search finds what is on screen. Names are sorted by the language's rules.
 

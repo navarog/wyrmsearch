@@ -35,14 +35,14 @@ WyrmSearch is a React-based card search application for dragon and cave cards. T
 
 ### Data Model
 Cards are loaded from `src/assets/cards.json` with fields including:
-- Basic: id, name, number, type (Dragon/Cave)
+- Basic: id, name, number, type (Dragon/Cave), expansion (base/academy), printings (see "Printings")
 - Dragon-specific: personality (Shy/Playful/Helpful/Aggressive), size, abilityType
 - Cave-specific: location attributes (Crimson Cavern, Golden Grotto, Amethyst Abyss)
 
 ### Search Implementation
 The `handleSearch` reducer in Search.jsx:
 1. Uses FlexSearch for text queries across name/ability/number fields (the index is built in `src/search/textSearch.mjs`)
-2. Filters results by card type and personality toggles
+2. Filters results by card type and personality toggles; the expansion toggles list an entry when a box it came in is switched on (see "Printings")
 3. Returns sorted card IDs for efficient rendering; `src/search/sorting.mjs` holds the comparison and a table of which kinds have which sort key (caves have no name and no points, tiles no points); entries without the key come after the others, in card number order, either way round (`test/sorting.test.mjs`)
 4. When the text matched nothing at all, returns the closest names instead (see "Name suggestions")
 
@@ -93,6 +93,15 @@ The `handleSearch` reducer in Search.jsx:
 - `src/tiles/tiles.js` joins cards and tiles into `entries` (tiles sort after the cards); App.js and Search.jsx list and index `entries`, so tiles are found by the text search and have their own type toggles
 - Tile ids are strings (`guild-…`, `objective-…`), so they never collide with card ids; `cards.json` is unchanged, and the page description still counts cards only
 - `test/tiles.test.mjs` checks counts per box, ids, sources and icon tokens
+
+### Printings
+- The Dragon Academy expansion brings an updated card for five dragons (119, 124, 131, 132, 134) and two caves (50, 51) of the base game; its rulebook (p. 1) says to replace them. Such an entry is still one card and carries both printings: `printings` in `cards.json`, each with the box it came in (`expansion`), the words it prints (`ability`) and where they were read (`source`, a sentence in plain words; `note` where a source says something else). The first printing is the card of the entry's own box and says what the entry's own `ability` says; every other card has `"printings": null`. README, "Printings", has the list
+- "DA" on a card is the mark of the Dragon Academy expansion (`ExpansionIndicator`). An entry with two printings is the base game's card, so it has no mark; its printings are labelled with the words of the expansion filter ("Base Game", "Dragon Academy"), through the lookup
+- `scripts/printings.json` is where the second printing lives, because the sheet "Master" of `scripts/cards.xlsx` has one row for a card. `python scripts/cards_to_json.py` (pandas, openpyxl) writes `cards.json` from the two and stops when the first printing and the card's row do not say the same. Never edit `cards.json` by hand; a mended number goes into the sheet
+- The printings of a card differ in the words of the ability only, so every sorting and every filter reads the entry itself. Two things look at the printings (`src/printings/printings.mjs`, pure functions): the text index takes the words of every printing (`forTextIndex`), and the expansion filter lists an entry when a box it came in is switched on (`inSwitchedOnBox`), so the seven are listed under either box and count for both buttons. A printing must not get a field other than its words; a card whose printings differ in a number needs a decision first (which printing a sorting reads)
+- `src/printings/Printings.jsx` draws the two, one under the other, each under the name of its box (a `<dl>`). `DragonCard.jsx` puts it in the place of the one ability, beside the one symbol, in letters at 85% of the usual size (`src/printings/Printings.css`): the longest pair (Titanic Coatl, three lines each) ends inside the card and the ability's place stays where it is, so the rest of the card is drawn as before. `CaveCard.jsx` gives the card the class `printed-twice`, which draws the dark foot of the picture higher (`CaveCard.css`), so the white words stay on a dark ground. Both versions are always shown; there is no switch
+- A language gives the words of each printing as `printings: [{ ability }, …]` beside the card's `name` and `ability`, in the card's own order (`printingsInLanguage`, `src/search/catalogue.js`)
+- `test/printings.test.mjs` holds the list of the seven and what a printing carries; `e2e/printings.spec.mjs` goes through every card with two printings at both sizes and at other widths (nothing cut off, nothing on another part of the card). After a change of the card data the typo fixtures are recorded again (see "Name suggestions")
 
 ### Dragon silhouettes
 - `public/silhouettes/<id>.webp` is the silhouette of the dragon with that card id: one grey shape on white, 450x685, no transparency. `src/assets/silhouettes.json` lists the ids that have one, `public/silhouettes/shapes.json` is the record of how each was cut, and `public/silhouettes/README.md` says how they were made and how to add one
