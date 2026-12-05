@@ -50,16 +50,51 @@ const searchText = textSearch(entries);
 const names = nameSuggester(entries);
 
 // The count chips of the header, in the order they are drawn: one per value
-// of the "type" group in address.mjs. See src/kinds/.
+// of the "type" group in address.mjs. See src/kinds/. `one` and `many` are
+// the kind's name in English; `says` gives the same words through the
+// lookup `t`, and `face` what the chip draws after its number.
 export const KINDS = [
-  { key: "Dragon", one: "dragon card", many: "dragon cards", face: <img src={DragonCard} alt="Dragon Cards" /> },
-  { key: "Cave", one: "cave card", many: "cave cards", face: <img src={CaveCard} alt="Cave Cards" /> },
-  { key: "Guild", one: "guild tile", many: "guild tiles", face: <img src={DragonGuild} alt="Guild Tiles" /> },
+  {
+    key: "Dragon",
+    one: "dragon card",
+    many: "dragon cards",
+    says: (t) => ({
+      counted: (count) => t.plural(count, "{count} dragon card", "{count} dragon cards"),
+      many: t("dragon cards"),
+    }),
+    face: (count, t) => <img src={DragonCard} alt={t("Dragon Cards")} />,
+  },
+  {
+    key: "Cave",
+    one: "cave card",
+    many: "cave cards",
+    says: (t) => ({
+      counted: (count) => t.plural(count, "{count} cave card", "{count} cave cards"),
+      many: t("cave cards"),
+    }),
+    face: (count, t) => <img src={CaveCard} alt={t("Cave Cards")} />,
+  },
+  {
+    key: "Guild",
+    one: "guild tile",
+    many: "guild tiles",
+    says: (t) => ({
+      counted: (count) => t.plural(count, "{count} guild tile", "{count} guild tiles"),
+      many: t("guild tiles"),
+    }),
+    face: (count, t) => <img src={DragonGuild} alt={t("Guild Tiles")} />,
+  },
   {
     key: "Objective",
     one: "objective tile",
     many: "objective tiles",
-    face: <EmojiEventsOutlinedIcon className="search-count-icon" titleAccess="Objective Tiles" />,
+    says: (t) => ({
+      counted: (count) => t.plural(count, "{count} objective tile", "{count} objective tiles"),
+      many: t("objective tiles"),
+    }),
+    face: (count, t) => (
+      <EmojiEventsOutlinedIcon className="search-count-icon" titleAccess={t("Objective Tiles")} />
+    ),
   },
 ];
 
