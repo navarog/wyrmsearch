@@ -7,6 +7,7 @@ import { entries, searchText, tiles } from "../tiles/tiles";
 import { layOver, sortingLocale } from "../i18n/i18n.mjs";
 import { nameSuggester } from "../suggest/suggest.mjs";
 import { textSearch } from "./textSearch.mjs";
+import { printingsInLanguage } from "../printings/printings.mjs";
 
 const byId = (list) => Object.fromEntries(list.map((entry) => [entry.id, entry]));
 
@@ -14,12 +15,15 @@ const english = { allCards: entries, allCardsById: byId(entries) };
 
 const tileIds = new Set(tiles.map((tile) => tile.id));
 
-// The texts of an entry a language can replace: a card's name and ability;
-// a tile's name, note and, where it has rows, the text of each. Everything
+// The texts of an entry a language can replace: a card's name and ability
+// (the ability of each printing, where it has two); a tile's name, note
+// and, where it has rows, the text of each. Everything
 // else (kind, costs, numbers, the source) stays as the English entry has it.
 function inLanguage(entry, over) {
   if (!over) return entry;
-  if (!tileIds.has(entry.id)) return layOver(entry, over, ["name", "ability"]);
+  // A card that was printed twice has the words of each printing, in the
+  // card's own order (`printings: [{ ability }, …]`, src/printings/).
+  if (!tileIds.has(entry.id)) return printingsInLanguage(layOver(entry, over, ["name", "ability"]), over.printings);
   const tile = layOver(entry, over, ["name", "note"]);
   const rows = (entry.rows || []).map((row, index) => layOver(row, over.rows?.[index], ["text"]));
   const rowsChanged = rows.some((row, index) => row !== entry.rows[index]);

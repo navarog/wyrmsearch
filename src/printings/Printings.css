@@ -1,0 +1,63 @@
+/* Both printings of a card that was printed twice, one under the other in
+   the place of the card's one ability, each under the name of its box. */
+.printings {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.printing-words {
+  margin: 0;
+}
+
+.printing-box {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* On a dragon card the two stand in the place of one ability, which is
+   three lines high at the card's usual letters. At 85% of that size the
+   longest pair (Titanic Coatl, three lines each) ends inside the card, and
+   the place stays as high as on every other card. */
+.dragon-card .lower-container.printed-twice {
+  font-size: 5.2cqw;
+}
+
+.dragon-card .printings {
+  gap: 1.2cqw;
+}
+
+.dragon-card .printing-box {
+  font-size: 4.2cqw;
+  line-height: 1.15em;
+  color: #46342f;
+}
+
+.dragon-card .printing + .printing {
+  border-top: 1px dotted #444;
+  padding-top: 1cqw;
+}
+
+/* On a cave card the words are white on the picture's dark foot. Two
+   printings stand higher than that foot, so CaveCard.css draws it higher
+   for such a card. */
+.cave-card.printed-twice .container {
+  font-size: 6.8cqw;
+  gap: 4cqw;
+  padding: 3cqw;
+}
+
+.cave-card .printings {
+  gap: 2.5cqw;
+}
+
+.cave-card .printing-box {
+  font-size: 5cqw;
+}
+
+.cave-card .printing + .printing {
+  border-top: 1px dotted #ffffffb0;
+  padding-top: 2cqw;
+}
