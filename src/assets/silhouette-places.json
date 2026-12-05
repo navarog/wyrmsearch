@@ -1,0 +1,13 @@
+{
+ "note": "The silhouettes that do not sit in the middle of their place in the picture: `box` is what is drawn of the shape at half its grey or more, `right` and `down` are how far the card moves the picture, all in pixels of the 450x685 picture. Written by scripts/silhouette-places.mjs from the pictures; do not edit by hand.",
+ "middle": [
+  245,
+  325
+ ],
+ "limit": 30,
+ "moved": [
+  {"id":0,"number":1,"name":"White-Bellied Grazer","box":[156,167,326,418],"right":4,"down":32.5},
+  {"id":52,"number":53,"name":"Tawny Steppe Wyvern","box":[153,163,335,381],"right":1,"down":53},
+  {"id":297,"number":223,"name":"Leopard Cobrette","box":[145,163,342,418],"right":1.5,"down":34.5}
+ ]
+}

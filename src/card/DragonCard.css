@@ -34,17 +34,28 @@
      that box the card is drawn as it was before, to the pixel.
 
      The picture is 450x685 with the shape placed as on Wingsearch's birds:
-     its box is centred at 54.3% of the picture's width and 47.7% of its
-     height. That point is put on the middle of the free space between the
-     two columns: 40% of the card's width, half way down the middle band.
-     The bands share out the card's height less the lower band's padding
-     (2 x 1.8cqw) as 19%, 51.5% and 29.5%, so that is 19% + 51.5% / 2 of it.
-     At 60% of the card's width no shape reaches under the columns. */
+     every shape was fitted into the box from (50, 100) to (440, 550), whose
+     middle is at 54.44% of the picture's width and 47.45% of its height.
+     That point is put where the printed card has the middle of its dragon:
+     48% of the card's width and 48% of its height, measured on the owner's
+     printed cards (5 Dec 2026; the dragons' middles lay between 44% and 53%
+     of the width and between 47% and 49% of the height).
+     The printed dragon is about half as large again as the shape is here.
+     The picture stays 60% of the card's width wide all the same: the size
+     and the eggs stand further left on this card than on the printed one,
+     and at 60%, in this place, no shape lies under them, under the caves
+     or under the ability at half its grey or more. Wider, or further right,
+     and the first shapes do.
+
+     A few shapes do not sit in the middle of that box: a long thin tail has
+     faded in the softening, and what is left to see stands high. Such a
+     picture is moved by --shape-right and --shape-down, in picture widths,
+     which the card sets from src/assets/silhouette-places.json. */
   .silhouette-layer {
     --shape-width: 60cqw;
     --shape-height: calc(var(--shape-width) * 685 / 450);
-    --shape-left: calc(40cqw - 0.543 * var(--shape-width));
-    --shape-top: calc(0.4475 * (100% - 3.6cqw) - 0.477 * var(--shape-height));
+    --shape-left: calc(48cqw + (var(--shape-right, 0) - 0.5444) * var(--shape-width));
+    --shape-top: calc(48% + var(--shape-down, 0) * var(--shape-width) - 0.4745 * var(--shape-height));
     display: block;
     position: absolute;
     inset: 0;

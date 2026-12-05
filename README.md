@@ -28,9 +28,20 @@ The grey shape in the middle of a dragon card is a silhouette of the card's drag
 the bird silhouettes on Wingsearch. The shapes are outlines cut from the publisher's card art by a
 script, with no drawing. The cards' own art is not shown on the site and is not in this repository.
 The pictures, the record of how each one was cut and the full account of how they were made are in
-[public/silhouettes](public/silhouettes/README.md). Not every dragon has a silhouette yet; a dragon
-without one is shown as before, and so is a dragon whose picture does not arrive. On the site the
+[public/silhouettes](public/silhouettes/README.md). 260 of the 263 dragons have a silhouette; a
+dragon without one is shown as before, and so is a dragon whose picture does not arrive. 31 of the
+shapes are known to fall short of the dragon on the card: a large part of the animal is left out,
+an edge follows the stronger paint, or a white area could not be told from paper. They are shown
+all the same, and the record says which they are and what is wrong with each. On the site the
 credit is behind the small "i" on the top left corner of a card that shows one.
+
+The shape stands where the printed card has its dragon: the middle of the shape's place is at 48%
+of the card's width and 48% of its height, measured on the owner's printed cards (5 Dec 2026). It
+is drawn smaller than the printed dragon, at the size at which no shape lies under the points, the
+size, the eggs, the caves or the ability of this site's card. A few shapes do not sit in the middle
+of their picture, because a long thin tail has faded in the softening; their pictures are moved one
+by one. `node scripts/silhouette-places.mjs` works out which and how far, from the pictures alone,
+and writes `src/assets/silhouette-places.json`.
 
 ## Available Scripts
 
@@ -210,9 +221,15 @@ site reads (`src/assets/silhouettes.json`), the pictures in
 `public/silhouettes/` and the record beside them. Every listed dragon has a
 picture and every picture a listed dragon, every picture is a WebP of 450×685
 without transparency, and neither the record nor the README there names a
-file of the publisher's. The browser test goes through the whole list and
+file of the publisher's. It also holds the numbers: 260 of the 263 dragons
+have a silhouette, the three without one are named by id, and 31 entries of
+the record say how their shape falls short of the dragon on the card, each in
+one of three fixed sentences that agree with the entry's flags and with what
+the READMEs say. The browser test goes through the whole list and
 checks that every listed dragon's picture is asked for once, from the site
-itself, that a dragon without one, a cave card and a tile ask for nothing,
+itself, that a dragon without one, a cave card and a tile ask for nothing
+(each of the three dragons without one is looked at, and the credits must
+say "260 of the 263"),
 and that nothing is asked of another host, before the analytics question is
 answered or after. It also checks that the picture takes no room and changes
 no pixel of the card outside its own box, and the credit behind the "i": the
@@ -229,6 +246,26 @@ lookup (see "Languages"): the data test reads them off the code and holds
 the words to what they must say, the made-up-language test opens the panel
 and the credits of all, and the silhouettes' own browser test reads both
 word for word in that language.
+
+`test/silhouette-places.test.mjs` and `e2e/silhouette-places.spec.mjs` check
+where the shape stands on the card. The data test holds the numbers of the
+style rule (the picture 60% of the card's width wide, the middle of the
+shapes' place at 48% of the card's width and of its height), that the picture
+and the cut of its layer are placed by the same properties, and the list of
+the shapes that are moved one by one against the script that writes it. The
+browser test checks that the list is what the pictures give. On the dragons
+whose printed cards were measured, on every moved shape and on a sample of
+the rest it reads the shape off the card's pixels, at both window sizes: each
+side of what is to be seen is where the rule puts it, to a px and a half, and
+its middle is within 4% of the card's width of the 48% point (within 2.5% for
+the measured dragons, and on the point for a moved shape). Over the whole
+list of dragons no shape may lie under the points, the size, the eggs, the
+caves, the number, the cost or the ability. `e2e/under-a-part.mjs` says when
+a shape lies under a part: at half its grey or more it reaches deeper into
+the part's box than 1% of the card's width (a thin end that reaches far in
+does), or takes more than that of a corner of the box. An edge that runs
+along a side of the box does neither. The data test holds that measure on
+made-up pixels.
 
 The pictures are lazy (`loading="lazy"`): the browser asks for one when its
 card comes near the window. So `imagesSettled` in `e2e/fixtures.mjs` does not
