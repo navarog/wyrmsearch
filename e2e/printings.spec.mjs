@@ -92,8 +92,30 @@ const HALF = 0.5; // px: where two boxes meet, a browser may round each its own 
 const inside = (inner, outer) =>
   inner.top >= outer.top - HALF && inner.bottom <= outer.bottom + HALF && inner.left >= outer.left - HALF && inner.right <= outer.right + HALF;
 
-/** Fails when a part of a card's printings is cut off, or lies on another part. */
-function expectNothingCutOff(place, name, { dragon: isDragon }) {
+// A dragon with one printing and a short ability beside one symbol: its
+// ability has the place every dragon's ability has.
+const plain = cards
+  .filter((card) => card.type === "Dragon" && !card.printings && !["Hatchling", "Fledgling"].includes(card.size) && card.ignoreCost !== "x")
+  .sort((a, b) => a.ability.length - b.ability.length || a.number - b.number)[0];
+
+/** Where the ability's place begins and ends on that card, as parts of the card's height. */
+async function usualPlace(page) {
+  await page.goto(find(plain.name));
+  await expect(slots(page)).toHaveCount(1);
+  await pageAtRest(page);
+  return dragon(page, plain).evaluate((element) => {
+    const card = element.getBoundingClientRect();
+    const place = element.querySelector(".lower-container").getBoundingClientRect();
+    return { top: (place.top - card.top) / card.height, bottom: (place.bottom - card.top) / card.height };
+  });
+}
+
+/**
+ * Fails when a part of a card's printings is cut off, or lies on another
+ * part. `usual` is the place of a dragon's ability (usualPlace); a cave has
+ * none.
+ */
+function expectNothingCutOff(place, name, usual) {
   expect(place.printings, `${name}: both printings`).toHaveLength(2);
   const [first, second] = place.printings;
   for (const printing of place.printings) {
@@ -111,11 +133,15 @@ function expectNothingCutOff(place, name, { dragon: isDragon }) {
   // Beside the ability's symbol, not on it.
   expect(place.list.left, `${name}: the printings stand beside the symbol`).toBeGreaterThanOrEqual(place.symbol.right - HALF);
   expect(inside(place.symbol, place.card), `${name}: the symbol ends outside the card`).toBe(true);
-  if (isDragon) {
-    // Inside the place every dragon's ability has: under the dragon's
-    // picture, the personality's band and the card number.
+  if (usual) {
+    // Inside the ability's place, which is where it is on every other
+    // dragon card: under the dragon's picture, the personality's band and
+    // the card number. The two printings fit into it, so the rest of the
+    // card is drawn as it was.
     expect(inside(place.list, place.place), `${name}: the printings leave the ability's place`).toBe(true);
-    expect(place.number.bottom, `${name}: the card number is above the ability's place`).toBeLessThanOrEqual(place.place.top + HALF);
+    const height = place.card.bottom - place.card.top;
+    expect((place.place.top - place.card.top) / height, `${name}: where the ability's place begins`).toBeCloseTo(usual.top, 3);
+    expect((place.place.bottom - place.card.top) / height, `${name}: where the ability's place ends`).toBeCloseTo(usual.bottom, 3);
   } else {
     // Under the cave's number.
     expect(place.list.top, `${name}: the printings reach the cave's number`).toBeGreaterThanOrEqual(place.number.bottom - HALF);
@@ -182,30 +208,13 @@ test("a card with one printing is drawn as before: no label, no list", async ({ 
 });
 
 test("nothing of the two printings is cut off, and neither lies on the other or on another part of the card", async ({ page }) => {
-  // The place a dragon's ability has on a card with one printing: a short ability beside one symbol.
-  const plain = cards
-    .filter((card) => card.type === "Dragon" && !card.printings && !["Hatchling", "Fledgling"].includes(card.size) && card.ignoreCost !== "x")
-    .sort((a, b) => a.ability.length - b.ability.length || a.number - b.number)[0];
-  await page.goto(find(plain.name));
-  await expect(slots(page)).toHaveCount(1);
-  await pageAtRest(page);
-  const usual = await dragon(page, plain).evaluate((element) => {
-    const card = element.getBoundingClientRect();
-    const place = element.querySelector(".lower-container").getBoundingClientRect();
-    return { top: (place.top - card.top) / card.height, bottom: (place.bottom - card.top) / card.height };
-  });
-
+  const usual = await usualPlace(page);
   for (const card of dragons) {
     await page.goto(find(card.name));
     await expect(slots(page)).toHaveCount(1);
     await pageAtRest(page);
     const place = await placed(dragon(page, card));
-    expectNothingCutOff(place, card.name, { dragon: true });
-    // The ability's place is where it is on every other dragon card: the two
-    // printings fit into it, and the rest of the card is drawn as it was.
-    const height = place.card.bottom - place.card.top;
-    expect((place.place.top - place.card.top) / height, `${card.name}: where the ability's place begins`).toBeCloseTo(usual.top, 3);
-    expect((place.place.bottom - place.card.top) / height, `${card.name}: where the ability's place ends`).toBeCloseTo(usual.bottom, 3);
+    expectNothingCutOff(place, card.name, usual);
     // Letters a card can still be read by: no smaller than these.
     for (const printing of place.printings) {
       expect(printing.wordsPx, `${card.name}: the size of the words`).toBeGreaterThanOrEqual(9);
@@ -219,7 +228,7 @@ test("nothing of the two printings is cut off, and neither lies on the other or 
   await pageAtRest(page);
   for (const card of caves) {
     const place = await placed(cave(page, card));
-    expectNothingCutOff(place, `cave ${card.number}`, { dragon: false });
+    expectNothingCutOff(place, `cave ${card.number}`);
     for (const printing of place.printings) {
       expect(printing.wordsPx, `cave ${card.number}: the size of the words`).toBeGreaterThanOrEqual(10);
       expect(printing.labelPx, `cave ${card.number}: the size of a label`).toBeGreaterThanOrEqual(8);
@@ -233,16 +242,17 @@ test("the two printings fit their card at other window widths too", async ({ pag
   test.slow();
   for (const width of [320, 360, 414, 600, 850, 1000, 1600, 1920]) {
     await page.setViewportSize({ width, height: 800 });
+    const usual = await usualPlace(page);
     for (const card of dragons) {
       await page.goto(find(card.name));
       await expect(slots(page)).toHaveCount(1);
       await pageAtRest(page);
-      expectNothingCutOff(await placed(dragon(page, card)), `${card.name} at ${width} px`, { dragon: true });
+      expectNothingCutOff(await placed(dragon(page, card)), `${card.name} at ${width} px`, usual);
     }
     await page.goto(find(CAVES));
     await expect(slots(page)).toHaveCount(caves.length);
     await pageAtRest(page);
-    for (const card of caves) expectNothingCutOff(await placed(cave(page, card)), `cave ${card.number} at ${width} px`, { dragon: false });
+    for (const card of caves) expectNothingCutOff(await placed(cave(page, card)), `cave ${card.number} at ${width} px`);
   }
   expectHealthyPage(page);
 });
