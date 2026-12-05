@@ -133,7 +133,9 @@ test("the credit says how the shapes were made and names no owner of the art its
   const credit = read("src", "silhouettes", "SilhouetteCredit.jsx").toString();
   const words = credit.replace(/\s+/g, " ");
   assert.match(words, /cut from the publisher's card art by a script, with no drawing/);
-  assert.match(words, /The art itself is not shown/);
+  // The cards' own art: the page's background picture is art of the game too.
+  assert.match(words, /The card's own art is not shown\./);
+  assert.match(words, /The cards' own art is not shown, and no part of it is in the shapes\./);
   assert.match(words, /The note at the foot of the page/);
   // Whose the game and its art are is the footer's sentence, not the credit's.
   assert.doesNotMatch(words, /Stonemaier/);

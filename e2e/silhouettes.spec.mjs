@@ -397,7 +397,7 @@ test("the keyboard reaches the ⓘ, its panel closes on Escape and the focus ret
   await expect(panel(page)).toBeVisible();
   await expect(info).toHaveAttribute("aria-expanded", "true");
   await expect(panel(page)).toContainText(HOW);
-  await expect(panel(page)).toContainText("The art itself is not shown.");
+  await expect(panel(page)).toContainText("The card's own art is not shown.");
   await expect(panel(page)).toContainText("The note at the foot of the page says whose the game and its art are.");
   await expect(panel(page)).not.toContainText("Stonemaier");
 
@@ -416,7 +416,7 @@ test("the keyboard reaches the ⓘ, its panel closes on Escape and the focus ret
   await expect(panel(page)).toHaveCount(0);
   await expect(credits(page).getByRole("heading")).toHaveText(`Silhouette credits (${IDS.length})`);
   await expect(credits(page)).toContainText(HOW);
-  await expect(credits(page)).toContainText("The art itself is not shown, and no part of it is in the shapes.");
+  await expect(credits(page)).toContainText("The cards' own art is not shown, and no part of it is in the shapes.");
   await expect(credits(page)).toContainText("The note at the foot of the page, after the last card, says whose the game and its art are.");
   await expect(credits(page)).toContainText(`${IDS.length} of the ${DRAGONS.length} dragon cards have a silhouette`);
   await expect(credits(page)).not.toContainText("Stonemaier");

@@ -57,7 +57,7 @@ export function SilhouetteCreditsDialog({ open, onClose }) {
             are.
           </p>
           <p>
-            The art itself is not shown, and no part of it is in the shapes.
+            The cards' own art is not shown, and no part of it is in the shapes.
             The note at the foot of the page, after the last card, says whose
             the game and its art are. The publisher's files of the art are
             not part of this site.
@@ -119,7 +119,7 @@ export function SilhouetteCredit({ card }) {
             {HOW}, and softened at the edges.
           </p>
           <p>
-            The art itself is not shown. The note at the foot of the page says
+            The card's own art is not shown. The note at the foot of the page says
             whose the game and its art are.
           </p>
           <button type="button" className="silhouette-credit-all" onClick={() => setShown("list")}>

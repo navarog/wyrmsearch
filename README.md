@@ -26,7 +26,7 @@ Fonts. The font files, their licences and where they come from are in
 
 The grey shape in the middle of a dragon card is a silhouette of the card's dragon, in the style of
 the bird silhouettes on Wingsearch. The shapes are outlines cut from the publisher's card art by a
-script, with no drawing. The art itself is not shown on the site and is not in this repository.
+script, with no drawing. The cards' own art is not shown on the site and is not in this repository.
 The pictures, the record of how each one was cut and the full account of how they were made are in
 [public/silhouettes](public/silhouettes/README.md). Not every dragon has a silhouette yet; a dragon
 without one is shown as before. On the site the credit is behind the small "i" on the top left
