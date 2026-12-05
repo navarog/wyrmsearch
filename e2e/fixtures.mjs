@@ -59,10 +59,21 @@ export function expectHealthyPage(page) {
   expect(page.problems.analyticsSent, "requests that reached an analytics host").toEqual([]);
 }
 
-/** Waits until every <img> on the page has loaded (or failed). */
+/**
+ * Waits until every <img> on the page has loaded (or failed). A lazy picture
+ * (the dragon silhouettes) that lies outside the window is not waited for:
+ * the browser asks for it only when it comes near the window, so far down
+ * the list it never loads by itself. Once it is asked for, its request is
+ * one of those `pageAtRest` waits for.
+ */
 export async function imagesSettled(page) {
   await page.waitForFunction(() =>
-    [...document.images].every((img) => img.complete)
+    [...document.images].every((img) => {
+      if (img.complete) return true;
+      if (img.loading !== "lazy") return false;
+      const box = img.getBoundingClientRect();
+      return box.bottom <= 0 || box.top >= window.innerHeight || box.right <= 0 || box.left >= window.innerWidth;
+    })
   );
 }
 

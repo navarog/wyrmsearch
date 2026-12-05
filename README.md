@@ -22,6 +22,16 @@ both under the SIL Open Font License 1.1. Both are served from the site itself, 
 Fonts. The font files, their licences and where they come from are in
 [src/assets/fonts](src/assets/fonts/README.md).
 
+## Dragon silhouettes
+
+The grey shape in the middle of a dragon card is a silhouette of the card's dragon, in the style of
+the bird silhouettes on Wingsearch. The shapes are outlines cut from the publisher's card art by a
+script, with no drawing. The cards' own art is not shown on the site and is not in this repository.
+The pictures, the record of how each one was cut and the full account of how they were made are in
+[public/silhouettes](public/silhouettes/README.md). Not every dragon has a silhouette yet; a dragon
+without one is shown as before, and so is a dragon whose picture does not arrive. On the site the
+credit is behind the small "i" on the top left corner of a card that shows one.
+
 ## Available Scripts
 
 In the project directory, you can run:
@@ -190,6 +200,37 @@ or one whose colour is written in a way it does not read (`oklch()`, for one).
 against colours whose contrast is known; both are the same in the three React
 repos and pinned by `test/readable-text.test.mjs`.
 
+`test/silhouettes.test.mjs` and `e2e/silhouettes.spec.mjs` check the dragon
+silhouettes. The data test holds three things together: the list of ids the
+site reads (`src/assets/silhouettes.json`), the pictures in
+`public/silhouettes/` and the record beside them. Every listed dragon has a
+picture and every picture a listed dragon, every picture is a WebP of 450×685
+without transparency, and neither the record nor the README there names a
+file of the publisher's. The browser test goes through the whole list and
+checks that every listed dragon's picture is asked for once, from the site
+itself, that a dragon without one, a cave card and a tile ask for nothing,
+and that nothing is asked of another host, before the analytics question is
+answered or after. It also checks that the picture takes no room and changes
+no pixel of the card outside its own box, and the credit behind the "i": the
+keyboard, Escape, the size of the area a finger can press (on a narrow window
+and on a wide one used with a finger), the contrast of its words, that
+nothing covers it on a first visit, and that it does not meet the rulings
+marker of the card beside it on the narrowest window with two cards in a row.
+A picture that does not arrive, because its request fails or is answered 404
+or the connection is gone, must leave no broken-picture box: the card is then
+shown without a silhouette and without the "i", and the pictures are tried
+again when the connection is back. And where nested style rules are not read,
+the picture is not drawn at all. Every text of the credit goes through the
+lookup (see "Languages"): the data test reads them off the code and holds
+the words to what they must say, the made-up-language test opens the panel
+and the credits of all, and the silhouettes' own browser test reads both
+word for word in that language.
+
+The pictures are lazy (`loading="lazy"`): the browser asks for one when its
+card comes near the window. So `imagesSettled` in `e2e/fixtures.mjs` does not
+wait for a lazy picture outside the window, and the visual comparison below
+asks for all of them before it takes a capture.
+
 **Visual comparison** of two builds, for example `master` and your branch.
 It takes the same screenshots of both, then writes
 `visual-diff-report/index.html` with the images side by side and the share
@@ -259,7 +300,7 @@ Not through the lookup, on purpose: the page's title, its description and
 the preview texts in `public/index.html` (see "Analytics" below); the
 site's name for a home screen (`manifest.json` and the tag beside it in
 `index.html`); the `<noscript>` line, which is shown only where no script
-runs; the names of the games; the titles of the rulebooks a tile is from, the names of those who gave a ruling, with the colon before and the date after them; and numbers.
+runs; the names of the games, and Wingsearch's name in the credits of the silhouettes; the titles of the rulebooks a tile is from, the names of those who gave a ruling, with the colon before and the date after them; and numbers.
 
 Words that are drawn in a picture stay as drawn in every language: SHY,
 PLAYFUL, HELPFUL and AGGRESSIVE on the four personality chips

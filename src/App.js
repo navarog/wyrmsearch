@@ -9,6 +9,7 @@ import { useLanguage } from "./i18n/language";
 import { addressWithoutView, toSearchParams } from "./search/address.mjs";
 import { RulingsBadge, RulingsFilter } from "./rulings/Rulings";
 import { hasRulings } from "./rulings/rulings";
+import { SilhouetteCredit } from "./silhouettes/SilhouetteCredit";
 import Footer, { SiteNote } from "./footer/Footer";
 import ConsentBanner from "./consent/ConsentBanner";
 import { setPageAddress } from "./consent/consent";
@@ -131,6 +132,7 @@ function App() {
               key={id}
             >
               <Card data={cardState.allCardsById[id]} />
+              <SilhouetteCredit card={cardState.allCardsById[id]} />
               <RulingsBadge card={cardState.allCardsById[id]} />
             </div>
           ))}

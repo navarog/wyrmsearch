@@ -136,10 +136,28 @@ async function capture(url, view) {
     await page.addStyleTag({ content: FREEZE_CSS });
     // If a step fails (say the page is blank), capture the page as it is.
     if (view.steps) await view.steps(page).catch((err) => (note = firstLine(err)));
+    // The dragon silhouettes are lazy pictures: the browser asks for one when
+    // it comes near the window. The capture is taller than the window, so
+    // the ones further down would be missing from it; ask for all of them.
+    await page.evaluate(() => {
+      for (const img of document.querySelectorAll('img[loading="lazy"]')) img.loading = "eager";
+    });
     await page.mouse.move(0, 0); // no hover effects or tooltips
     await page.waitForLoadState("networkidle");
     await page.evaluate(() => document.fonts.ready);
-    await page.waitForFunction(() => [...document.images].every((img) => img.complete));
+    // The list can still change after a view's steps: a filter that was
+    // pressed draws its cards a moment later, and a card drawn then has a
+    // lazy picture again, which never loads below the window. So the
+    // pictures are asked for each time the wait looks.
+    await page.waitForFunction(() => {
+      for (const img of document.querySelectorAll('img[loading="lazy"]')) img.loading = "eager";
+      return [...document.images].every((img) => img.complete);
+    });
+    // They are also decoded off the main thread (decoding="async"), so one
+    // can be complete and not yet drawn: wait until each can be drawn.
+    await page.evaluate(() =>
+      Promise.all([...document.querySelectorAll('img[decoding="async"]')].map((img) => img.decode().catch(() => {})))
+    );
     await page.waitForTimeout(300); // let React finish the last render
     const height = await page.evaluate(() => document.documentElement.scrollHeight);
     const png = await page.screenshot({
