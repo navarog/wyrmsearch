@@ -4,6 +4,7 @@
 // Runs at 1280x800 and 390x844.
 import { readFileSync } from "node:fs";
 import { test, expect, expectHealthyPage, ANALYTICS, openFilters, pageAtRest, runLaterTimers } from "./fixtures.mjs";
+import { stopOtherHosts } from "./other-hosts.mjs";
 
 const SITE = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).name;
 const ID = readFileSync(new URL("../src/App.js", import.meta.url), "utf8").match(/measurementId="(G-[A-Z0-9]+)"/)[1];
@@ -105,7 +106,7 @@ test.describe("changing the view on the page", () => {
     expectHealthyPage(page);
   });
 
-  test("a copied address opens the same list in a fresh browser", async ({ page, browser }) => {
+  test("a copied address opens the same list in a fresh browser", async ({ page, browser, baseURL }) => {
     await searchBox(page).fill("cache");
     await filterAndSort(page);
     await rulingsSwitch(page).check();
@@ -118,6 +119,9 @@ test.describe("changing the view on the page", () => {
 
     const fresh = await browser.newContext({ viewport: page.viewportSize() });
     await fresh.route(ANALYTICS, (route) => route.abort());
+    // A context made by hand has none of the fixtures' routes: every other
+    // host is stopped here too, the counter's among them.
+    await stopOtherHosts(fresh, baseURL);
     const other = await fresh.newPage();
     await other.goto(copied);
     await expectList(other, before);
@@ -405,7 +409,7 @@ test("a fragment in the address stays through every change of the view", async (
 // Until this site named the search text `find`, it was `q`, and links with
 // it have been shared.
 test.describe("an old link, with q for the search text", () => {
-  test("opens the same list, and the address says find", async ({ page, browser }) => {
+  test("opens the same list, and the address says find", async ({ page, browser, baseURL }) => {
     await page.goto("about:blank");
     await page.goto("./?q=cache&kind=dragon&sort=vp&order=desc");
     await expect(searchBox(page)).toHaveValue("cache");
@@ -416,6 +420,9 @@ test.describe("an old link, with q for the search text", () => {
     // The same list as the link the site writes now.
     const fresh = await browser.newContext({ viewport: page.viewportSize() });
     await fresh.route(ANALYTICS, (route) => route.abort());
+    // A context made by hand has none of the fixtures' routes: every other
+    // host is stopped here too, the counter's among them.
+    await stopOtherHosts(fresh, baseURL);
     const other = await fresh.newPage();
     await other.goto(page.url());
     await expectList(other, fromOldLink);
