@@ -258,7 +258,7 @@ const DragonCard = ({ data, t }) => {
           </div>
         </div>
       </div>
-      <div className={`lower-container${data.size === "Fledgling" ? " fledgling" : ""}${printings ? " printed-twice" : ""}`}>
+      <div className={["lower-container", data.size === "Fledgling" && "fledgling", printings && "printed-twice"].filter(Boolean).join(" ")}>
         <div className="ability">
           {printings ? renderPrintings(data, printings, t) : renderAbility(data, data.ability, t)}
         </div>
