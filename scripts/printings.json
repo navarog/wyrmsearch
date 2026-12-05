@@ -1,0 +1,134 @@
+{
+  "about": [
+    "Cards that were printed twice with other words. The Dragon Academy expansion brings an updated card",
+    "for five dragons and two caves of the base game; its rulebook (p. 1) says to replace the base game's",
+    "cards with them. Each card here has its printings in the order they were printed, each named for the",
+    "box it came in (the same names as the \"expansion\" of a card), with the words it prints and where",
+    "those words were read. The first printing is the card of the base game: scripts/cards.xlsx holds the",
+    "same words in the card's row, and scripts/cards_to_json.py stops if the two differ."
+  ],
+  "cards": [
+    {
+      "type": "Dragon",
+      "number": 119,
+      "name": "Chameleon Coatl",
+      "printings": [
+        {
+          "expansion": "base",
+          "ability": "Gain [VP-2] for each *medium* dragon on your player mat (max [VP-8]).",
+          "source": "The publisher's print file of the base game's dragon cards (revision 14)."
+        },
+        {
+          "expansion": "academy",
+          "ability": "Gain +[VP-3] for each *medium* dragon on your player mat (max [VP-12]).",
+          "source": "The publisher's print file of the Dragon Academy dragon cards (revision 10)."
+        }
+      ]
+    },
+    {
+      "type": "Dragon",
+      "number": 124,
+      "name": "Mosaic Guardian",
+      "printings": [
+        {
+          "expansion": "base",
+          "ability": "Gain [VP-2] for each *large* dragon on your player mat (max [VP-8]).",
+          "source": "The publisher's print file of the base game's dragon cards (revision 14)."
+        },
+        {
+          "expansion": "academy",
+          "ability": "Gain +[VP-3] for each *large* dragon on your player mat (max [VP-12]).",
+          "source": "The publisher's print file of the Dragon Academy dragon cards (revision 10)."
+        }
+      ]
+    },
+    {
+      "type": "Dragon",
+      "number": 131,
+      "name": "Titanic Coatl",
+      "printings": [
+        {
+          "expansion": "base",
+          "ability": "Gain [VP-4] for each *set* of dragon sizes on your player mat (1 *set*=1 of each: *hatchling*, *small*, *medium*, *large*).",
+          "source": "The publisher's print file of the base game's dragon cards (revision 14)."
+        },
+        {
+          "expansion": "academy",
+          "ability": "Gain [VP-6] for each *set* of dragons on your player mat (1 *set* = 1 of each: *hatchling*, *fledgling*, *small*, *medium*, *large*).",
+          "source": "The publisher's print file of the Dragon Academy dragon cards (revision 10).",
+          "note": "The Dragon Academy rulebook (p. 1) pictures this card with a \"+\" before the 6. The print file, which is the later of the two, has none."
+        }
+      ]
+    },
+    {
+      "type": "Dragon",
+      "number": 132,
+      "name": "Lilliputian Fae",
+      "printings": [
+        {
+          "expansion": "base",
+          "ability": "Gain [VP-2] for each *small* dragon on your player mat (max [VP-8]).",
+          "source": "The publisher's print file of the base game's dragon cards (revision 14)."
+        },
+        {
+          "expansion": "academy",
+          "ability": "Gain +[VP-3] for each *small* dragon on your player mat (max [VP-12]).",
+          "source": "The publisher's print file of the Dragon Academy dragon cards (revision 10)."
+        }
+      ]
+    },
+    {
+      "type": "Dragon",
+      "number": 134,
+      "name": "Customary Grazer",
+      "printings": [
+        {
+          "expansion": "base",
+          "ability": "Gain [VP-3] for each *hatchling* on your player mat (max [VP-9]).",
+          "source": "The publisher's print file of the base game's dragon cards (revision 14)."
+        },
+        {
+          "expansion": "academy",
+          "ability": "Gain +[VP-4] for each *hatchling* on your player mat (max [VP-12]).",
+          "source": "The publisher's print file of the Dragon Academy dragon cards (revision 10)."
+        }
+      ]
+    },
+    {
+      "type": "Cave",
+      "number": 50,
+      "name": null,
+      "printings": [
+        {
+          "expansion": "base",
+          "ability": "Gain 2 different benefits: [DragonCard]/[DragonGuild]/[CaveCard]/[AnyResource]. Each opponent gains 1 benefit of their choice.",
+          "source": "This site's card data as it stood before the Dragon Academy cards were added (September 2025).",
+          "note": "Not checked against a print file of the base game's cave cards."
+        },
+        {
+          "expansion": "academy",
+          "ability": "Gain 2 different benefits: [DragonCard]/[CaveCard]/[AnyResource]. All opponents gain 1 benefit of their choice.",
+          "source": "The publisher's print file of the Dragon Academy cave cards (revision 4)."
+        }
+      ]
+    },
+    {
+      "type": "Cave",
+      "number": 51,
+      "name": null,
+      "printings": [
+        {
+          "expansion": "base",
+          "ability": "Gain 2 different benefits: [DragonCard]/[DragonGuild]/[CaveCard]/[AnyResource]. Each opponent gains 1 benefit of their choice.",
+          "source": "This site's card data as it stood before the Dragon Academy cards were added (September 2025).",
+          "note": "Not checked against a print file of the base game's cave cards."
+        },
+        {
+          "expansion": "academy",
+          "ability": "Gain 2 different benefits: [DragonCard]/[CaveCard]/[AnyResource]. All opponents gain 1 benefit of their choice.",
+          "source": "The publisher's print file of the Dragon Academy cave cards (revision 4)."
+        }
+      ]
+    }
+  ]
+}
