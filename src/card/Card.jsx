@@ -7,18 +7,28 @@ import VP from "../assets/icons/VP.svg";
 import Adventurer from "../assets/icons/Adventurer.svg";
 import Book from "../assets/icons/Book.svg";
 import FledglingArrow from "../assets/icons/FledglingArrow.svg";
+import { plainPattern } from "../i18n/i18n.mjs";
+import { useT } from "../i18n/language";
 
-function highlightText(
-  text,
-  highlights = ["AGGRESSIVE", "PLAYFUL", "HELPFUL", "SHY"]
-) {
-  let parts = text.split(new RegExp(`(${highlights.join("|")})`, "gi")).filter(Boolean);
+// The word a card's text has for each personality, in the language shown,
+// and the personality whose colour it gets.
+const personalityWords = (t) => ({
+  [t("AGGRESSIVE")]: "aggressive",
+  [t("PLAYFUL")]: "playful",
+  [t("HELPFUL")]: "helpful",
+  [t("SHY")]: "shy",
+});
+
+function highlightText(text, t) {
+  const highlights = personalityWords(t);
+  const words = Object.keys(highlights).map(plainPattern);
+  let parts = text.split(new RegExp(`(${words.join("|")})`, "gi")).filter(Boolean);
   return (
     <>
       {parts.map((part, index) => {
-        if (highlights.includes(part)) {
+        if (Object.prototype.hasOwnProperty.call(highlights, part)) {
           return (
-            <span key={index} className={`highlight-${part.toLowerCase()}`}>
+            <span key={index} className={`highlight-${highlights[part]}`}>
               {part}
             </span>
           );
@@ -30,7 +40,9 @@ function highlightText(
   );
 }
 
-export function renderText(text) {
+// `t` is the lookup of the language shown (src/i18n/i18n.mjs): it names the
+// symbols for those who cannot see them, and the words to highlight.
+export function renderText(text, t) {
   if (!text) {
     return text;
   }
@@ -41,12 +53,12 @@ export function renderText(text) {
   return lines.map((line, lineIndex) => (
     <React.Fragment key={lineIndex}>
       {lineIndex > 0 && <br />}
-      {renderTextLine(line)}
+      {renderTextLine(line, t)}
     </React.Fragment>
   ));
 }
 
-function renderTextLine(text) {
+function renderTextLine(text, t) {
   const parts = text.split(/(\[.*?\])|(\*.*?\*)/g).filter(Boolean);
   return parts.map((part, index) => {
     if (part.match(/^\[.*?\]$/)) {
@@ -55,7 +67,7 @@ function renderTextLine(text) {
         return (
           <span key={index} className="vp-span">
             {part.replace("VP-", "")}
-            <img className="text-icon" key={index} src={VP} alt="VP" />
+            <img className="text-icon" key={index} src={VP} alt={t("VP")} />
           </span>
         );
       }
@@ -64,7 +76,7 @@ function renderTextLine(text) {
           className="text-icon"
           key={index}
           src={require(`../assets/icons/${part}.svg`)}
-          alt={part}
+          alt={t.symbol(part)}
         />
       );
     }
@@ -74,13 +86,13 @@ function renderTextLine(text) {
       return <strong key={index}>{part}</strong>
     }
 
-    return <span key={index}>{highlightText(part)}</span>;
+    return <span key={index}>{highlightText(part, t)}</span>;
   });
 }
 
-export function renderFledglingAbility(text, abilityType) {
+export function renderFledglingAbility(text, abilityType, t) {
   if (!text || !text.includes('<br>')) {
-    return renderText(text);
+    return renderText(text, t);
   }
 
   const [resourceLine, effectLine] = text.split('<br>');
@@ -95,18 +107,18 @@ export function renderFledglingAbility(text, abilityType) {
         <img
           className="text-icon adventurer-icon"
           src={Adventurer}
-          alt="Adventurer"
+          alt={t("Adventurer")}
         />
         <div className="right-aligned-icons">
           <img
             className="text-icon"
             src={Book}
-            alt="Book"
+            alt={t("Book")}
           />
           <img
             className="fletching-arrow"
             src={FledglingArrow}
-            alt="Arrow"
+            alt={t("Arrow")}
           />
           <div className="resource-chain">
             {resources.map((resource, index) => (
@@ -115,14 +127,14 @@ export function renderFledglingAbility(text, abilityType) {
                   <img
                     className="fletching-arrow"
                     src={FledglingArrow}
-                    alt="Arrow"
+                    alt={t("Arrow")}
                   />
                 )}
                 <div className="resource-item">
                   <img
                     className="text-icon"
                     src={require(`../assets/icons/${resource}.svg`)}
-                    alt={resource}
+                    alt={t.symbol(resource)}
                   />
                 </div>
               </React.Fragment>
@@ -134,29 +146,31 @@ export function renderFledglingAbility(text, abilityType) {
         <img
           className="text-icon ability-type-icon"
           src={require(`../assets/icons/${abilityType}.svg`)}
-          alt={abilityType}
+          alt={t.symbol(abilityType)}
         />
-        <span className="effect-text">{renderTextLine(effectLine)}</span>
+        <span className="effect-text">{renderTextLine(effectLine, t)}</span>
       </div>
     </div>
   );
 }
 
 const Card = ({ data }) => {
+  const t = useT();
+
   if (data.type === "Dragon") {
-    return DragonCard({ data });
+    return DragonCard({ data, t });
   }
 
   if (data.type === "Cave") {
-    return CaveCard({ data });
+    return CaveCard({ data, t });
   }
 
   if (data.type === "Guild") {
-    return GuildTile({ data });
+    return GuildTile({ data, t });
   }
 
   if (data.type === "Objective") {
-    return ObjectiveTile({ data });
+    return ObjectiveTile({ data, t });
   }
 };
 

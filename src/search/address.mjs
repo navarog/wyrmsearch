@@ -8,6 +8,12 @@
 // `?kind=dragon&personality=shy&sort=vp&order=desc` is a full, shareable
 // view and the plain address stays plain. An unknown value of one of these
 // parameters is ignored; a parameter that is not the view's is left alone.
+//
+// The language is a parameter of the view too (`lang`), read and written by
+// the rules in src/i18n/i18n.mjs: it is named only where the address would
+// be read as another language without it.
+
+import { ENGLISH, LANG_PARAM, languageOf, languageToWrite } from "../i18n/i18n.mjs";
 
 // The search text. Not `q`: with "Site search" on in the Analytics property
 // (it was on for this site until December 2026 and can be switched on
@@ -113,6 +119,7 @@ export const defaultQuery = () => ({
   sortBy: "number",
   sortOrder: "asc",
   rulings: false,
+  language: ENGLISH,
 });
 
 const isDefault = (group, selection) =>
@@ -136,6 +143,8 @@ export const toSearchParams = (query) => {
     params.set("sort", query.sortBy);
   if (query.sortOrder === "desc") params.set("order", "desc");
   if (query.rulings) params.set("rulings", RULINGS_ON);
+  const language = languageToWrite(query.language || ENGLISH, !!query.text);
+  if (language) params.set(LANG_PARAM, language);
   // URLSearchParams writes "," as "%2C". A comma may stand as it is in a query
   // string and reads back the same, so keep `kind=dragon,cave` readable.
   return params.toString().replace(/%2C/g, ",");
@@ -161,6 +170,7 @@ export const fromSearchParams = (search) => {
   if (SORTS.includes(sortBy)) query.sortBy = sortBy;
   if (params.get("order") === "desc") query.sortOrder = "desc";
   if (params.get("rulings") === RULINGS_ON) query.rulings = true;
+  query.language = languageOf(params.get(LANG_PARAM), !!query.text);
   return query;
 };
 
@@ -172,7 +182,7 @@ export const sameButText = (a, b) =>
 // The parameters the view owns, in the order they are written. Any other
 // parameter of the address (a campaign tag, say) is not the site's to
 // change: it stays as it came, in front of the view.
-export const VIEW_PARAMS = [TEXT_PARAM, ...GROUPS.map((group) => group.param), "sort", "order", "rulings"];
+export const VIEW_PARAMS = [TEXT_PARAM, ...GROUPS.map((group) => group.param), "sort", "order", "rulings", LANG_PARAM];
 
 // Read the way fromSearchParams reads it, so `f%69nd=…` counts as `find`
 // here too. The old name of the search text goes with the view.

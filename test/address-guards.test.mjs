@@ -23,7 +23,7 @@ import {
 // A view with everything changed from its default, so that every parameter
 // the site can write is written.
 const everythingChanged = () => {
-  const query = { ...defaultQuery(), text: "cache", sortBy: SORTS[1], sortOrder: "desc", rulings: true };
+  const query = { ...defaultQuery(), text: "cache", sortBy: SORTS[1], sortOrder: "desc", rulings: true, language: "de" };
   for (const g of GROUPS) {
     const first = Object.keys(g.values)[0];
     query[g.key][first] = !g.on;
@@ -44,10 +44,11 @@ const eachAlone = () => [
   ...SORTS.slice(1).map((sortBy) => ({ ...defaultQuery(), sortBy })),
   { ...defaultQuery(), sortOrder: "desc" },
   { ...defaultQuery(), rulings: true },
+  { ...defaultQuery(), language: "de" },
 ];
 
 test("the parameters of the view are the ones the site writes, in that order", () => {
-  assert.deepEqual(VIEW_PARAMS, ["find", "kind", "personality", "size", "cost", "ability", "cave", "expansion", "sort", "order", "rulings"]);
+  assert.deepEqual(VIEW_PARAMS, ["find", "kind", "personality", "size", "cost", "ability", "cave", "expansion", "sort", "order", "rulings", "lang"]);
   assert.equal(new Set(VIEW_PARAMS).size, VIEW_PARAMS.length);
   assert.deepEqual([...new URLSearchParams(toSearchParams(everythingChanged())).keys()], VIEW_PARAMS);
 });
@@ -139,7 +140,7 @@ test("nothing of the view is left in an address without it, however it was spelt
     ["", ""],
     ["?find=cache", ""],
     ["?q=cache", ""], // the old name goes with the view
-    ["?find=cache&kind=dragon&personality=shy&size=small&cost=egg&ability=end-game&cave=golden&expansion=base&sort=vp&order=desc&rulings=on", ""],
+    ["?find=cache&kind=dragon&personality=shy&size=small&cost=egg&ability=end-game&cave=golden&expansion=base&sort=vp&order=desc&rulings=on&lang=de", ""],
     ["?find=cache&find=egg&kind=&kind&rulings", ""], // repeated, empty, without a value
     ["?f%69nd=cache&k%69nd=dragon&%71=egg", ""], // spelt with percent codes: read as find, kind and q
     ["?utm_source=bgg&find=cache&fbclid=abc&kind=dragon&q=egg", "utm_source=bgg&fbclid=abc"],
@@ -155,7 +156,7 @@ test("Google Analytics is told the address its tag read before, without the view
   const at = (href) => addressWithoutView(new URL(href));
   const site = "https://navarog.github.io/wyrmsearch/";
   assert.equal(at(site), site);
-  assert.equal(at(`${site}?find=cache&kind=dragon&sort=vp&order=desc&rulings=on`), site);
+  assert.equal(at(`${site}?find=cache&kind=dragon&sort=vp&order=desc&rulings=on&lang=de`), site);
   assert.equal(at(`${site}?utm_source=bgg&find=cache&kind=dragon`), `${site}?utm_source=bgg`);
   // An old link: the search text is not passed on under its old name either.
   assert.equal(at(`${site}?q=cache&kind=dragon`), site);
