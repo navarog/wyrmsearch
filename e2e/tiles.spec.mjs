@@ -35,9 +35,9 @@ test('"tithe" finds the King\'s Guild and nothing else', async ({ page }) => {
   expectHealthyPage(page);
 });
 
-test("turning dragons and caves off shows only the tiles", async ({ page }) => {
-  await counter(page, "Dragon Cards").click();
-  await counter(page, "Cave Cards").click();
+test("the guild and objective counters together show only the tiles", async ({ page }) => {
+  await counter(page, "Guild Tiles").click();
+  await counter(page, "Objective Tiles").click();
   await expect(cards(page)).toHaveCount(0);
   await expect(guilds(page)).toHaveCount(8);
   await expect(objectives(page)).toHaveCount(11);
@@ -48,8 +48,8 @@ test("turning dragons and caves off shows only the tiles", async ({ page }) => {
 });
 
 test("the Dragon Academy filter leaves 4 guilds and 4 objectives", async ({ page }) => {
-  await counter(page, "Dragon Cards").click();
-  await counter(page, "Cave Cards").click();
+  await counter(page, "Guild Tiles").click();
+  await counter(page, "Objective Tiles").click();
   await openFilters(page);
   await page.getByRole("button", { name: /^Base Game/ }).click();
   await expect(guilds(page)).toHaveCount(4);
@@ -61,13 +61,18 @@ test("the Dragon Academy filter leaves 4 guilds and 4 objectives", async ({ page
   expectHealthyPage(page);
 });
 
-test("the guild and objective toggles each hide their own tiles", async ({ page }) => {
-  await counter(page, "Dragon Cards").click();
-  await counter(page, "Cave Cards").click();
-  await counter(page, "Guild Tiles").click();
+test("the guild and objective counters each show and hide their own tiles", async ({ page }) => {
+  // The first click shows the objectives alone.
+  await counter(page, "Objective Tiles").click();
+  await expect(cards(page)).toHaveCount(0);
   await expect(guilds(page)).toHaveCount(0);
   await expect(objectives(page)).toHaveCount(11);
+  // A click on another counter adds its kind, a click on one in the list hides it.
+  await counter(page, "Guild Tiles").click();
+  await expect(guilds(page)).toHaveCount(8);
+  await expect(objectives(page)).toHaveCount(11);
   await counter(page, "Objective Tiles").click();
+  await expect(guilds(page)).toHaveCount(8);
   await expect(objectives(page)).toHaveCount(0);
   expectHealthyPage(page);
 });

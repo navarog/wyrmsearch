@@ -18,7 +18,8 @@ const PHONE = { width: 390, height: 844 };
 const MAX_HEIGHT = 3000; // long pages are cut here, so the report stays light
 
 // The fixed list of views, in a fixed order. Each one starts from a fresh
-// page at the site's base path; `steps` brings it into the state to capture.
+// page at the site's base path (plus `query`, if given); `steps` brings it
+// into the state to capture.
 // Matches the label before and after it named the tiles
 const searchBox = (page) => page.getByRole("textbox", { name: /^Search the / });
 const VIEWS = [
@@ -40,10 +41,10 @@ const VIEWS = [
     steps: (page) => page.locator("#panel1-header").getByTestId("ExpandMoreIcon").click(),
   },
   {
+    // Everything but the dragon cards.
     name: "cave-cards-desktop",
     viewport: DESKTOP,
-    steps: (page) =>
-      page.locator(".search-count").filter({ has: page.getByAltText("Dragon Cards") }).click(),
+    query: "?kind=cave,guild,objective",
   },
   {
     name: "dragon-academy-phone",
@@ -131,7 +132,7 @@ async function capture(url, view) {
   page.setDefaultTimeout(5_000);
   let note = "";
   try {
-    await page.goto(url, { waitUntil: "networkidle" });
+    await page.goto(url + (view.query ?? ""), { waitUntil: "networkidle" });
     await page.addStyleTag({ content: FREEZE_CSS });
     // If a step fails (say the page is blank), capture the page as it is.
     if (view.steps) await view.steps(page).catch((err) => (note = firstLine(err)));

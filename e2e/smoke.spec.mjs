@@ -45,7 +45,7 @@ test("a nonsense search shows no cards and zero counts", async ({ page }) => {
 });
 
 test("the card type filter narrows the list to cave cards", async ({ page }) => {
-  await typeCounter(page, "Dragon Cards").click();
+  await typeCounter(page, "Cave Cards").click();
   await expect(page.locator(".dragon-card")).toHaveCount(0);
   await expect(page.locator(".cave-card")).toHaveCount(30);
   await expect(typeCounter(page, "Cave Cards")).toHaveText("100");

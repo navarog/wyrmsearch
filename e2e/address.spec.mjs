@@ -20,8 +20,9 @@ const personalityOf = Object.fromEntries(
 const cards = (page) => page.locator(".dragon-card, .cave-card");
 const slots = (page) => page.locator(".card-slot");
 const searchBox = (page) => page.getByRole("textbox", { name: /^Search the / });
-// The counters at the top switch a kind on and off. The objective icon is an
-// SVG with a <title>, so the counters are found by their image's name.
+// The counters at the top choose the kinds in the list: the first click on
+// one shows its kind alone, a click on another adds that one. The objective
+// icon is an SVG with a <title>, so the counters are found by their image's name.
 const typeCounter = (page, name) =>
   page.locator(".search-count").filter({ has: page.getByRole("img", { name }) });
 const personality = (page, name) =>
@@ -45,12 +46,10 @@ const expectList = (page, expected) =>
     .poll(() => slots(page).evaluateAll((list) => list.map((slot) => slot.innerText)), { message: "the list on screen" })
     .toEqual(expected);
 
-// Hides the cave cards and the tiles, keeps the shy dragons, sorts by
-// victory points, highest first.
+// Shows the dragon cards alone, keeps the shy dragons, sorts by victory
+// points, highest first.
 async function filterAndSort(page) {
-  await typeCounter(page, "Cave Cards").click();
-  await typeCounter(page, "Guild Tiles").click();
-  await typeCounter(page, "Objective Tiles").click();
+  await typeCounter(page, "Dragon Cards").click();
   await openFilters(page);
   for (const name of ["Playful", "Helpful", "Aggressive"])
     await personality(page, name).click();
@@ -97,7 +96,7 @@ test.describe("changing the view on the page", () => {
     await expect(cards(page).first()).toBeVisible();
     await expectParams(page, FILTERED);
     await expectList(page, before);
-    await expect(typeCounter(page, "Cave Cards")).toHaveClass(/disabled/);
+    await expect(typeCounter(page, "Cave Cards")).toHaveClass(/\bout\b/);
     await openFilters(page);
     await expect(personality(page, "Shy")).not.toHaveClass(/disabled/);
     await expect(personality(page, "Playful")).toHaveClass(/disabled/);
@@ -131,31 +130,31 @@ test.describe("changing the view on the page", () => {
 
   test("Back undoes the last filter and Forward redoes it", async ({ page }) => {
     const full = await shownList(page);
-    await typeCounter(page, "Dragon Cards").click();
+    await typeCounter(page, "Cave Cards").click();
     await expect(page.locator(".dragon-card")).toHaveCount(0);
     const cavesOnly = await shownList(page);
     await openFilters(page);
     await sortButton(page, "Name").click();
-    await expectParams(page, { kind: "cave,guild,objective", sort: "name" });
+    await expectParams(page, { kind: "cave", sort: "name" });
     // As it reads in the address bar.
-    expect(new URL(page.url()).search).toBe("?kind=cave,guild,objective&sort=name");
+    expect(new URL(page.url()).search).toBe("?kind=cave&sort=name");
 
     await page.goBack();
-    await expectParams(page, { kind: "cave,guild,objective" });
+    await expectParams(page, { kind: "cave" });
     await expect(sortButton(page, "Number")).toHaveClass(/active/);
     await expectList(page, cavesOnly);
 
     await page.goBack();
     await expectParams(page, {});
-    await expect(typeCounter(page, "Dragon Cards")).not.toHaveClass(/disabled/);
+    await expect(typeCounter(page, "Dragon Cards")).not.toHaveClass(/\bout\b/);
     await expectList(page, full);
 
     await page.goForward();
-    await expectParams(page, { kind: "cave,guild,objective" });
+    await expectParams(page, { kind: "cave" });
     await expect(page.locator(".dragon-card")).toHaveCount(0);
 
     await page.goForward();
-    await expectParams(page, { kind: "cave,guild,objective", sort: "name" });
+    await expectParams(page, { kind: "cave", sort: "name" });
     await expect(sortButton(page, "Name")).toHaveClass(/active/);
     expectHealthyPage(page);
   });
@@ -240,21 +239,21 @@ for (const how of REFUSALS) {
     await page.goto("./");
     await expect(cards(page).first()).toBeVisible();
     await page.evaluate(() => (window.refuseHistory = true));
-    await typeCounter(page, "Cave Cards").click();
+    await typeCounter(page, "Dragon Cards").click();
     await searchBox(page).pressSequentially("grazer");
     await expect(searchBox(page)).toHaveValue("grazer");
-    await expect(typeCounter(page, "Cave Cards")).toHaveClass(/disabled/);
+    await expect(typeCounter(page, "Cave Cards")).toHaveClass(/\bout\b/);
     await expect(slots(page)).toHaveCount(4);
     await expect(slots(page).first()).toContainText("GRAZER");
     expect(params(page)).toEqual({});
     // Once the browser allows it again the address catches up by itself.
     await page.evaluate(() => (window.refuseHistory = false));
-    await expectParams(page, { find: "grazer", kind: "dragon,guild,objective" });
+    await expectParams(page, { find: "grazer", kind: "dragon" });
     // What was refused arrives as one step.
     await page.goBack();
     await expectParams(page, {});
     await expect(searchBox(page)).toHaveValue("");
-    await expect(typeCounter(page, "Cave Cards")).not.toHaveClass(/disabled/);
+    await expect(typeCounter(page, "Cave Cards")).not.toHaveClass(/\bout\b/);
     expectHealthyPage(page);
   });
 
@@ -268,17 +267,17 @@ for (const how of REFUSALS) {
     await searchBox(page).pressSequentially("gr");
     await expectParams(page, { find: "gr" });
     await page.evaluate(() => (window.refuseHistory = true));
-    await typeCounter(page, "Cave Cards").click();
-    await expect(typeCounter(page, "Cave Cards")).toHaveClass(/disabled/);
+    await typeCounter(page, "Dragon Cards").click();
+    await expect(typeCounter(page, "Cave Cards")).toHaveClass(/\bout\b/);
     await expect(page.locator(".cave-card")).toHaveCount(0);
     expect(params(page)).toEqual({ find: "gr" });
     await page.evaluate(() => (window.refuseHistory = false));
-    await expectParams(page, { find: "gr", kind: "dragon,guild,objective" });
+    await expectParams(page, { find: "gr", kind: "dragon" });
     // Back undoes the filter and keeps the search. The next Back undoes the search.
     await page.goBack();
     await expectParams(page, { find: "gr" });
     await expect(searchBox(page)).toHaveValue("gr");
-    await expect(typeCounter(page, "Cave Cards")).not.toHaveClass(/disabled/);
+    await expect(typeCounter(page, "Cave Cards")).not.toHaveClass(/\bout\b/);
     await page.goBack();
     await expectParams(page, {});
     await expect(searchBox(page)).toHaveValue("");
@@ -299,11 +298,11 @@ test("Back through every step ends where the visitor came from", async ({ page }
   await page.goto("about:blank");
   await page.goto("./");
   await expect(cards(page).first()).toBeVisible();
-  await typeCounter(page, "Cave Cards").click();
-  await expectParams(page, { kind: "dragon,guild,objective" });
+  await typeCounter(page, "Dragon Cards").click();
+  await expectParams(page, { kind: "dragon" });
   await page.goBack();
   await expectParams(page, {});
-  await expect(typeCounter(page, "Cave Cards")).not.toHaveClass(/disabled/);
+  await expect(typeCounter(page, "Cave Cards")).not.toHaveClass(/\bout\b/);
   await page.goBack();
   await expect(page).toHaveURL("about:blank");
 });
@@ -350,13 +349,15 @@ test("a link to a filtered view shows that list from the start, never the full o
   await expect(searchBox(page)).toHaveValue("cache");
   await expect(typeCounter(page, "Dragon Cards")).toHaveText("46");
   await pageAtRest(page);
-  expect(await page.evaluate(() => window.listsDrawn)).toEqual(["46/0/0/0, 30 on screen"]);
+  // The counters of the kinds that are not in the list say what they would
+  // add: three cave cards, a guild and an objective with "cache" in them.
+  expect(await page.evaluate(() => window.listsDrawn)).toEqual(["46/3/1/1, 30 on screen"]);
   expectHealthyPage(page);
 });
 
 test("parameters that are not the view's stay in the address as they came", async ({ page }) => {
   await page.goto("./?utm_source=bgg&utm_medium=forum&kind=dragon");
-  await expect(typeCounter(page, "Cave Cards")).toHaveClass(/disabled/);
+  await expect(typeCounter(page, "Cave Cards")).toHaveClass(/\bout\b/);
   await expect(page.locator(".cave-card")).toHaveCount(0);
   await pageAtRest(page);
   expect(new URL(page.url()).search).toBe("?utm_source=bgg&utm_medium=forum&kind=dragon");
@@ -388,11 +389,16 @@ test("a fragment in the address stays through every change of the view", async (
   await page.goto("./?q=cache#top");
   await expect(searchBox(page)).toHaveValue("cache");
   await expect.poll(end).toBe("?find=cache#top");
-  await typeCounter(page, "Cave Cards").click();
-  await expect.poll(end).toBe("?find=cache&kind=dragon,guild,objective#top");
+  await typeCounter(page, "Dragon Cards").click();
+  await expect.poll(end).toBe("?find=cache&kind=dragon#top");
+  await typeCounter(page, "Guild Tiles").click();
+  await expect.poll(end).toBe("?find=cache&kind=dragon,guild#top");
+  await page.goBack();
+  await expect.poll(end).toBe("?find=cache&kind=dragon#top");
+  await expect(typeCounter(page, "Guild Tiles")).toHaveClass(/\bout\b/);
   await page.goBack();
   await expect.poll(end).toBe("?find=cache#top");
-  await expect(typeCounter(page, "Cave Cards")).not.toHaveClass(/disabled/);
+  await expect(typeCounter(page, "Cave Cards")).not.toHaveClass(/\bout\b/);
   expectHealthyPage(page);
 });
 
@@ -444,11 +450,11 @@ test.describe("an old link, with q for the search text", () => {
     await expectParams(page, { find: "cache" });
     await searchBox(page).fill("grazer");
     await expectParams(page, { find: "grazer" });
-    await typeCounter(page, "Cave Cards").click();
-    await expectParams(page, { find: "grazer", kind: "dragon,guild,objective" });
+    await typeCounter(page, "Dragon Cards").click();
+    await expectParams(page, { find: "grazer", kind: "dragon" });
     await page.reload();
     await expect(searchBox(page)).toHaveValue("grazer");
-    await expectParams(page, { find: "grazer", kind: "dragon,guild,objective" });
+    await expectParams(page, { find: "grazer", kind: "dragon" });
     expectHealthyPage(page);
   });
 
@@ -487,8 +493,8 @@ test.describe("Google Analytics and the view", () => {
     await page.goto("./");
     await expect(cards(page).first()).toBeVisible();
     await searchBox(page).fill("cache");
-    await typeCounter(page, "Cave Cards").click();
-    await expectParams(page, { find: "cache", kind: "dragon,guild,objective" });
+    await typeCounter(page, "Dragon Cards").click();
+    await expectParams(page, { find: "cache", kind: "dragon" });
 
     const asked = page.waitForRequest(TAG);
     await accept(page).click();
@@ -592,9 +598,9 @@ test.describe("Google Analytics and the view", () => {
     const tag = await standIn(page);
     await page.goto("./");
     await expect(cards(page).first()).toBeVisible();
-    await typeCounter(page, "Cave Cards").click();
+    await typeCounter(page, "Dragon Cards").click();
     await searchBox(page).pressSequentially("cache");
-    await expectParams(page, { find: "cache", kind: "dragon,guild,objective" });
+    await expectParams(page, { find: "cache", kind: "dragon" });
     // The address the site gives the tag, and the address bar without the view.
     const plain = PLAIN(page);
     const bare = new URL("./", page.url()).href;
@@ -606,21 +612,21 @@ test.describe("Google Analytics and the view", () => {
 
     // A filter changes the address, and the tag hears of no page view.
     await typeCounter(page, "Guild Tiles").click();
-    await expectParams(page, { find: "cache", kind: "dragon,objective" });
+    await expectParams(page, { find: "cache", kind: "dragon,guild" });
     // The page is shown again from the back/forward cache: the tag reports
     // the address bar, which is without the view for that moment and holds
     // it again right after.
     await comeBack(page);
     expect(await tag.hitsUpTo(3)).toEqual([["page_view", plain], ["click", plain], ["page_view", bare]]);
-    await expectParams(page, { find: "cache", kind: "dragon,objective" });
+    await expectParams(page, { find: "cache", kind: "dragon,guild" });
     // Back and Forward go the same steps as without it, and the tag hears
     // of none; what it reports otherwise has the plain address.
     await page.goBack();
-    await expectParams(page, { find: "cache", kind: "dragon,guild,objective" });
+    await expectParams(page, { find: "cache", kind: "dragon" });
     await page.goBack();
-    await expectParams(page, { kind: "dragon,guild,objective" });
+    await expectParams(page, { kind: "dragon" });
     await page.goForward();
-    await expectParams(page, { find: "cache", kind: "dragon,guild,objective" });
+    await expectParams(page, { find: "cache", kind: "dragon" });
     await page.locator(".site-note span").first().click();
     expect(await tag.hitsUpTo(4)).toEqual([["page_view", plain], ["click", plain], ["page_view", bare], ["click", plain]]);
 
@@ -629,7 +635,7 @@ test.describe("Google Analytics and the view", () => {
     await pageAtRest(page);
     await page.reload();
     await expect(searchBox(page)).toHaveValue("cache");
-    await expectParams(page, { find: "cache", kind: "dragon,guild,objective" });
+    await expectParams(page, { find: "cache", kind: "dragon" });
     await expect.poll(() => tag.loads, { message: "requests for the tag" }).toBe(2);
     expect(await tag.hitsUpTo(1)).toEqual([["page_view", plain]]);
 
@@ -646,7 +652,7 @@ test.describe("Google Analytics and the view", () => {
     // its referrer, holds a word of the view.
     expect(tag.sent).toHaveLength(9);
     for (const request of tag.sent) {
-      expect(decodeURIComponent(request.url)).not.toMatch(/cache|find|kind|dragon|objective/);
+      expect(decodeURIComponent(request.url)).not.toMatch(/cache|find|kind|dragon|guild/);
       expect(request.referer).toBe(`${new URL(page.url()).origin}/`);
     }
 
@@ -752,7 +758,7 @@ test.describe("Google Analytics and the view", () => {
     // names the view.
     await page.evaluate(() => (window.refuseHistory = true));
     await typeCounter(page, "Objective Tiles").click();
-    await expect(typeCounter(page, "Objective Tiles")).not.toHaveClass(/disabled/);
+    await expect(typeCounter(page, "Objective Tiles")).not.toHaveClass(/\bout\b/);
     expect(params(page)).toEqual({ kind: "dragon,cave,guild" });
     await expect(sisterLinks(page).first()).toHaveAttribute("referrerpolicy", "origin");
     // The address follows, and the links are as on the plain address.
@@ -779,7 +785,7 @@ test.describe("Google Analytics and the view", () => {
     await page.goto("./");
     await expect(cards(page).first()).toBeVisible();
     await typeCounter(page, "Cave Cards").click();
-    await expectParams(page, { kind: "dragon,guild,objective" });
+    await expectParams(page, { kind: "cave" });
     expect(await page.evaluate(() => window.linksWhenWritten)).toEqual([["origin", "origin", "origin"]]);
     expectHealthyPage(page);
   });
