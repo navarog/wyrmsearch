@@ -145,7 +145,14 @@ async function capture(url, view) {
     await page.mouse.move(0, 0); // no hover effects or tooltips
     await page.waitForLoadState("networkidle");
     await page.evaluate(() => document.fonts.ready);
-    await page.waitForFunction(() => [...document.images].every((img) => img.complete));
+    // The list can still change after a view's steps: a filter that was
+    // pressed draws its cards a moment later, and a card drawn then has a
+    // lazy picture again, which never loads below the window. So the
+    // pictures are asked for each time the wait looks.
+    await page.waitForFunction(() => {
+      for (const img of document.querySelectorAll('img[loading="lazy"]')) img.loading = "eager";
+      return [...document.images].every((img) => img.complete);
+    });
     // They are also decoded off the main thread (decoding="async"), so one
     // can be complete and not yet drawn: wait until each can be drawn.
     await page.evaluate(() =>

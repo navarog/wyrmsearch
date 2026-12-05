@@ -165,3 +165,14 @@ test("the credit says how the shapes were made and names no owner of the art its
   // and the card's name says which dragon it is.
   assert.match(read("src", "card", "DragonCard.jsx").toString(), /className="silhouette"\s+src=\{silhouetteUrl\(data\.id\)\}\s+alt=""/);
 });
+
+test("the visual comparison asks for the lazy pictures each time it looks whether all are there", () => {
+  // A card that is drawn after a view's steps has a lazy picture again. Asked
+  // for once, before the wait, such a picture would never load below the
+  // window, and the view would not be compared.
+  const tool = read("scripts", "visual-diff.mjs").toString();
+  const wait = tool.match(/await page\.waitForFunction\(\(\) => \{([\s\S]*?)\}\);/)?.[1];
+  assert.ok(wait, "visual-diff.mjs: no wait for the pictures");
+  assert.match(wait, /for \(const img of document\.querySelectorAll\('img\[loading="lazy"\]'\)\) img\.loading = "eager";/);
+  assert.match(wait, /return \[\.\.\.document\.images\]\.every\(\(img\) => img\.complete\);/);
+});
