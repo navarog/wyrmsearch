@@ -36,6 +36,7 @@ import {
 import { entries } from "@/tiles/tiles";
 import { hasRulings } from "@/rulings/rulings";
 import { nameSuggester, suggestIds } from "@/suggest/suggest.mjs";
+import { KindChips, ShownKinds } from "@/kinds/Kinds";
 import { textSearch } from "./textSearch.mjs";
 import { compareEntries } from "./sorting.mjs";
 
@@ -43,6 +44,20 @@ const searchText = textSearch(entries);
 
 // Built on the first search that finds nothing; see src/suggest/suggest.mjs.
 const names = nameSuggester(entries);
+
+// The count chips of the header, in the order they are drawn: one per value
+// of the "type" group in address.mjs. See src/kinds/.
+export const KINDS = [
+  { key: "Dragon", one: "dragon card", many: "dragon cards", face: <img src={DragonCard} alt="Dragon Cards" /> },
+  { key: "Cave", one: "cave card", many: "cave cards", face: <img src={CaveCard} alt="Cave Cards" /> },
+  { key: "Guild", one: "guild tile", many: "guild tiles", face: <img src={DragonGuild} alt="Guild Tiles" /> },
+  {
+    key: "Objective",
+    one: "objective tile",
+    many: "objective tiles",
+    face: <EmojiEventsOutlinedIcon className="search-count-icon" titleAccess="Objective Tiles" />,
+  },
+];
 
 const fields = [
   "type",
@@ -67,12 +82,13 @@ export function handleSearch(state, query) {
   const searchedIds = query.text
     ? searchText(query.text)
     : state.allCards.map((card) => card.id);
-  const passesFilters = (id) => {
+  // Whether an entry passes the filters, with the kinds of `type` in the list.
+  const passes = (type) => (id) => {
     const card = state.allCardsById[id];
     if (!card) return false;
     
     // Type filter
-    if (!query.type[card.type]) return false;
+    if (!type[card.type]) return false;
     
     // Personality filter (only for Dragon cards)
     if (card.type === "Dragon" && !query.personality[card.personality]) return false;
@@ -125,36 +141,55 @@ export function handleSearch(state, query) {
     
     return true;
   };
-  const filteredIds = searchedIds.filter(passesFilters);
-
   // A text that matched nothing at all, before any filter, is most often a
   // misspelt name: show the closest names that pass the same filters, in
   // order of closeness. A text that matched anything keeps its own result,
   // even when the filters leave nothing of it.
-  //
-  // The six closest with rulings are chosen apart from the six closest, so
-  // that "Has rulings" counts and shows the closest ones it has, not the few of
-  // the six that happen to have rulings. App uses `guessIdsWithRulings` instead
-  // of filtering `filteredCardIds`.
-  if (query.text && !searchedIds.length) {
-    const all = suggestIds(names, query.text, passesFilters);
-    const withRulings = suggestIds(names, query.text, (id) => passesFilters(id) && hasRulings(id));
-    return {
-      ...state,
-      filteredCardIds: all.ids,
-      guessIdsWithRulings: withRulings.ids,
-      guessFor: all.guess || withRulings.guess ? query.text : null,
-    };
+  const nothingMatches = !!query.text && !searchedIds.length;
+
+  // The list with the kinds of `type` in it.
+  const listFor = (type) => {
+    const passesFilters = passes(type);
+
+    // The six closest with rulings are chosen apart from the six closest, so
+    // that "Has rulings" counts and shows the closest ones it has, not the few of
+    // the six that happen to have rulings. App uses `guessIdsWithRulings` instead
+    // of filtering `filteredCardIds`.
+    if (nothingMatches) {
+      const all = suggestIds(names, query.text, passesFilters);
+      const withRulings = suggestIds(names, query.text, (id) => passesFilters(id) && hasRulings(id));
+      return {
+        filteredCardIds: all.ids,
+        guessIdsWithRulings: withRulings.ids,
+        guessFor: all.guess || withRulings.guess ? query.text : null,
+      };
+    }
+
+    // Sort the filtered cards; entries without the key (caves have no name and
+    // no points) come last, see sorting.mjs
+    const compare = compareEntries(query.sortBy, query.sortOrder);
+    const sortedIds = searchedIds.filter(passesFilters).sort((a, b) =>
+      compare(state.allCardsById[a], state.allCardsById[b])
+    );
+
+    return { filteredCardIds: sortedIds, guessIdsWithRulings: null, guessFor: null };
+  };
+
+  // What each kind that is not in the list would add to it, and what it
+  // would add with "Has rulings" on. Its count chip shows the first number,
+  // and the page offers these when the list is empty (src/kinds/).
+  const hiddenIds = {};
+  const hiddenIdsWithRulings = {};
+  for (const kind of Object.keys(query.type).filter((kind) => !query.type[kind])) {
+    const withKind = listFor({ ...query.type, [kind]: true });
+    const ofKind = (id) => state.allCardsById[id].type === kind;
+    hiddenIds[kind] = withKind.filteredCardIds.filter(ofKind);
+    hiddenIdsWithRulings[kind] = (
+      withKind.guessIdsWithRulings || withKind.filteredCardIds.filter(hasRulings)
+    ).filter(ofKind);
   }
 
-  // Sort the filtered cards; entries without the key (caves have no name and
-  // no points) come last, see sorting.mjs
-  const compare = compareEntries(query.sortBy, query.sortOrder);
-  const sortedIds = filteredIds.sort((a, b) =>
-    compare(state.allCardsById[a], state.allCardsById[b])
-  );
-
-  return { ...state, filteredCardIds: sortedIds, guessIdsWithRulings: null, guessFor: null };
+  return { ...state, ...listFor(query.type), hiddenIds, hiddenIdsWithRulings, nothingMatches };
 }
 
 // The view itself (`query`) is kept by App, which keeps it in the address
@@ -225,6 +260,12 @@ function Search({ cardState, triggerSearch, query, setQuery }) {
       );
   }, [cardState]);
 
+  // A chip counts what the list holds of its kind, or would hold if the
+  // kind were in it.
+  const kindCounts = { ...stats.type };
+  for (const [kind, ids] of Object.entries(cardState.hiddenIds || {})) kindCounts[kind] = ids.length;
+  const setKinds = (type) => setQuery({ ...query, type });
+
   const theme = createTheme({
     typography: {
       fontFamily: "'Barlow Condensed', sans-serif",
@@ -250,80 +291,9 @@ function Search({ cardState, triggerSearch, query, setQuery }) {
                 onClick={(e) => e.stopPropagation()}
                 placeholder="Search by ability, title or number"
               />
-              <div className="search-count-container">
-                <Tooltip title="Filter out all dragon cards">
-                  <div
-                    className={`search-count ${
-                      query.type.Dragon ? "" : "disabled"
-                    }`}
-                    onClick={(e) => {
-                      setQuery({
-                        ...query,
-                        type: { ...query.type, Dragon: !query.type.Dragon },
-                      });
-                      e.stopPropagation();
-                    }}
-                  >
-                    {stats.type.Dragon || 0}
-                    <img src={DragonCard} alt="Dragon Cards" />
-                  </div>
-                </Tooltip>
-                <Tooltip title="Filter out all cave cards">
-                  <div
-                    className={`search-count ${
-                      query.type.Cave ? "" : "disabled"
-                    }`}
-                    onClick={(e) => {
-                      setQuery({
-                        ...query,
-                        type: { ...query.type, Cave: !query.type.Cave },
-                      });
-                      e.stopPropagation();
-                    }}
-                  >
-                    {stats.type.Cave || 0}
-                    <img src={CaveCard} alt="Cave Cards" />
-                  </div>
-                </Tooltip>
-                <Tooltip title="Filter out all guild tiles">
-                  <div
-                    className={`search-count ${
-                      query.type.Guild ? "" : "disabled"
-                    }`}
-                    onClick={(e) => {
-                      setQuery({
-                        ...query,
-                        type: { ...query.type, Guild: !query.type.Guild },
-                      });
-                      e.stopPropagation();
-                    }}
-                  >
-                    {stats.type.Guild || 0}
-                    <img src={DragonGuild} alt="Guild Tiles" />
-                  </div>
-                </Tooltip>
-                <Tooltip title="Filter out all objective tiles">
-                  <div
-                    className={`search-count ${
-                      query.type.Objective ? "" : "disabled"
-                    }`}
-                    onClick={(e) => {
-                      setQuery({
-                        ...query,
-                        type: { ...query.type, Objective: !query.type.Objective },
-                      });
-                      e.stopPropagation();
-                    }}
-                  >
-                    {stats.type.Objective || 0}
-                    <EmojiEventsOutlinedIcon
-                      className="search-count-icon"
-                      titleAccess="Objective Tiles"
-                    />
-                  </div>
-                </Tooltip>
-              </div>
+              <KindChips kinds={KINDS} selection={query.type} counts={kindCounts} onChange={setKinds} />
             </div>
+            <ShownKinds kinds={KINDS} selection={query.type} onChange={setKinds} />
           </AccordionSummary>
           <AccordionDetails>
             <div className="search-details">
