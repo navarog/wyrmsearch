@@ -348,6 +348,51 @@ test("pictures that fail while the connection is gone are tried again when it is
   expect(await infos(page).count()).toBe(await page.locator(".silhouette-layer").count());
 });
 
+// A credit can be open while its picture is still on its way. When the
+// picture then fails, the ⓘ and what it opened go with it. They must not
+// come back open by themselves when the pictures are tried again: the
+// panel would stand at a corner of the window, away from its card, with
+// the page's scroll locked under it.
+for (const which of ["panel", "credits of all"]) {
+  test(`a credit that was open when its picture failed stays shut when the picture is back: the ${which}`, async ({ page }) => {
+    let pictures = "held";
+    const held = [];
+    await page.route("**/silhouettes/*.webp", (route) => {
+      if (pictures === "held") return held.push(route);
+      return pictures === "failing" ? route.abort() : route.continue();
+    });
+    await open(page);
+    // One dragon alone; its picture has been asked for and is not there yet.
+    await searchBox(page).fill(WITH.name);
+    await expect(page.locator(".card-slot")).toHaveCount(1);
+    await expect.poll(() => held.some((route) => idOf(route.request().url()) === WITH.id)).toBe(true);
+    await infos(page).click();
+    await expect(panel(page)).toBeVisible();
+    if (which === "credits of all") {
+      await allCredits(page).click();
+      await expect(credits(page)).toBeVisible();
+    }
+
+    // The picture fails: the ⓘ goes, and what it opened with it.
+    pictures = "failing";
+    await Promise.all(held.map((route) => route.abort().catch(() => {})));
+    await expect(infos(page)).toHaveCount(0);
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+
+    // The connection is back and the picture arrives. The ⓘ is there again,
+    // and nothing is open that nobody pressed.
+    pictures = "arriving";
+    await page.evaluate(() => window.dispatchEvent(new Event("online")));
+    await expect(infos(page)).toHaveCount(1);
+    await expect(page.locator("img.silhouette")).toHaveJSProperty("naturalWidth", 450);
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).not.toBe("hidden");
+    // A press opens the panel as before.
+    await infos(page).click();
+    await expect(panel(page)).toBeVisible();
+  });
+}
+
 test("where nested style rules are not read the picture is not drawn at all", async ({ page }) => {
   await open(page);
   await only(page, WITH);

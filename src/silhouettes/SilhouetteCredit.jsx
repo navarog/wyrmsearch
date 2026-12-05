@@ -92,6 +92,11 @@ export function SilhouetteCredit({ card }) {
     if (!shown) return undefined;
     return onBackOrForward(() => setShown(null));
   }, [shown]);
+  // A credit that was open when the shape went is forgotten, so that it is
+  // not open again, with nobody pressing, when the picture is tried again.
+  useEffect(() => {
+    if (!withSilhouette) setShown(null);
+  }, [withSilhouette]);
   // No credit without a shape: the dragon has none, or its picture did not arrive.
   if (!withSilhouette) {
     return null;
