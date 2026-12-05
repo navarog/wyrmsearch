@@ -32,6 +32,14 @@ The pictures, the record of how each one was cut and the full account of how the
 without one is shown as before, and so is a dragon whose picture does not arrive. On the site the
 credit is behind the small "i" on the top left corner of a card that shows one.
 
+The shape stands where the printed card has its dragon: the middle of the shape's place is at 48%
+of the card's width and 48% of its height, measured on the owner's printed cards (5 Dec 2026). It
+is drawn smaller than the printed dragon, at the size at which no shape lies under the points, the
+size, the eggs, the caves or the ability of this site's card. A few shapes do not sit in the middle
+of their picture, because a long thin tail has faded in the softening; their pictures are moved one
+by one. `node scripts/silhouette-places.mjs` works out which and how far, from the pictures alone,
+and writes `src/assets/silhouette-places.json`.
+
 ## Available Scripts
 
 In the project directory, you can run:
@@ -229,6 +237,21 @@ lookup (see "Languages"): the data test reads them off the code and holds
 the words to what they must say, the made-up-language test opens the panel
 and the credits of all, and the silhouettes' own browser test reads both
 word for word in that language.
+
+`test/silhouette-places.test.mjs` and `e2e/silhouette-places.spec.mjs` check
+where the shape stands on the card. The data test holds the numbers of the
+style rule (the picture 60% of the card's width wide, the middle of the
+shapes' place at 48% of the card's width and of its height), that the picture
+and the cut of its layer are placed by the same properties, and the list of
+the shapes that are moved one by one against the script that writes it. The
+browser test checks that the list is what the pictures give. On the dragons
+whose printed cards were measured, on every moved shape and on a sample of
+the rest it reads the shape off the card's pixels, at both window sizes: each
+side of what is to be seen is where the rule puts it, to a px and a half, and
+its middle is within 4% of the card's width of the 48% point (within 2.5% for
+the measured dragons, and on the point for a moved shape). Over the whole
+list of dragons no shape may lie under the points, the size, the eggs, the
+caves, the number, the cost or the ability.
 
 The pictures are lazy (`loading="lazy"`): the browser asks for one when its
 card comes near the window. So `imagesSettled` in `e2e/fixtures.mjs` does not

@@ -14,6 +14,18 @@ how each shape was cut. The list of ids the site reads is `src/assets/silhouette
   darkens it (`src/card/DragonCard.css`).
 - Nothing of the card's art is in a file: only the outline, filled with that one grey.
 
+## Where the card puts it
+
+- Every shape was fitted into the same box of the picture, from (50, 100) to (440, 550). The card
+  puts the middle of that box at 48% of its width and 48% of its height, where the printed card has
+  the middle of its dragon (measured on the owner's printed cards, 5 Dec 2026), and draws the
+  picture 60% of its own width wide (`src/card/DragonCard.css`).
+- The softening fades thin parts. Where a long thin tail has faded, what is left to see of the
+  dragon no longer sits in the middle of the box. A shape whose visible part lies further than
+  30 pixels from that middle is moved by the card, by as much as it lies off.
+  `src/assets/silhouette-places.json` lists those shapes; `node scripts/silhouette-places.mjs`
+  writes the list from the pictures in this folder and from nothing else.
+
 ## How the shapes were made
 
 - Each outline was cut from the publisher's art of the card by a script. The script does picture
@@ -78,7 +90,9 @@ To add a shape that was made in the same way:
 1. put `<id>.webp` into this folder: 450 x 685 pixels, the grey shape on white, no transparency;
 2. add the id to `src/assets/silhouettes.json`, which is kept in ascending order;
 3. add its entry to `shapes.json`, with the size and SHA-256 of the file;
-4. run `npm run test:data`, then `npm run build && npm run test:e2e`.
+4. run `node scripts/silhouette-places.mjs`: it says whether the new shape has to be moved on its
+   card, and writes the list of moved shapes;
+5. run `npm run test:data`, then `npm run build && npm run test:e2e`.
 
 `test/silhouettes.test.mjs` holds the three together: every listed id has a file and an entry,
 every file is listed, and every file is a picture of the kind described above.
