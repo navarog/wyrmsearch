@@ -193,9 +193,12 @@ test("a shape lies under a part when a thin end of it reaches far into the part'
   assert.equal(liesUnder({ deep: ONE + 0.5, side: 1 }, ONE), true);
   assert.equal(liesUnder({ deep: 1, side: ONE + 0.5 }, ONE), true);
 
-  // A box that does not end at a whole pixel: a pixel is in it when its middle is.
-  assert.deepEqual(reach(pixels([100, 100, 101, 101]), [100.75, 100, 160, 200]), { count: 0, deep: 0, side: 0 });
-  assert.deepEqual(reach(pixels([100, 100, 101, 101]), [100.25, 100, 160, 200]), { count: 1, deep: 0.25, side: 0.75 });
+  // A box that does not end at a whole pixel: a pixel that lies partly in it is in it, as deep as its middle.
+  assert.deepEqual(reach(pixels([100, 100, 101, 101]), [100.75, 100, 160, 200]), { count: 1, deep: 0, side: 1 });
+  assert.deepEqual(reach(pixels([100, 100, 101, 101]), [100.25, 100, 160, 200]), { count: 1, deep: 0.25, side: 1 });
+  assert.deepEqual(reach(pixels([99, 100, 100, 101]), [100.25, 100, 160, 200]), { count: 0, deep: 0, side: 0 });
+  // The box round the shape's pixels is in whole pixels: 7 pixels across are 8 when the box cuts the first and the last.
+  assert.equal(reach(pixels([100, 100, 108, 140]), [100.5, 90, 107.5, 200]).side, 8);
   // A box that reaches beyond the picture: its sides are where they are, not where the picture ends.
   const beyond = reach(pixels([0, 120, 3, 122]), [-40, 100, 30, 200]);
   assert.deepEqual(beyond, { count: 6, deep: 21.5, side: 2 });

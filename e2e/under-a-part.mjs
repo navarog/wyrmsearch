@@ -2,15 +2,15 @@
 //
 // The answer is read from the picture's own pixels, laid on the card where
 // the card draws the picture: a pixel is the shape's when it is as dark as
-// half the shape's grey, and it lies in a part's box when its middle does.
+// half the shape's grey, and it lies in a part's box when any of it does.
 // Two things are measured of the shape's pixels in the box:
 //
-// - how deep they reach: the distance of the deepest pixel from the nearest
-//   side of the box. A thin end that reaches far in is as deep as it
-//   reaches, however thin it is;
-// - how much of a corner they take: the lesser side of the box round them.
-//   A shape that cuts across a corner of the part is not deep anywhere, but
-//   it is wide and high.
+// - how deep they reach: the distance of the deepest pixel's middle from
+//   the nearest side of the box. A thin end that reaches far in is as deep
+//   as it reaches, however thin it is;
+// - how much of a corner they take: the lesser side of the box round them,
+//   in whole pixels. A shape that cuts across a corner of the part is not
+//   deep anywhere, but it is wide and high.
 //
 // The shape lies under the part when either is more than a limit. An edge
 // that runs along a side of the box, or the corner of a soft edge, is a px
@@ -38,10 +38,10 @@ export const PARTS = {
  * bottom] in the picture's pixels; it need not end at a whole pixel, and it
  * may reach beyond the picture.
  *
- * Gives `count`, how many of the shape's pixels have their middle in the
- * box; `deep`, how far the deepest of them lies from the nearest side of
- * the box; and `side`, the lesser side of the box round them, as far as it
- * lies in the part's box. Both in pixels, and 0 when there is none.
+ * Gives `count`, how many of the shape's pixels lie in the box, wholly or
+ * in part; `deep`, how far the middle of the deepest of them lies from the
+ * nearest side of the box; and `side`, the lesser side of the box round
+ * them. Both in pixels, and 0 when there is none.
  */
 export function reachInto(data, width, height, level, box) {
   const [left, top, right, bottom] = box;
@@ -52,14 +52,13 @@ export function reachInto(data, width, height, level, box) {
     for (let x = Math.max(0, Math.floor(left)); x < Math.min(width, Math.ceil(right)); x++) {
       const i = (y * width + x) * 4;
       if ((data[i] + data[i + 1] + data[i + 2]) / 3 > level) continue;
-      const from = Math.min(x + 0.5 - left, right - x - 0.5, y + 0.5 - top, bottom - y - 0.5);
-      if (from <= 0) continue;
       count++;
-      if (from > deep) deep = from;
-      round[0] = Math.min(round[0], Math.max(x, left));
-      round[1] = Math.min(round[1], Math.max(y, top));
-      round[2] = Math.max(round[2], Math.min(x + 1, right));
-      round[3] = Math.max(round[3], Math.min(y + 1, bottom));
+      // A pixel whose middle is outside the box is in it, and not deep at all.
+      deep = Math.max(deep, Math.min(x + 0.5 - left, right - x - 0.5, y + 0.5 - top, bottom - y - 0.5));
+      round[0] = Math.min(round[0], x);
+      round[1] = Math.min(round[1], y);
+      round[2] = Math.max(round[2], x + 1);
+      round[3] = Math.max(round[3], y + 1);
     }
   }
   return { count, deep, side: count ? Math.min(round[2] - round[0], round[3] - round[1]) : 0 };
