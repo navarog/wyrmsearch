@@ -15,23 +15,27 @@ import { useEffect, useState } from "react";
 import "./Rulings.css";
 import { rulingsFor } from "./rulings";
 import { onBackOrForward } from "../search/useViewInAddress";
+import { useRulingText, useT } from "../i18n/language";
 
 const theme = createTheme({
   typography: { fontFamily: "'Barlow Condensed', sans-serif" },
 });
 
-function cardTitle(card) {
-  return card.name || `Cave card ${card.number}`;
+function cardTitle(card, t) {
+  return card.name || t("Cave card {number}", { number: card.number });
 }
 
 export function RulingsDialog({ card, open, onClose }) {
+  const t = useT();
+  // A ruling in the language shown, in English where the language has none.
+  const rulingText = useRulingText();
   const rulings = rulingsFor(card.id);
   return (
     <ThemeProvider theme={theme}>
       <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm" scroll="paper">
         <DialogTitle className="rulings-title">
-          Rulings: {cardTitle(card)}
-          <IconButton aria-label="Close" onClick={onClose} className="rulings-close">
+          {t("Rulings: {title}", { title: cardTitle(card, t) })}
+          <IconButton aria-label={t("Close")} onClick={onClose} className="rulings-close">
             <CloseIcon />
           </IconButton>
         </DialogTitle>
@@ -39,8 +43,16 @@ export function RulingsDialog({ card, open, onClose }) {
           <ul className="rulings-list">
             {rulings.map((ruling) => (
               <li key={ruling.id}>
-                <p>{ruling.text}</p>
+                <p>{rulingText(ruling)}</p>
                 <p className="rulings-sources">
+                  {/* The label, then who answered and when, as the source
+                      has them. The colon stays here: the label, the colon,
+                      the space, the name and the date are the pieces the
+                      page was put together from before, and only from the
+                      same pieces is the line under the link drawn to the
+                      pixel as it was (see t.rich in src/i18n/i18n.mjs). A
+                      language that writes another colon needs the line as
+                      one text; see README, "Languages". */}
                   {ruling.sources.map((source, index) => (
                     <a
                       key={source.url}
@@ -48,7 +60,7 @@ export function RulingsDialog({ card, open, onClose }) {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {index === 0 ? "Source" : `Source ${index + 1}`}:{" "}
+                      {index === 0 ? t("Source") : t("Source {number}", { number: index + 1 })}:{" "}
                       {source.author}
                       {source.date ? `, ${source.date}` : ""}
                     </a>
@@ -58,9 +70,7 @@ export function RulingsDialog({ card, open, onClose }) {
             ))}
           </ul>
           <p className="rulings-disclaimer">
-            Rulings are based on Stonemaier Games' public answers on
-            stonemaiergames.com; follow the links for their exact words.
-            Wyrmsearch is a fan site, not an official Stonemaier Games product.
+            {t("Rulings are based on Stonemaier Games' public answers on stonemaiergames.com; follow the links for their exact words. Wyrmsearch is a fan site, not an official Stonemaier Games product.")}
           </p>
         </DialogContent>
       </Dialog>
@@ -69,6 +79,7 @@ export function RulingsDialog({ card, open, onClose }) {
 }
 
 export function RulingsBadge({ card }) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   // Back and Forward change the list (the view is kept in the address); close
   // the dialog then, so it never stays open over a list that changed under it.
@@ -81,7 +92,7 @@ export function RulingsBadge({ card }) {
   if (count === 0) {
     return null;
   }
-  const label = `${count} ${count === 1 ? "ruling" : "rulings"} for ${cardTitle(card)}`;
+  const label = t.plural(count, "{count} ruling for {title}", "{count} rulings for {title}", { title: cardTitle(card, t) });
   return (
     <>
       <Tooltip title={label}>
@@ -101,6 +112,7 @@ export function RulingsBadge({ card }) {
 }
 
 export function RulingsFilter({ checked, onChange, count }) {
+  const t = useT();
   return (
     <ThemeProvider theme={theme}>
       <div className="rulings-filter">
@@ -112,7 +124,7 @@ export function RulingsFilter({ checked, onChange, count }) {
               size="small"
             />
           }
-          label={`Has rulings (${count})`}
+          label={t("Has rulings ({count})", { count })}
         />
       </div>
     </ThemeProvider>

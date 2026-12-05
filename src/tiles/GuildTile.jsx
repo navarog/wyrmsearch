@@ -3,6 +3,7 @@ import { renderText } from "../card/Card";
 import ExpansionIndicator from "../card/ExpansionIndicator";
 import VP from "../assets/icons/VP.svg";
 import { sourceLabel } from "./tiles";
+import { useT } from "../i18n/language";
 
 const Spaces = ({ count, wide = false }) => (
   <div className="tile-spaces">
@@ -12,33 +13,36 @@ const Spaces = ({ count, wide = false }) => (
   </div>
 );
 
-const VPLabel = ({ value }) => (
-  <span className="vp-span">
-    {value}
-    <img className="text-icon" src={VP} alt="VP" />
-  </span>
-);
+const VPLabel = ({ value }) => {
+  const t = useT();
+  return (
+    <span className="vp-span">
+      {value}
+      <img className="text-icon" src={VP} alt={t("VP")} />
+    </span>
+  );
+};
 
-const GuildTile = ({ data }) => {
+const GuildTile = ({ data, t }) => {
   const guild = data.id.replace(/^guild-/, "").replace(/-\d-\d$/, "");
   return (
     <div className={`guild-tile guild-${guild}`}>
       <div className="tile-header">
-        <span className="tile-players">{data.players} player</span>
+        <span className="tile-players">{t("{players} player", { players: data.players })}</span>
         <h2 className="tile-name">{data.name}</h2>
       </div>
       <div className="tile-rows">
         {data.rows.map((row, i) => (
           <div className="tile-row" key={i}>
             <Spaces count={row.spaces} />
-            <div className="tile-text">{renderText(row.text)}</div>
+            <div className="tile-text">{renderText(row.text, t)}</div>
           </div>
         ))}
       </div>
       <div className="tile-end-game">
         {data.endGame.length > 0 && (
           <div className="tile-end-game-label">
-            <strong>END GAME:</strong> <em>Gain printed VP</em>
+            <strong>{t("END GAME:")}</strong> <em>{t("Gain printed VP")}</em>
           </div>
         )}
         <div className="tile-end-game-spaces">
@@ -51,13 +55,13 @@ const GuildTile = ({ data }) => {
           <div className="tile-end-game-space unlimited">
             <span className="tile-space wide" />
             <span>
-              <VPLabel value={data.endGameUnlimited} /> <em>(unlimited)</em>
+              <VPLabel value={data.endGameUnlimited} /> <em>{t("(unlimited)")}</em>
             </span>
           </div>
         </div>
-        {data.note && <div className="tile-note">{renderText(data.note)}</div>}
+        {data.note && <div className="tile-note">{renderText(data.note, t)}</div>}
       </div>
-      <div className="tile-source">{sourceLabel(data.source)}</div>
+      <div className="tile-source">{sourceLabel(data.source, t)}</div>
       <ExpansionIndicator expansion={data.expansion} variant="dragon" />
     </div>
   );

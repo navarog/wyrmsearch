@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { fromSearchParams, holdsOldName, sameButText, withView, withoutView } from "./address.mjs";
+import { languageOf } from "../i18n/i18n.mjs";
+import { showLanguage } from "../i18n/language";
 
 // The browser's own two methods, taken before any other script can wrap
 // them. Google's tag, once a visitor has accepted it, can count a change of
@@ -44,7 +46,7 @@ export const onBackOrForward = (fn) => {
   return () => stepListeners.delete(fn);
 };
 
-// The view (search text, filters, sorting, "Has rulings") kept in the address
+// The view (search text, filters, sorting, "Has rulings", language) kept in the address
 // bar, so that a link shows the same list, a reload keeps it and Back undoes
 // the last change. Every change of a filter, the sorting or the switch is a
 // step of its own. Typing is one step: the first letter adds an entry and the
@@ -90,6 +92,16 @@ export default function useViewInAddress() {
     setOldNameInAddress(holdsOld());
     return () => clearTimeout(retry);
   }, [query, attempt]);
+
+  // The language the view names is asked for (src/i18n/language.js). When
+  // the site has no such language the view is English again, and the
+  // address is put right in place, like any other value it does not know.
+  useEffect(() => {
+    showLanguage(query.language, () => {
+      inAddress.current = null;
+      setQuery((view) => ({ ...view, language: languageOf(null, !!view.text) }));
+    });
+  }, [query.language]);
 
   useEffect(() => {
     // Back or Forward. The event stops here: a tag that counts changes of
