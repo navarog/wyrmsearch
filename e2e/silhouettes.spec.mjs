@@ -275,6 +275,35 @@ test("a dragon without a silhouette is shown as before, without picture and with
   expectHealthyPage(page);
 });
 
+test("260 of the 263 dragons have a silhouette: the three without one ask for nothing, and the credits say the count", async ({ page }) => {
+  // Cards 84, 150 and 180, by their ids.
+  const none = [83, 149, 179].map((id) => CARDS.find((card) => card.id === id));
+  expect(IDS.length).toBe(260);
+  expect(DRAGONS.length).toBe(263);
+  expect(DRAGONS.filter((card) => !IDS.includes(card.id))).toEqual(none);
+  const asked = [];
+  page.on("request", (request) => request.url().includes("/silhouettes/") && asked.push(request.url()));
+  await open(page, `./?find=${encodeURIComponent(none[0].name)}`);
+  for (const card of none) {
+    await only(page, card);
+    await expect(page.locator(".silhouette-layer")).toHaveCount(0);
+    await expect(page.locator("img.silhouette")).toHaveCount(0);
+    await expect(infos(page)).toHaveCount(0);
+  }
+  expect(asked).toEqual([]);
+
+  // The credits of all, opened from a card that has a shape.
+  await only(page, WITH);
+  await expect(infoOf(page, WITH)).toHaveCount(1);
+  await infoOf(page, WITH).click();
+  await expect(panel(page)).toBeVisible();
+  await expect(allCredits(page)).toHaveCount(1);
+  await allCredits(page).click();
+  await expect(credits(page).getByRole("heading")).toHaveText("Silhouette credits (260)");
+  await expect(credits(page)).toContainText("260 of the 263 dragon cards have a silhouette; the other 3 have none yet.");
+  expectHealthyPage(page);
+});
+
 // A picture is a file of its own, asked for when its card comes near. When
 // it does not arrive the browser would draw its broken-picture box in the
 // middle of the card; instead the card is shown as one without a silhouette.

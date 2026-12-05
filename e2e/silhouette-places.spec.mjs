@@ -9,7 +9,8 @@
 // - the list of the few shapes that are moved one by one is what the
 //   pictures give (scripts/silhouette-places.mjs);
 // - on the cards that were measured, on the moved ones and on a sample of
-//   the rest, what is to be seen of the shape stands where the rule says,
+//   the rest (some of them shapes that are known to fall short of their
+//   dragon), what is to be seen of the shape stands where the rule says,
 //   and its middle is near the 48% point;
 // - over the whole list of dragons no shape lies under the points, the size,
 //   the eggs, the caves, the cost or the ability.
@@ -35,10 +36,15 @@ const WIDE = 0.6;
 const MEASURED = ["Chameleon Coatl", "Lilliputian Fae", "Mosaic Guardian", "Customary Grazer", "Titanic Coatl"].map((name) =>
   DRAGONS.find((card) => card.name === name)
 );
-// Every shape that is moved one by one, and of the others every twentieth.
+// Every shape that is moved one by one, of the others every twentieth, and
+// of the shapes that are known to fall short of their dragon every tenth.
 const MOVED = PLACES.moved.map((shape) => cardById.get(shape.id));
 const SAMPLE = IDS.filter((id, index) => index % 20 === 7 && !moveById.has(id)).map((id) => cardById.get(id));
-const TRIED = [...new Set([...MEASURED, ...MOVED, ...SAMPLE])];
+const SHORT = JSON.parse(read("public/silhouettes/shapes.json"))
+  .shapes.filter((shape) => shape.shortfall)
+  .filter((shape, index) => index % 10 === 4 && !moveById.has(shape.id))
+  .map((shape) => cardById.get(shape.id));
+const TRIED = [...new Set([...MEASURED, ...MOVED, ...SAMPLE, ...SHORT])];
 
 const searchBox = (page) => page.getByRole("textbox", { name: /^Search the / });
 const plain = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -181,6 +187,7 @@ test("the shape stands where the printed card has its dragon: the measured drago
   expect(MEASURED.every((card) => card && IDS.includes(card.id)), "the measured dragons have a silhouette").toBe(true);
   expect(MOVED.length, "the moved shapes").toBe(PLACES.moved.length);
   expect(SAMPLE.length).toBeGreaterThanOrEqual(10);
+  expect(SHORT.length).toBeGreaterThanOrEqual(3);
   await page.goto("./");
   await expect(page.locator(".dragon-card").first()).toBeVisible();
   const rows = [];
