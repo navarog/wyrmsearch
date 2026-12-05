@@ -64,6 +64,18 @@ const placed = (card) =>
       return [...range.getClientRects()].map(({ top, bottom, left, right }) => ({ top, bottom, left, right }));
     };
     const number = element.querySelector(".number");
+    // The letters of a label: from the left of the first to the right of the
+    // last, and the line they stand on (capitals reach no lower).
+    const letters = (label) => {
+      const range = document.createRange();
+      range.selectNodeContents(label);
+      const { top, left, right } = range.getBoundingClientRect();
+      const style = getComputedStyle(label);
+      const pen = document.createElement("canvas").getContext("2d");
+      pen.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      // The browser lays a line out with the font's ascent in whole pixels.
+      return { left, right, foot: top + Math.round(pen.measureText(label.textContent).fontBoundingBoxAscent) };
+    };
     return {
       card: box(element),
       place: box(element.querySelector(".lower-container, .container")),
@@ -76,6 +88,7 @@ const placed = (card) =>
         return {
           box: box(printing),
           label: box(label),
+          letters: letters(label),
           labelLines: Math.round(label.getBoundingClientRect().height / parseFloat(getComputedStyle(label).lineHeight)),
           labelPx: parseFloat(getComputedStyle(label).fontSize),
           wordsPx: parseFloat(getComputedStyle(words).fontSize),
@@ -124,7 +137,12 @@ function expectNothingCutOff(place, name, usual) {
     expect(printing.labelLines, `${name}: a label is one line`).toBe(1);
     expect(printing.tooWide, `${name}: words are wider than their place`).toBe(false);
     for (const line of printing.lines) expect(inside(line, place.card), `${name}: a line of words ends outside the card`).toBe(true);
-    for (const picture of printing.pictures) expect(inside(picture, place.card), `${name}: a symbol ends outside the card`).toBe(true);
+    for (const picture of printing.pictures) {
+      expect(inside(picture, place.card), `${name}: a symbol ends outside the card`).toBe(true);
+      // A symbol is higher than its line of words: one under the label must not reach the label's letters.
+      if (picture.left < printing.letters.right && picture.right > printing.letters.left)
+        expect(picture.top, `${name}: a symbol reaches the letters of its label`).toBeGreaterThanOrEqual(printing.letters.foot);
+    }
   }
   // One under the other, and the two do not meet.
   expect(first.box.bottom, `${name}: the first printing ends where the second begins`).toBeLessThanOrEqual(second.box.top + HALF);

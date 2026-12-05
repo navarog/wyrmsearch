@@ -18,7 +18,7 @@
      which reach higher than the dark foot of the picture: the foot is
      drawn higher and darker, so the white words stay on a dark ground. */
   &.printed-twice {
-    background-image: linear-gradient(0deg, #000 30%, #000000c8 66%, #0000 86%), url("../assets/card-backgrounds/cave-card-background.jpg");
+    background-image: linear-gradient(0deg, #000 30%, #000000c8 72%, #0000 92%), url("../assets/card-backgrounds/cave-card-background.jpg");
   }
 
   .text-icon {

@@ -18,20 +18,28 @@
 }
 
 /* On a dragon card the two stand in the place of one ability, which is
-   three lines high at the card's usual letters. At 85% of that size the
-   longest pair (Titanic Coatl, three lines each) ends inside the card, and
-   the place stays as high as on every other card. */
+   three lines high at the card's usual letters. At 85% of that size, and
+   reaching a little into the room above and below, the longest pair
+   (Titanic Coatl, three lines each) ends inside the card, and the place
+   stays as high as on every other card. */
 .dragon-card .lower-container.printed-twice {
   font-size: 5.2cqw;
 }
 
 .dragon-card .printings {
   gap: 1.2cqw;
+  margin-top: -0.6cqw;
+  margin-bottom: -0.6cqw;
 }
 
+/* A symbol in the words is higher than its line, by a fifth of the words'
+   size. The room under a label keeps a symbol of the first line off the
+   label's letters, at every width of the card; the label's own line is
+   only as high as its capitals, so the two together take little. */
 .dragon-card .printing-box {
   font-size: 4.2cqw;
-  line-height: 1.15em;
+  line-height: 0.8em;
+  margin-bottom: 2cqw;
   color: #46342f;
 }
 
