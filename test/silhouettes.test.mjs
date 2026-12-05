@@ -94,6 +94,74 @@ test("the record has one entry per picture, with the card and the file's checksu
   }
 });
 
+test("260 of the 263 dragons have a silhouette, and the three without one are cards 84, 150 and 180", () => {
+  const dragons = cards.filter((card) => card.type === "Dragon");
+  assert.equal(dragons.length, 263);
+  assert.equal(ids.length, 260);
+  assert.deepEqual(
+    dragons.filter((card) => !ids.includes(card.id)).map((card) => [card.id, card.number, card.name]),
+    [
+      [83, 84, "Malcontent Venomous Wyrm"],
+      [149, 150, "Aerial Recluse"],
+      [179, 180, "Beckoning Cricketcatcher"],
+    ]
+  );
+  // The READMEs name the same numbers, and the three dragons.
+  const beside = read(FOLDER, "README.md").toString().replace(/\s+/g, " ");
+  const front = read("README.md").toString().replace(/\s+/g, " ");
+  for (const [name, text] of [["public/silhouettes/README.md", beside], ["README.md", front]])
+    assert.ok(text.includes(`${ids.length} of the ${dragons.length} dragons have a silhouette`), `${name}: how many dragons have a silhouette`);
+  assert.ok(beside.includes("Three dragons have none: Malcontent Venomous Wyrm (card 84), Aerial Recluse (card 150) and Beckoning Cricketcatcher (card 180)."));
+  // What the credit says is counted from the same list.
+  const credit = read("src", "silhouettes", "SilhouetteCredit.jsx").toString();
+  assert.match(credit, /shown: silhouetteCount/);
+  assert.match(read("src", "silhouettes", "silhouettes.js").toString(), /export const silhouetteCount = ids\.length;/);
+});
+
+test("the record says of 31 shapes how they fall short of the dragon on the card, in three fixed sentences", () => {
+  const PART = "a large part of the animal is left out";
+  const PAINT = "an edge follows the stronger paint";
+  const TOLD = "a white area could not be told by eye: paper or the animal";
+  const short = record.shapes.filter((shape) => "shortfall" in shape);
+  const count = (sentence) => short.filter((shape) => shape.shortfall.includes(sentence)).length;
+  assert.equal(short.length, 31);
+  assert.deepEqual([count(PART), count(PAINT), count(TOLD)], [23, 3, 6]);
+  for (const shape of short) {
+    const where = `card ${shape.number} (${shape.name})`;
+    assert.ok(Array.isArray(shape.shortfall) && shape.shortfall.length > 0, `${where}: no sentence`);
+    assert.deepEqual(shape.shortfall, [PART, PAINT, TOLD].filter((sentence) => shape.shortfall.includes(sentence)), `${where}: another sentence, one twice, or another order`);
+    // The flags say where: no sentence without a flag of its kind.
+    assert.ok(shape.flags.length > 0, `${where}: no flag`);
+    if (shape.shortfall.includes(PART)) assert.ok(shape.flag_kinds.includes("part of the animal not in the shape"), `${where}: no flag for the part that is left out`);
+  }
+  // The other two sentences stand wherever a flag of their kind stands, in
+  // every entry of the record, and nowhere else.
+  for (const shape of record.shapes) {
+    const where = `card ${shape.number} (${shape.name})`;
+    const says = (sentence) => (shape.shortfall || []).includes(sentence);
+    assert.equal(says(PAINT), shape.flag_kinds.includes("outline follows the stronger paint"), `${where}: the edge that follows the paint`);
+    assert.equal(says(TOLD), shape.flag_kinds.includes("could not be told by eye"), `${where}: the area that could not be told`);
+    // Such an area is counted, and one of the flags says which it is.
+    assert.equal(shape.shape.white_areas_that_could_not_be_told, says(TOLD) ? 1 : undefined, `${where}: the count of areas that could not be told`);
+    if (says(TOLD)) assert.equal(shape.flags.filter((flag) => flag.includes("could not be told")).length, 1, `${where}: the flag for the area`);
+    for (const key of ["white_areas_closed_as_the_animal", "white_areas_kept_as_paper"]) assert.ok(Number.isInteger(shape.shape[key]) && shape.shape[key] >= 0, `${where}: ${key}`);
+    // An entry holds what the README says it holds, and nothing more.
+    assert.deepEqual(
+      Object.keys(shape),
+      ["id", "number", "name", "cut", "shape", "flags", "flag_kinds", ...("shortfall" in shape ? ["shortfall"] : []), "bytes", "sha256"],
+      where
+    );
+  }
+  // The README beside the pictures explains the three sentences, with the counts.
+  const beside = read(FOLDER, "README.md").toString().replace(/\s+/g, " ");
+  assert.ok(beside.includes(`${short.length} of the ${ids.length} shapes are known to fall short of the dragon on the card`));
+  for (const sentence of [PART, PAINT, TOLD]) assert.ok(beside.includes(`"${sentence}" (${count(sentence)} shapes)`), `the README does not explain: ${sentence}`);
+  assert.equal(short.filter((shape) => shape.shortfall.length > 1).length, 1);
+  assert.ok(beside.includes("One shape is in two of these lists."));
+  const front = read("README.md").toString().replace(/\s+/g, " ");
+  assert.ok(front.includes(`${short.length} of the shapes are known to fall short of the dragon on the card`));
+});
+
 test("neither the record nor the README names a file of the publisher's or a path of a computer", () => {
   // The shapes were cut from the publisher's files, which are not in the
   // repository; their names stay out of it too.

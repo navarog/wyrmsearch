@@ -4,7 +4,7 @@ import VP from "../assets/icons/VP.svg";
 import EggCapacity from "../assets/icons/EggCapacity.svg";
 import BlueStar from "../assets/icons/BlueStar.svg";
 import ExpansionIndicator from "./ExpansionIndicator";
-import { silhouetteMissing, silhouetteUrl, useSilhouette } from "../silhouettes/silhouettes";
+import { silhouetteMissing, silhouettePlace, silhouetteUrl, useSilhouette } from "../silhouettes/silhouettes";
 import { plainPattern } from "../i18n/i18n.mjs";
 import shyBackground from "../assets/card-backgrounds/dragon-card-background-shy.png";
 import playfulBackground from "../assets/card-backgrounds/dragon-card-background-playful.png";
@@ -130,11 +130,13 @@ const DragonCard = ({ data, t }) => {
       {/* The dragon's silhouette, behind everything else on the card. It
           says nothing the name does not, hence the empty alt. The layer
           around it holds a second copy of the card's paper for the picture
-          to be multiplied onto; DragonCard.css says why. A picture that
-          does not arrive takes its layer with it, so no broken-picture box
-          is drawn on the card. */}
+          to be multiplied onto; DragonCard.css says why, and where the
+          picture is put. A shape that does not sit in the middle of its
+          picture is moved (silhouettePlace). A picture that does not
+          arrive takes its layer with it, so no broken-picture box is drawn
+          on the card. */}
       {withSilhouette && (
-        <div className="silhouette-layer" style={{ backgroundImage: `url("${backgroundImage}")` }}>
+        <div className="silhouette-layer" style={{ backgroundImage: `url("${backgroundImage}")`, ...silhouettePlace(data.id) }}>
           <img
             className="silhouette"
             src={silhouetteUrl(data.id)}
