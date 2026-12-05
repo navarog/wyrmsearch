@@ -519,18 +519,29 @@ const buttonAt = (page, x, y) =>
   }, [x, y]);
 
 // On a first visit the analytics question is on the page. Every control this
-// adds is tried in that state: at the two window sizes of the suite and at a
-// width between them (in the desktop run only).
-for (const width of [null, 960]) {
-  test(`on a first visit every ⓘ, the panel's link and the credits' close button take a press at their middle${width ? ` at ${width} px` : ""}`, async ({ page }, testInfo) => {
-    test.skip(Boolean(width) && testInfo.project.name !== "desktop", "the width between is tried once");
-    if (width) await page.setViewportSize({ width, height: 800 });
+// adds is tried in that state: at the two window sizes of the suite, at a
+// width between them, and on a wide window that is used with a finger (the
+// last two in the desktop run only).
+const FIRST_VISITS = [
+  { name: "" },
+  { name: " at 960 px", width: 960, height: 800 },
+  { name: " at 1024 px with a finger", width: 1024, height: 768, touch: true },
+];
+for (const visit of FIRST_VISITS) test.describe(() => {
+  if (visit.touch) test.use({ hasTouch: true });
+  test(`on a first visit every ⓘ, the panel's link and the credits' close button take a press at their middle${visit.name}`, async ({ page }, testInfo) => {
+    test.skip(Boolean(visit.width) && testInfo.project.name !== "desktop", "the other windows are tried once");
+    if (visit.width) await page.setViewportSize({ width: visit.width, height: visit.height });
     await open(page);
     const question = page.locator(".consent-banner");
     await expect(question).toBeVisible();
     await pageAtRest(page);
 
-    const narrow = page.viewportSize().width < 700;
+    // A finger gets the larger press area: on a narrow window, and wherever
+    // the browser says the pointer is coarse.
+    const coarse = await page.evaluate(() => matchMedia("(pointer: coarse)").matches);
+    if (visit.touch) expect(coarse).toBe(true);
+    const narrow = coarse || page.viewportSize().width < 700;
     const count = await infos(page).count();
     expect(count).toBeGreaterThan(20);
     for (let i = 0; i < count; i++) {
@@ -594,7 +605,7 @@ for (const width of [null, 960]) {
     await expect(question).toBeVisible();
     expectHealthyPage(page);
   });
-}
+});
 
 test("on the narrowest window with two cards in a row no ⓘ meets the rulings marker beside it", async ({ page }) => {
   // Two cards stand in a row from 323px of width; there the gap between
