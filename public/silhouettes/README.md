@@ -63,6 +63,10 @@ the paper. Others have a shape that leaves out a large part of the animal, or on
 could not tell paper from animal: those are kept back until they have been compared with the
 printed cards. A dragon without a file is shown as before and asks for no picture.
 
+A picture can also fail to arrive, on a weak connection. Its card is then shown in the same way,
+without a silhouette and without the credit's "i", and the pictures are tried again when the
+connection is back.
+
 ## Making or adding a shape
 
 The publisher's files of the card art are needed to make a shape or to remake one. They are not in
@@ -83,4 +87,4 @@ every file is listed, and every file is a picture of the kind described above.
 
 The silhouettes were made for this site. The art they were cut from is not shown on the site and
 is not this site's; the site's footer says whose the game and its art are. On the site the credit
-is behind the small "i" on each card that has a silhouette (`src/silhouettes/SilhouetteCredit.jsx`).
+is behind the small "i" on each card that shows a silhouette (`src/silhouettes/SilhouetteCredit.jsx`).

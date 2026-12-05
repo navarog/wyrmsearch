@@ -29,8 +29,8 @@ the bird silhouettes on Wingsearch. The shapes are outlines cut from the publish
 script, with no drawing. The cards' own art is not shown on the site and is not in this repository.
 The pictures, the record of how each one was cut and the full account of how they were made are in
 [public/silhouettes](public/silhouettes/README.md). Not every dragon has a silhouette yet; a dragon
-without one is shown as before. On the site the credit is behind the small "i" on the top left
-corner of a card that has one.
+without one is shown as before, and so is a dragon whose picture does not arrive. On the site the
+credit is behind the small "i" on the top left corner of a card that shows one.
 
 ## Available Scripts
 
@@ -193,8 +193,15 @@ itself, that a dragon without one, a cave card and a tile ask for nothing,
 and that nothing is asked of another host, before the analytics question is
 answered or after. It also checks that the picture takes no room and changes
 no pixel of the card outside its own box, and the credit behind the "i": the
-keyboard, Escape, the size of the area a finger can press, the contrast of
-its words, and that nothing covers it on a first visit.
+keyboard, Escape, the size of the area a finger can press (on a narrow window
+and on a wide one used with a finger), the contrast of its words, that
+nothing covers it on a first visit, and that it does not meet the rulings
+marker of the card beside it on the narrowest window with two cards in a row.
+A picture that does not arrive, because its request fails or is answered 404
+or the connection is gone, must leave no broken-picture box: the card is then
+shown without a silhouette and without the "i", and the pictures are tried
+again when the connection is back. And where nested style rules are not read,
+the picture is not drawn at all.
 
 The pictures are lazy (`loading="lazy"`): the browser asks for one when its
 card comes near the window. So `imagesSettled` in `e2e/fixtures.mjs` does not
