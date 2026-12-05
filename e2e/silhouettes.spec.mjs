@@ -346,6 +346,33 @@ test("pictures that fail while the connection is gone are tried again when it is
   expect(await infos(page).count()).toBe(await page.locator(".silhouette-layer").count());
 });
 
+test("where nested style rules are not read the picture is not drawn at all", async ({ page }) => {
+  await open(page);
+  await only(page, WITH);
+  await expect(page.locator("img.silhouette")).toBeVisible();
+  // What a browser without nested rules makes of the stylesheet: the rules
+  // inside the dragon card's rule are dropped. The picture would then stand
+  // in the card at its own 450x685.
+  const dropped = await page.evaluate(() => {
+    const selectors = [];
+    for (const sheet of document.styleSheets) {
+      for (const rule of sheet.cssRules) {
+        if (rule.selectorText !== ".dragon-card" || !rule.cssRules) continue;
+        while (rule.cssRules.length) {
+          selectors.push(rule.cssRules[0].selectorText || rule.cssRules[0].cssText);
+          rule.deleteRule(0);
+        }
+      }
+    }
+    return selectors;
+  });
+  // The rules that place the layer and the picture were among them.
+  expect(dropped.filter((selector) => /\.silhouette-layer\b/.test(selector)).length, dropped.join(" | ")).toBeGreaterThan(0);
+  expect(dropped.filter((selector) => /\.silhouette(?![\w-])/.test(selector)).length, dropped.join(" | ")).toBeGreaterThan(0);
+  await expect(page.locator("img.silhouette")).toBeHidden();
+  expect(await page.locator(".silhouette-layer").evaluate((layer) => getComputedStyle(layer).display)).toBe("none");
+});
+
 test("the keyboard reaches the ⓘ, its panel closes on Escape and the focus returns", async ({ page }) => {
   await open(page);
   await only(page, WITH);

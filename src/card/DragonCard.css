@@ -1,3 +1,11 @@
+/* The dragon card's rules are nested. A browser that does not read nested
+   rules drops them, and the silhouette, a picture of 450x685 with nothing
+   left to place it, would stand in the card at that size. So its layer is
+   not drawn unless the nested rule below says so. */
+.silhouette-layer {
+  display: none;
+}
+
 .dragon-card {
   container-type: inline-size;
   display: flex;
@@ -37,6 +45,7 @@
     --shape-height: calc(var(--shape-width) * 685 / 450);
     --shape-left: calc(40cqw - 0.543 * var(--shape-width));
     --shape-top: calc(0.4475 * (100% - 3.6cqw) - 0.477 * var(--shape-height));
+    display: block;
     position: absolute;
     inset: 0;
     z-index: -1;
