@@ -16,7 +16,7 @@ import {
 } from "@mui/material";
 import { useEffect, useId, useRef, useState } from "react";
 import "./Silhouettes.css";
-import { hasSilhouette, silhouetteCount } from "./silhouettes";
+import { silhouetteCount, useSilhouette } from "./silhouettes";
 import { entries } from "../tiles/tiles";
 import { onBackOrForward } from "../search/useViewInAddress";
 
@@ -74,6 +74,7 @@ export function SilhouetteCreditsDialog({ open, onClose }) {
 }
 
 export function SilhouetteCredit({ card }) {
+  const withSilhouette = useSilhouette(card.id);
   const button = useRef(null);
   // "panel" is the credit of this card's shape, "list" the credits of all.
   const [shown, setShown] = useState(null);
@@ -82,7 +83,8 @@ export function SilhouetteCredit({ card }) {
     if (!shown) return undefined;
     return onBackOrForward(() => setShown(null));
   }, [shown]);
-  if (!hasSilhouette(card.id)) {
+  // No credit without a shape: the dragon has none, or its picture did not arrive.
+  if (!withSilhouette) {
     return null;
   }
   const label = `Silhouette credit for ${card.name}`;

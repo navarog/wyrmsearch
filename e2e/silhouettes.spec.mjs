@@ -279,6 +279,73 @@ test("a dragon without a silhouette is shown as before, without picture and with
   expectHealthyPage(page);
 });
 
+// A picture is a file of its own, asked for when its card comes near. When
+// it does not arrive the browser would draw its broken-picture box in the
+// middle of the card; instead the card is shown as one without a silhouette.
+for (const [how, answer] of [
+  ["its request fails", (route) => route.abort()],
+  ["it is not there (404)", (route) => route.fulfill({ status: 404, contentType: "text/plain", body: "Not found" })],
+]) {
+  test(`a picture that does not arrive leaves no box on the card and no ⓘ: ${how}`, async ({ page }) => {
+    const asked = [];
+    await page.route("**/silhouettes/*.webp", (route) => {
+      asked.push(route.request().url());
+      return answer(route);
+    });
+    await open(page);
+    await only(page, WITH);
+    // The picture was asked for, did not come, and nothing of it is left.
+    await expect.poll(() => asked.some((address) => idOf(address) === WITH.id)).toBe(true);
+    await expect(page.locator(".dragon-card")).toHaveCount(1);
+    await expect(page.locator(".silhouette-layer")).toHaveCount(0);
+    await expect(page.locator("img.silhouette")).toHaveCount(0);
+    await expect(infos(page)).toHaveCount(0);
+    // No picture on the page is a broken one.
+    expect(await page.evaluate(() => [...document.images].filter((img) => img.complete && img.naturalWidth === 0).map((img) => img.src))).toEqual([]);
+  });
+}
+
+test("pictures that fail while the connection is gone are tried again when it is back", async ({ page, context }) => {
+  const listed = DRAGONS.filter((card) => IDS.includes(card.id)).map((card) => card.name.toUpperCase());
+  // How the dragon cards on the page stand: with a layer, without one though
+  // listed, and with a broken picture.
+  const state = () =>
+    page.evaluate((names) => {
+      const cards = [...document.querySelectorAll(".dragon-card")].filter((card) => names.includes(card.querySelector(".upper-container").textContent));
+      const pictures = cards.map((card) => card.querySelector("img.silhouette"));
+      return {
+        listed: cards.length,
+        withoutLayer: pictures.filter((img) => !img).length,
+        broken: pictures.filter((img) => img && img.complete && img.naturalWidth === 0).length,
+        loaded: pictures.filter((img) => img && img.complete && img.naturalWidth === 450).length,
+      };
+    }, listed);
+  await open(page);
+  await pageAtRest(page);
+  expect((await state()).withoutLayer).toBe(0);
+
+  // The connection goes, and the visitor reads on: more of the list, whose
+  // pictures cannot be fetched.
+  await context.setOffline(true);
+  for (let step = 0; step < 6; step++) {
+    await page.evaluate(() => window.scrollBy(0, window.innerHeight));
+    await page.waitForTimeout(150);
+  }
+  await expect.poll(async () => (await state()).withoutLayer).toBeGreaterThan(0);
+  await expect.poll(async () => (await state()).broken).toBe(0);
+  // Their cards have no ⓘ either: as many ⓘ as layers.
+  expect(await infos(page).count()).toBe(await page.locator(".silhouette-layer").count());
+
+  // The connection is back: every listed dragon has its layer again, and
+  // the pictures near the window load.
+  const before = await state();
+  await context.setOffline(false);
+  await expect.poll(async () => (await state()).withoutLayer).toBe(0);
+  await expect.poll(async () => (await state()).loaded).toBeGreaterThan(before.loaded);
+  expect((await state()).broken).toBe(0);
+  expect(await infos(page).count()).toBe(await page.locator(".silhouette-layer").count());
+});
+
 test("the keyboard reaches the ⓘ, its panel closes on Escape and the focus returns", async ({ page }) => {
   await open(page);
   await only(page, WITH);

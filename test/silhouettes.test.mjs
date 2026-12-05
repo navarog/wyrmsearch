@@ -107,8 +107,10 @@ test("neither the record nor the README names a file of the publisher's or a pat
 
 test("the card draws a picture only for a listed dragon, lazily, from the site's own folder", () => {
   const card = read("src", "card", "DragonCard.jsx").toString();
-  const picture = card.match(/\{hasSilhouette\(data\.id\) && \(\s*<div className="silhouette-layer"[\s\S]*?<\/div>\s*\)\}/)?.[0];
-  assert.ok(picture, "DragonCard.jsx: no picture that is drawn only when hasSilhouette(data.id)");
+  // Drawn only when useSilhouette says so ...
+  assert.match(card, /const withSilhouette = useSilhouette\(data\.id\);/);
+  const picture = card.match(/\{withSilhouette && \(\s*<div className="silhouette-layer"[\s\S]*?<\/div>\s*\)\}/)?.[0];
+  assert.ok(picture, "DragonCard.jsx: no picture that is drawn only when useSilhouette(data.id) says so");
   assert.equal(picture.match(/<img\b/g).length, 1, "one picture");
   assert.match(picture, /src=\{silhouetteUrl\(data\.id\)\}/);
   assert.match(picture, /loading="lazy"/);
@@ -116,9 +118,17 @@ test("the card draws a picture only for a listed dragon, lazily, from the site's
   assert.equal(card.match(/silhouetteUrl\(/g).length, 1, "the picture is drawn in one place");
   const module = read("src", "silhouettes", "silhouettes.js").toString();
   assert.match(module, /`\$\{process\.env\.PUBLIC_URL\}\/silhouettes\/\$\{cardId\}\.webp`/);
+  // ... which is for a listed dragon whose picture has not failed. A picture
+  // that does not arrive says so, and is then not drawn: no broken-picture box.
+  assert.match(picture, /onError=\{\(\) => silhouetteMissing\(data\.id\)\}/);
   assert.equal(module.match(/https?:\/\//), null, "silhouettes.js names another address");
+  assert.match(module, /useSyncExternalStore\(subscribe, \(\) => listed\.has\(cardId\) && !missing\.has\(cardId\)\)/);
 });
 
+  // The credit follows the same answer.
+  const credit = read("src", "silhouettes", "SilhouetteCredit.jsx").toString();
+  assert.match(credit, /const withSilhouette = useSilhouette\(card\.id\);/);
+  assert.match(credit, /if \(!withSilhouette\) \{\s*return null;/);
 test("the credit says how the shapes were made and names no owner of the art itself", () => {
   const credit = read("src", "silhouettes", "SilhouetteCredit.jsx").toString();
   const words = credit.replace(/\s+/g, " ");

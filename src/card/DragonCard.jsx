@@ -4,7 +4,7 @@ import VP from "../assets/icons/VP.svg";
 import EggCapacity from "../assets/icons/EggCapacity.svg";
 import BlueStar from "../assets/icons/BlueStar.svg";
 import ExpansionIndicator from "./ExpansionIndicator";
-import { hasSilhouette, silhouetteUrl } from "../silhouettes/silhouettes";
+import { silhouetteMissing, silhouetteUrl, useSilhouette } from "../silhouettes/silhouettes";
 import shyBackground from "../assets/card-backgrounds/dragon-card-background-shy.png";
 import playfulBackground from "../assets/card-backgrounds/dragon-card-background-playful.png";
 import helpfulBackground from "../assets/card-backgrounds/dragon-card-background-helpful.png";
@@ -106,13 +106,16 @@ function renderAbilityWithIgnoreCost(text, abilityType, ignoreCost) {
 
 const DragonCard = ({ data }) => {
   const backgroundImage = backgroundMap[data.personality.toLowerCase()];
+  const withSilhouette = useSilhouette(data.id);
   return (
     <div className="dragon-card" style={{ backgroundImage: `url("${backgroundImage}")` }}>
       {/* The dragon's silhouette, behind everything else on the card. It
           says nothing the name does not, hence the empty alt. The layer
           around it holds a second copy of the card's paper for the picture
-          to be multiplied onto; DragonCard.css says why. */}
-      {hasSilhouette(data.id) && (
+          to be multiplied onto; DragonCard.css says why. A picture that
+          does not arrive takes its layer with it, so no broken-picture box
+          is drawn on the card. */}
+      {withSilhouette && (
         <div className="silhouette-layer" style={{ backgroundImage: `url("${backgroundImage}")` }}>
           <img
             className="silhouette"
@@ -122,6 +125,7 @@ const DragonCard = ({ data }) => {
             height="685"
             loading="lazy"
             decoding="async"
+            onError={() => silhouetteMissing(data.id)}
           />
         </div>
       )}
