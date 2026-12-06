@@ -43,6 +43,87 @@ of their picture, because a long thin tail has faded in the softening; their pic
 by one. `node scripts/silhouette-places.mjs` works out which and how far, from the pictures alone,
 and writes `src/assets/silhouette-places.json`.
 
+## Printings
+
+A card of the base game that the Dragon Academy expansion brings an updated card for shows both
+printings: the words of the base game's card and the words of the updated card, one under the
+other, each under the name of its box ("Base Game", "Dragon Academy"). A player without the
+expansion has the first, a player with it the second, and the two give other points. Nothing has to
+be pressed to see either.
+
+"DA" on a card is the mark of the Dragon Academy expansion: its cards print it, the updated cards
+too. The expansion's rulebook (p. 1) says to replace five dragon cards and two cave cards of the
+base game with their updated versions:
+
+| card | Base Game | Dragon Academy |
+|---|---|---|
+| 119 Chameleon Coatl | 2 points for each medium dragon, at most 8 | 3 for each, at most 12 |
+| 124 Mosaic Guardian | 2 points for each large dragon, at most 8 | 3 for each, at most 12 |
+| 131 Titanic Coatl | 4 points for each set of hatchling, small, medium and large | 6 for each set, which now needs a fledgling too |
+| 132 Lilliputian Fae | 2 points for each small dragon, at most 8 | 3 for each, at most 12 |
+| 134 Customary Grazer | 3 points for each hatchling, at most 9 | 4 for each, at most 12 |
+| caves 50 and 51 | the guild symbol is one of the four benefits to choose from; "Each opponent gains" | three benefits, without the guild symbol; "All opponents gain" |
+
+The two printings of a card differ in the words of the ability and in nothing else: the points on
+the card, its size, cost, caves and number are the same. So an entry is still one card, and every
+sorting and every filter reads the entry itself; only the text search and the expansion filter
+look at the printings:
+
+- the search finds the card by the words of either printing;
+- the expansion filter lists it when a box it came in is switched on, so with "Base Game" off the
+  list holds the expansion's own cards and the seven it updates, each still with both printings.
+  The two buttons count the entries of each box, and these seven count for both;
+- the card keeps the base game's number and has no "DA" mark: the entry is the base game's card.
+
+**The data.** `src/assets/cards.json` is written by `python scripts/cards_to_json.py` from the
+sheet "Master" of `scripts/cards.xlsx` (it needs pandas and openpyxl; with pandas 2.3.3 and
+openpyxl 3.1.5 it writes the file byte for byte). The sheet has one row for a card, so the second
+printing is not in it: `scripts/printings.json` lists the cards that were printed twice, each with
+its printings in the order they were printed. A printing has the box it came in (`expansion`), the
+words it prints (`ability`), where those words were read (`source`, a sentence) and, where a source
+says something else, a `note`. The script puts them into the card's entry as `printings`; every
+other card has `"printings": null`. The card's row in the sheet holds the words of the first
+printing, and the script stops when the two do not say the same.
+
+To add a card that was printed twice: its entry in `scripts/printings.json`, the first printing's
+words in its row of `cards.xlsx`, run the script, and add the card to the list in
+`test/printings.test.mjs`. After a change of the card data the typo fixtures are recorded again
+(see "Testing").
+
+`src/printings/` holds the rules (`printings.mjs`, pure functions) and the list the card draws
+(`Printings.jsx`). On a dragon card the two printings stand in the place of the one ability, in
+letters at 85% of the usual size, so that the longest pair (Titanic Coatl, three lines each) fits
+into that place and the rest of the card is drawn as it was. The letters follow the card's width,
+like everything on a card: on the narrowest card the grid gives (150 px) the words are 7.7 px and
+the labels 6.2 px; in a window of 390 px, 9.3 px and 7.5 px.
+
+Beside each label a dotted line runs to the end of the label's row, at half the height of its
+capitals. It takes no room of its own, and no words stand above or below it in that row. There is
+no line between the two printings: the narrowest dragon card has no room for one (the letters of
+the second label stood half a pixel under it).
+
+The fit has room to spare at every width a card has in a window of 320 px or more. A printing that
+took a line more would
+make the ability's place grow up the card and put its first label on the card's line. So the words
+have a wider column than a single ability has (`Printings.css`). Measured at every window width
+from 320 to 2000 px: the two printings of Titanic Coatl leave 1.3 px or more of the place's height,
+and they keep their lines while the column is 3.5% narrower in a browser that sets each letter on
+whole pixels (the browser of the tests), and 10% narrower in one that sets letters on parts of a
+pixel. The browser test holds a pixel and 3%. Two printings that need more than six lines between
+them do not fit a dragon card at this size.
+
+Those windows give cards of 150 to 242 px, and of 307 to 309 px in the three narrowest. From 2000 px
+on a card's width stays as it is (the list is no wider than 1400 px, the gap no wider than 60 px),
+so that is every width a card has in a window of 320 px or more. Windows under 320 px, where one
+card of 230 to 306 px fills the row, were not measured here.
+
+The measure is of boxes: the box of a symbol in a printing's first line begins under the line its
+label's letters stand on, at every one of those widths. By the pixels, on cards of 150 to 155 px,
+the hook of a points symbol can still touch the foot of the label's letters.
+
+On a cave card the dark foot of the picture is drawn higher, so that the white words stay on a dark
+ground. A cave has room for a line more.
+
 ## Available Scripts
 
 In the project directory, you can run:
@@ -99,6 +180,10 @@ no update. Known data problems are listed at the top of
 `test/data-contract.test.mjs`; delete an entry once the card is fixed.
 `test/tiles.test.mjs` checks the guild and objective tiles in
 `src/assets/tiles.json`, which are not cards and stay out of the data contract.
+`test/printings.test.mjs` checks the cards that were printed twice (see
+"Printings"): that they are the seven the expansion updates and no other,
+what each printing carries, that `cards.json` has what `scripts/printings.json`
+records, and the search and the expansion filter on them.
 
 **The footer and the sister sites.** `src/footer/sites.json` lists the four
 card searches (Wingspan, Wyrmspan, Finspan, Expeditions) with their
@@ -200,6 +285,29 @@ UPDATE_TYPO_SNAPSHOT=1 npm run test:data  # re-record test/fixtures/typo-measure
 
 and read the diff of those two files: it shows what the data change did to
 the search. The test itself, the same in the three repos, does not change.
+
+`test/printings.test.mjs` and `e2e/printings.spec.mjs` check the cards that
+were printed twice (see "Printings"). The browser test goes through every
+card with two printings at both window sizes: both printings are shown, each
+under the name of its box and with its own words and symbols; nothing is cut
+off; neither printing lies on the other, on the ability's symbol or on
+another part of the card; the dotted line beside each label is clear of the
+label's letters and of the words and symbols; the ability's place of a
+dragon is where it is on a dragon with one printing; and the white words of
+a cave stand on the dark foot of its picture. The page cannot be asked where
+that dotted line is, so the test works its place out, and one test reads it
+off a picture of each card to hold the working-out. It searches by words that only one of the two printings
+has, and tries the expansion filter both ways. A card with one printing must
+be drawn as before.
+
+One test of that file makes one page wider pixel by pixel, from 320 to 2000
+px, and looks at every card with two printings at each width: nothing is cut
+off; a dragon's ability has the place a plain dragon's has, with a pixel of
+it left over, and has it still with the words' column 3% narrower; no
+symbol's box reaches the line the letters of its label stand on; the letters
+are no smaller than on the narrowest card. It runs at the desktop size only
+and takes about four minutes. "Printings" says which widths of a card those
+windows give and which they leave out.
 
 `e2e/readable-text.spec.mjs` checks that the search panel's own text can be
 read: the field's label and hint while the field is in use, and every label
@@ -375,7 +483,7 @@ shown, if the list says `rulings: true`. A ruling the language has no text
 for is shown in English.
 
 **Card texts** are laid over the English cards by the card's id
-(`src/search/catalogue.js`): a card's `name` and `ability`; a tile's `name`, `note` and the `text` of each of its rows (`rows: [{ text: "…" }, …]`, in the tile's own order). Nothing else of a card can be
+(`src/search/catalogue.js`): a card's `name` and `ability`, and for a card that was printed twice the `ability` of each printing (`printings: [{ ability: "…" }, { ability: "…" }]`, in the card's own order; see "Printings"); a tile's `name`, `note` and the `text` of each of its rows (`rows: [{ text: "…" }, …]`, in the tile's own order). Nothing else of a card can be
 changed by a language. The text search and the name suggestions are built
 from the texts shown, so a search finds what is on screen. Names are sorted by the language's rules.
 
@@ -486,7 +594,7 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/t
 
 The source code of this site is released under the [MIT licence](LICENSE). The contributions of the people listed in [CONTRIBUTORS.md](CONTRIBUTORS.md) are under the MIT licence with their agreement, which is on record in [issue #27](https://github.com/navarog/wyrmsearch/issues/27). "Contributors" above says who did what.
 
-Wyrmspan, its card text, card names, icons and artwork belong to Stonemaier Games and are not covered by the MIT licence. In this repository that means the card data (`src/assets/cards.json` and `scripts/cards.xlsx`), the guild and objective tiles (`src/assets/tiles.json`), the images in `src/assets/`, and the icons and link-preview image in `public/`, which `scripts/make-icons.mjs` makes from those images and from a screenshot of the site. This is an unofficial fan project. Stonemaier Games publishes its fan-content rules on its [Wingspan Fan Creations page](https://stonemaiergames.com/games/wingspan/wingspan-fan-creations/). This is not an official Stonemaier product.
+Wyrmspan, its card text, card names, icons and artwork belong to Stonemaier Games and are not covered by the MIT licence. In this repository that means the card data (`src/assets/cards.json`, `scripts/cards.xlsx` and `scripts/printings.json`), the guild and objective tiles (`src/assets/tiles.json`), the images in `src/assets/`, and the icons and link-preview image in `public/`, which `scripts/make-icons.mjs` makes from those images and from a screenshot of the site. This is an unofficial fan project. Stonemaier Games publishes its fan-content rules on its [Wingspan Fan Creations page](https://stonemaiergames.com/games/wingspan/wingspan-fan-creations/). This is not an official Stonemaier product.
 
 The dragon silhouettes in `public/silhouettes/` are not covered by the MIT licence either. "Dragon silhouettes" above says where they come from.
 

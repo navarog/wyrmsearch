@@ -38,6 +38,7 @@ import { hasRulings } from "@/rulings/rulings";
 import { nameSuggester, suggestIds } from "@/suggest/suggest.mjs";
 import { useT } from "@/i18n/language";
 import { KindChips, ShownKinds } from "@/kinds/Kinds";
+import { boxesOf, inSwitchedOnBox } from "@/printings/printings.mjs";
 import { textSearch } from "./textSearch.mjs";
 import { compareEntries } from "./sorting.mjs";
 
@@ -132,8 +133,10 @@ export function handleSearch(state, query) {
     // Personality filter (only for Dragon cards)
     if (card.type === "Dragon" && !query.personality[card.personality]) return false;
     
-    // Expansion filter
-    if (!query.expansion[card.expansion]) return false;
+    // Expansion filter: an entry is listed when a box it came in is
+    // switched on. A card that was printed twice came in two boxes
+    // (src/printings/printings.mjs).
+    if (!inSwitchedOnBox(card, query.expansion)) return false;
     
     // Size filter
     if (card.size && !query.size[card.size]) return false;
@@ -290,6 +293,9 @@ function Search({ cardState, triggerSearch, query, setQuery }) {
                 if (!acc[field]["IgnoreCost"]) acc[field]["IgnoreCost"] = 0;
                 acc[field]["IgnoreCost"]++;
               }
+            } else if (field === "expansion") {
+              // An entry counts for every box it came in.
+              for (const box of boxesOf(card)) acc[field][box] = (acc[field][box] || 0) + 1;
             } else {
               if (!acc[field][card[field]]) acc[field][card[field]] = 0;
               acc[field][card[field]]++;
