@@ -266,25 +266,63 @@ export async function imagesSettled(page) {
  * first text a test types is enough: when the search field gets the
  * keyboard, its label and its underline move for 200 ms.
  *
- * Only a movement that ends within five seconds is waited for, as in
- * `steadyTexts` (e2e/contrast.mjs). One without an end (the ring that pulses
- * on the "Has rulings" switch while the keyboard is on it), one that is
- * paused and one that goes on for longer would hold a test until it runs out
- * of time.
+ * It looks once a frame, and comes back two frames after a look that found
+ * nothing moving, when the looks in those two found nothing either. So a
+ * movement that begins when another ends, or a frame after that, is waited
+ * for too. One that a timer begins later (a tooltip after its delay) is
+ * not: it has not begun.
+ *
+ * Only a movement that ends within five seconds, at the speed it has, is
+ * waited for, as in `steadyTexts` (e2e/contrast.mjs). One without an end
+ * (the ring that pulses on the "Has rulings" switch while the keyboard is on
+ * it), one that is paused or stands still and one that goes on for longer
+ * would hold a test until it runs out of time. So would movements that begin
+ * again and again: after ten seconds the wait gives up, and the failure
+ * names what was moving.
+ *
+ * At rest a card is not always drawn as it was at rest before. At the
+ * desktop size, after a transform has moved on a part that is painted after
+ * a dragon card (a box at the page's end) and has ended, the card can stay
+ * otherwise in a few dozen pixels of its symbols, until something painted
+ * before it moves. No wait chooses between the two pictures: compare a card
+ * before and after a change only when nothing after it has moved between.
  */
 export async function motionEnded(page) {
-  await page.evaluate(async (soon) => {
-    const frame = () => new Promise((done) => requestAnimationFrame(done));
-    const moving = () =>
-      document
-        .getAnimations()
-        .filter((motion) => motion.playState === "running" && motion.effect && motion.effect.getComputedTiming().endTime - Number(motion.currentTime || 0) <= soon);
-    // One that is cut short (its part goes, or turns round) is over too, and
-    // what began meanwhile is looked for again.
-    for (let left = moving(); left.length; left = moving()) await Promise.allSettled(left.map((motion) => motion.finished));
-    await frame();
-    await frame();
-  }, 5000);
+  const still = await page.evaluate(
+    async ([soon, patience]) => {
+      const frame = () => new Promise((done) => requestAnimationFrame(done));
+      // How long a movement still takes at the speed it has. One that stands
+      // still never ends, and one that runs backwards ends at its start.
+      const ahead = (motion) => {
+        const at = Number(motion.currentTime || 0);
+        const speed = motion.playbackRate;
+        return speed > 0 ? (motion.effect.getComputedTiming().endTime - at) / speed : speed < 0 ? at / -speed : Infinity;
+      };
+      const moving = () => document.getAnimations().filter((motion) => motion.playState === "running" && motion.effect && ahead(motion) <= soon);
+      // "transform of label.MuiFormLabel-root"
+      const name = (motion) => {
+        const part = motion.effect.target;
+        return `${motion.transitionProperty || motion.animationName || motion.id || "a movement"} of ${part ? [part.localName, ...part.classList].slice(0, 2).join(".") : "no part"}`;
+      };
+      // The page's own clock for movements: a test's clock (page.clock) does
+      // not set it.
+      const began = document.timeline.currentTime;
+      let left = moving();
+      let last = left;
+      // Frames since a look that found nothing moving.
+      let frames = 0;
+      while (left.length || frames < 2) {
+        if (document.timeline.currentTime - began > patience) return last.length ? last.map(name) : ["nothing, but the page drew no two frames"];
+        await frame();
+        frames = left.length ? 0 : frames + 1;
+        left = moving();
+        if (left.length) last = left;
+      }
+      return [];
+    },
+    [5000, 10_000]
+  );
+  if (still.length) throw new Error(`the page did not come to rest within ten seconds; moving: ${[...new Set(still)].join(", ")}`);
 }
 
 /**

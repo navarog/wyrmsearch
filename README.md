@@ -216,7 +216,9 @@ moving on the page, Chromium draws a dragon card a shade otherwise than at
 rest (the faded end of the cost bar, a few pixels of a symbol), and the
 first text typed into the search field moves the field's label for 200 ms. A
 picture taken in that time made a test of the silhouettes fail now and then.
-`e2e/at-rest.spec.mjs` holds the wait by itself.
+A movement that has not begun yet (a tooltip that opens after its delay) is
+not waited for, and when movements go on beginning for ten seconds the wait
+fails and names them. `e2e/at-rest.spec.mjs` holds the wait by itself.
 
 `e2e/consent.spec.mjs` checks the analytics question: no request to Google
 before an answer or after "Decline", the tag after "Accept", the answer kept

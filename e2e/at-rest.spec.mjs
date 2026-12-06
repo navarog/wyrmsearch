@@ -13,8 +13,12 @@
 //   any more, and the card is drawn as it is half a second later;
 // - a movement of the test's own that lasts a second and a half is waited
 //   for to its end, and the card is then drawn as it was before;
-// - a movement that never ends, one that goes on for an hour and one that is
-//   paused are not waited for.
+// - a movement that begins when another has ended, and one that begins a
+//   frame after that, are waited for too;
+// - a movement that never ends, one that goes on for an hour, one that is
+//   paused and one that stands still are not waited for;
+// - a movement that begins again each time it has ended is given up after
+//   ten seconds, and the failure names it.
 import { readFileSync } from "node:fs";
 import { test, expect, pageAtRest } from "./fixtures.mjs";
 
@@ -59,6 +63,11 @@ const moving = (page) =>
  * Puts a box of the test's own at the start of the page, where it takes no
  * room and shows nothing, and keeps under `name` a movement of its transform
  * that has not begun yet.
+ *
+ * At the start, so that the card is painted after it. After a box at the
+ * page's end has moved, this Chromium goes on drawing the card otherwise at
+ * the desktop size, in 50 pixels of its symbols, though all is at rest; the
+ * test that compares the card before and after would not hold there.
  */
 const ownMovement = (page, name, timing) =>
   page.evaluate(
@@ -66,6 +75,7 @@ const ownMovement = (page, name, timing) =>
       const box = document.body.insertBefore(document.createElement("div"), document.body.firstChild);
       box.style.cssText = "position: absolute; top: 0; left: 0; width: 1px; height: 1px";
       window[key] = box.animate([{ transform: "translateX(0)" }, { transform: "translateX(1px)" }], how);
+      window[key].id = key;
       window[key].pause();
     },
     [name, timing]
@@ -107,15 +117,48 @@ test("a movement that lasts a second and a half is waited for to its end, and th
   expect((await card.screenshot()).equals(before), "the card before the movement and after the wait").toBe(true);
 });
 
-test("a movement that never ends, one that goes on for an hour and one that is paused are not waited for", async ({ page }) => {
+test("a movement that begins when another has ended, and one that begins a frame after that, are waited for too", async ({ page }) => {
+  await open(page);
+  for (const name of ["first", "second", "third"]) await ownMovement(page, name, { duration: 300 });
+  await page.evaluate(() => {
+    // As a page does it: on the event that says a movement is over. The
+    // second begins in the frame the first ended in. The third begins a
+    // frame after the second's end: a callback asked for on that event runs
+    // in the same frame, the one it asks for in the next.
+    window.first.onfinish = () => window.second.play();
+    window.second.onfinish = () => requestAnimationFrame(() => requestAnimationFrame(() => window.third.play()));
+    window.first.play();
+  });
+  await pageAtRest(page);
+  expect([await stateOf(page, "first"), await stateOf(page, "second"), await stateOf(page, "third")]).toEqual(["finished", "finished", "finished"]);
+  expect(await moving(page)).toEqual([]);
+});
+
+test("a movement that never ends, one that goes on for an hour, one that is paused and one that stands still are not waited for", async ({ page }) => {
   await open(page);
   await ownMovement(page, "endless", { duration: 1000, iterations: Infinity });
   await ownMovement(page, "long", { duration: 60 * 60 * 1000 });
   await ownMovement(page, "paused", { duration: 1000 });
-  await page.evaluate(() => (window.endless.play(), window.long.play()));
-  // The wait comes back all the same, and the three are as they were.
+  await ownMovement(page, "still", { duration: 1000 });
+  // The last one runs at a speed of 0: it is not paused, and it never ends.
+  await page.evaluate(() => ((window.still.playbackRate = 0), window.endless.play(), window.long.play(), window.still.play()));
+  // The wait comes back all the same, and the four are as they were.
   await pageAtRest(page);
   expect(await stateOf(page, "endless")).toBe("running");
   expect(await stateOf(page, "long")).toBe("running");
   expect(await stateOf(page, "paused")).toBe("paused");
+  expect(await stateOf(page, "still")).toBe("running");
+});
+
+test("a movement that begins again each time it has ended is given up after ten seconds, and the failure names it", async ({ page }) => {
+  await open(page);
+  await ownMovement(page, "again", { duration: 200 });
+  await page.evaluate(() => {
+    window.again.onfinish = () => window.again.play();
+    window.again.play();
+  });
+  const began = Date.now();
+  await expect(pageAtRest(page)).rejects.toThrow("the page did not come to rest within ten seconds; moving: again of div");
+  // Not at once; and before the test's own time has run out without a word.
+  expect(Date.now() - began).toBeGreaterThan(9_000);
 });
