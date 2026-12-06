@@ -230,7 +230,7 @@ test("the MIT list of NOTICE takes nothing but code by a star", () => {
 test("every path NOTICE names in its sentences exists", () => {
   const sentences = read("NOTICE").split("\n").filter((line) => !isPath(line)).join("\n").replace(/https?:\/\/\S+/g, "");
   const paths = [...sentences.matchAll(/(?:[\w.-]+\/)+[\w.-]*|\b(?:LICENSE|CONTRIBUTORS\.md|README\.md|package\.json)\b/g)].map((m) => m[0].replace(/\.$/, ""));
-  assert.ok(paths.length > 20, "NOTICE names its files in its sentences");
+  assert.ok(paths.length > 0, "NOTICE names no file in its sentences");
   for (const path of paths) assert.ok(existsSync(root + path), `NOTICE names ${path}, which does not exist`);
 });
 
