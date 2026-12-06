@@ -5,7 +5,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -216,14 +216,41 @@ test("every file of the repository is in exactly one list of NOTICE", (t) => {
   assert.deepEqual(inTwo, [], "these files are in two lists of NOTICE");
 });
 
-// Without this the check above could be met by one line, "src/**/*", in the
-// MIT list. There a star may stand only for code, in the folders that hold
-// code. A picture, a data file, a font or a document is in that list by its
-// own name, where somebody put it on purpose, or it is in another list.
-test("the MIT list of NOTICE takes nothing but code by a star", () => {
-  const [own] = noticeLists();
-  for (const path of own.paths.filter((path) => path.includes("*"))) {
+// A star takes whatever comes later, so without a rule the check above
+// could be met by one line, "src/**/*", and a new picture in a folder that
+// a star takes whole would be sorted with no line and no question. A star
+// may stand in three places:
+// - in the MIT list for code, in the folders that hold code;
+// - for the silhouettes and for the fonts, where the test after this one
+//   and the test of the fonts further down hold every file the star takes
+//   against the site's own record of it.
+// Everything else is in a list by its own name, where somebody put it on
+// purpose: the game content file by file, and in the MIT list every data
+// file, document and page.
+const starsHeld = { "The dragon silhouettes": ["public/silhouettes/*.webp"], Fonts: ["src/assets/fonts/*-OFL.txt", "src/assets/fonts/*.woff2"] };
+const starred = (path) => path.includes("*");
+
+test("a star in NOTICE stands only for code, for the silhouettes and for the fonts", () => {
+  const [own, ...others] = noticeLists();
+  for (const path of own.paths.filter(starred)) {
     assert.match(path, /^(\.github\/workflows|e2e|scripts|src|test)\/.*\.(css|js|jsx|mjs|py|yml)$/, `NOTICE, list 1: name the files of ${path} one by one`);
+  }
+  for (const list of others) {
+    const held = Object.entries(starsHeld).find(([title]) => list.title.startsWith(title))?.[1] ?? [];
+    for (const path of list.paths.filter(starred)) {
+      assert.ok(held.includes(path), `NOTICE, list ${list.number}: name the files of ${path} one by one`);
+    }
+  }
+});
+
+test("every picture the silhouettes' star takes is a silhouette the site lists", () => {
+  const list = noticeLists().find((entry) => entry.title.startsWith("The dragon silhouettes"));
+  assert.deepEqual(list?.paths, starsHeld["The dragon silhouettes"], "the list of the silhouettes is its one star");
+  const listed = new Set(JSON.parse(read("src/assets/silhouettes.json")).map((id) => `${id}.webp`));
+  const taken = readdirSync(root + "public/silhouettes").filter((name) => list.has(`public/silhouettes/${name}`));
+  assert.ok(taken.length > 0, "NOTICE's star takes no silhouette");
+  for (const name of taken) {
+    assert.ok(listed.has(name), `public/silhouettes/${name} is not a silhouette of src/assets/silhouettes.json, and NOTICE would call it one`);
   }
 });
 
@@ -250,6 +277,13 @@ test("NOTICE names every font of the site with its designer and its licence", ()
     assert.ok(list.title.includes(licenceNames[licence]), `NOTICE must say that ${file} is under the ${licenceNames[licence]}`);
     const family = font.replace(/ \w+$/, "");
     assert.ok(list.text.join("\n").includes(`${family} by ${designer}`), `NOTICE must name "${family} by ${designer}"`);
+  }
+  // And the other way round: what the stars of this list take is in the table.
+  assert.deepEqual(list.paths, starsHeld.Fonts, "the list of the fonts is its two stars");
+  const inTable = new Set(rows.flatMap(([file, , , , licenceFile]) => [file, licenceFile]));
+  const taken = readdirSync(root + "src/assets/fonts").filter((name) => list.has(`src/assets/fonts/${name}`));
+  for (const name of taken) {
+    assert.ok(inTable.has(name), `src/assets/fonts/${name} is in no row of src/assets/fonts/README.md, and NOTICE would call it one of its fonts`);
   }
 });
 

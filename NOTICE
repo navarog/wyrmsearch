@@ -8,6 +8,7 @@ This is not an official Stonemaier product.
 
 Every file of this repository is in one of the five lists below, by its path.
 A star stands for any name or part of one, two stars for any folders. test/licence.test.mjs holds the lists against the files.
+A star is used in three places only: for code in list 1, for the silhouettes in list 3 and for the fonts in list 5.
 
 
 1. The site's own code and writing, under the MIT licence
@@ -58,18 +59,48 @@ Many of these files name a card or quote its text. The names and the text stay S
 
 The card data (src/assets/cards.json and scripts/cards.xlsx), the guild and objective tiles (src/assets/tiles.json, written out from the publisher's rulebooks), the images in src/assets/, and the icons and link-preview image in public/, which scripts/make-icons.mjs makes from those images and from a screenshot of the site.
 Two files of the tests are made of the names of the cards and tiles and are sorted here for that: test/fixtures/card-ids.json and test/fixtures/typo-search.json.
+Every file of this list is named, with no star, so that a new picture or data file is sorted here on purpose and not by the folder it lies in.
 
   scripts/cards.xlsx
   src/assets/cards.json
   src/assets/tiles.json
   src/assets/background.jpg
-  src/assets/card-backgrounds/*.jpg
-  src/assets/card-backgrounds/*.png
-  src/assets/icons/*.svg
+  src/assets/card-backgrounds/cave-card-background.jpg
+  src/assets/card-backgrounds/dragon-card-background-aggressive.png
+  src/assets/card-backgrounds/dragon-card-background-helpful.png
+  src/assets/card-backgrounds/dragon-card-background-playful.png
+  src/assets/card-backgrounds/dragon-card-background-shy.png
+  src/assets/icons/Adventurer.svg
+  src/assets/icons/Aggressive.svg
+  src/assets/icons/AnyResource.svg
+  src/assets/icons/BlueStar.svg
+  src/assets/icons/Book.svg
+  src/assets/icons/CaveCard.svg
+  src/assets/icons/Coin.svg
+  src/assets/icons/Crystal.svg
+  src/assets/icons/DragonCard.svg
+  src/assets/icons/DragonGuild.svg
+  src/assets/icons/Egg.svg
+  src/assets/icons/EggCapacity.svg
+  src/assets/icons/EndGame.svg
+  src/assets/icons/FledglingArrow.svg
+  src/assets/icons/Gold.svg
+  src/assets/icons/Helpful.svg
+  src/assets/icons/Meat.svg
+  src/assets/icons/Milk.svg
+  src/assets/icons/NoResourceCost.svg
+  src/assets/icons/OncePerRound-v2.svg
+  src/assets/icons/OncePerRound.svg
+  src/assets/icons/Playful.svg
+  src/assets/icons/Shy.svg
+  src/assets/icons/VP.svg
+  src/assets/icons/WhenPlayed.svg
   public/apple-touch-icon.png
   public/favicon.ico
   public/favicon.svg
-  public/icon-*.png
+  public/icon-192.png
+  public/icon-512.png
+  public/icon-maskable-512.png
   public/og-image.jpg
   test/fixtures/card-ids.json
   test/fixtures/typo-search.json
@@ -80,6 +111,7 @@ Two files of the tests are made of the names of the cards and tiles and are sort
 The pictures in public/silhouettes/ are outlines cut from the publisher's card art by a script, with no drawing.
 The cards' own art is not in this repository.
 README.md, "Dragon silhouettes", and public/silhouettes/README.md say how they were made.
+The star takes the pictures that src/assets/silhouettes.json lists and no other: a picture that is not in that list fails the test.
 
   public/silhouettes/*.webp
 
@@ -100,6 +132,7 @@ scripts/rulings/README.md says where they come from.
 
 The font files in src/assets/fonts/ are third-party fonts: Barlow Condensed by Jeremy Tribby and Amarante by Sorkin Type.
 The licence text of each is beside it. README.md, "Fonts", names them, and src/assets/fonts/README.md lists each file, its designer, licence text and source.
+The stars take the files that src/assets/fonts/README.md lists and no other: a font file that is not in its table fails the test.
 
   src/assets/fonts/*-OFL.txt
   src/assets/fonts/*.woff2
