@@ -57,11 +57,12 @@ Many of these files name a card or quote its text. The names and the text stay S
 
 2. Game content of Stonemaier Games, not covered by the MIT licence
 
-The card data (src/assets/cards.json and scripts/cards.xlsx), the guild and objective tiles (src/assets/tiles.json, written out from the publisher's rulebooks), the images in src/assets/, and the icons and link-preview image in public/, which scripts/make-icons.mjs makes from those images and from a screenshot of the site.
+The card data (src/assets/cards.json, scripts/cards.xlsx and scripts/printings.json, which holds the words of the cards that were printed twice), the guild and objective tiles (src/assets/tiles.json, written out from the publisher's rulebooks), the images in src/assets/, and the icons and link-preview image in public/, which scripts/make-icons.mjs makes from those images and from a screenshot of the site.
 Two files of the tests are made of the names of the cards and tiles and are sorted here for that: test/fixtures/card-ids.json and test/fixtures/typo-search.json.
 Every file of this list is named, with no star, so that a new picture or data file is sorted here on purpose and not by the folder it lies in.
 
   scripts/cards.xlsx
+  scripts/printings.json
   src/assets/cards.json
   src/assets/tiles.json
   src/assets/background.jpg

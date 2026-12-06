@@ -28,11 +28,16 @@ const tiles = readJson("src/assets/tiles.json");
 const rulings = readJson("src/assets/rulings.json");
 
 // The language's texts for every entry, by its id: a card's name and
-// ability; a tile's name, note and rows (src/search/catalogue.js).
+// ability, and the ability of each printing of a card that was printed
+// twice; a tile's name, note and rows (src/search/catalogue.js).
 const cardTexts = Object.fromEntries([
   ...cards.map((card) => [
     card.id,
-    { ...(card.name && { name: madeUp(card.name) }), ...(card.ability && { ability: madeUpCardText(card.ability) }) },
+    {
+      ...(card.name && { name: madeUp(card.name) }),
+      ...(card.ability && { ability: madeUpCardText(card.ability) }),
+      ...(card.printings && { printings: card.printings.map((printing) => ({ ability: madeUpCardText(printing.ability) })) }),
+    },
   ]),
   ...tiles.map((tile) => [
     tile.id,
@@ -81,6 +86,16 @@ languageTests(fixtures, {
       name: "the closest names for a misspelt one",
       address: find(madeUp("mothdragn")),
       open: (page) => expect(page.locator(".suggestion-note")).toContainText(madeUp("Nothing matches")),
+    },
+    {
+      name: "a dragon that was printed twice, with both printings",
+      address: find(madeUp("Titanic Coatl")),
+      open: (page) => expect(page.locator(".dragon-card .printing-box")).toHaveText([madeUp("BASE GAME"), madeUp("DRAGON ACADEMY")]),
+    },
+    {
+      name: "the caves that were printed twice, with both printings",
+      address: find(madeUp("opponent gains 1 benefit")),
+      open: (page) => expect(page.locator(".cave-card .printing-box").first()).toHaveText(madeUp("BASE GAME")),
     },
     {
       name: "the rulings of a card",
@@ -166,6 +181,32 @@ test("the search looks in the language's texts, and finds as many as the English
   // guess either.
   await searchBox(page).fill("cache");
   await expect(entries(page)).toHaveCount(0);
+});
+
+test("a card that was printed twice shows both printings in the language, and is found by the words of either", async ({ page }) => {
+  const card = cards.find((entry) => entry.printings && entry.name === "Titanic Coatl");
+  const [first, second] = card.printings;
+  // Words that only one of the two printings has.
+  for (const text of ["set of dragon sizes", "fledgling, small"]) {
+    await inTheLanguage(page, find(madeUp(text)));
+    await expect(entries(page)).toHaveCount(1);
+    await expect(page.locator(".dragon-card .upper-container")).toHaveText(madeUp(card.name.toUpperCase()));
+    await expect(page.locator(".dragon-card .printing-box")).toHaveText([madeUp("BASE GAME"), madeUp("DRAGON ACADEMY")]);
+    // Each printing's own words, in the card's order, ended as the language ends a sentence.
+    const words = await page.locator(".dragon-card .printing-words").allTextContents();
+    expect(words.map((text) => text.replace(/\s+/g, " ").trim())).toEqual(
+      [first, second].map((printing) =>
+        madeUpCardText(printing.ability)
+          .replace(/\[VP-(\d+)\]/g, "$1")
+          .replace(/\[[^\]]*\]/g, "")
+          .replace(/\*/g, "")
+          .replace(/\s+/g, " ")
+          .trim()
+      )
+    );
+    expect(words.every((text) => text.endsWith(SENTENCE_END))).toBe(true);
+    await pageAtRest(page);
+  }
 });
 
 test("a ruling the language has no text for is shown in English", async ({ page }) => {
