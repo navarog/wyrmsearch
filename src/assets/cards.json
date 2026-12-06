@@ -20,6 +20,7 @@
     "Milk":1.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":0,
     "sort_id":0
   },
@@ -44,6 +45,7 @@
     "Milk":3.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":1,
     "sort_id":1
   },
@@ -68,6 +70,7 @@
     "Milk":3.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":2,
     "sort_id":2
   },
@@ -92,6 +95,7 @@
     "Milk":2.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":3,
     "sort_id":3
   },
@@ -116,6 +120,7 @@
     "Milk":3.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":4,
     "sort_id":4
   },
@@ -140,6 +145,7 @@
     "Milk":3.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":5,
     "sort_id":5
   },
@@ -164,6 +170,7 @@
     "Milk":3.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":6,
     "sort_id":6
   },
@@ -188,6 +195,7 @@
     "Milk":3.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":7,
     "sort_id":7
   },
@@ -212,6 +220,7 @@
     "Milk":1.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":8,
     "sort_id":8
   },
@@ -236,6 +245,7 @@
     "Milk":1.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":9,
     "sort_id":9
   },
@@ -260,6 +270,7 @@
     "Milk":1.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":10,
     "sort_id":10
   },
@@ -284,6 +295,7 @@
     "Milk":3.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":11,
     "sort_id":11
   },
@@ -308,6 +320,7 @@
     "Milk":1.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":12,
     "sort_id":12
   },
@@ -332,6 +345,7 @@
     "Milk":2.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":13,
     "sort_id":13
   },
@@ -356,6 +370,7 @@
     "Milk":1.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":14,
     "sort_id":14
   },
@@ -380,6 +395,7 @@
     "Milk":1.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":15,
     "sort_id":15
   },
@@ -404,6 +420,7 @@
     "Milk":1.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":16,
     "sort_id":16
   },
@@ -428,6 +445,7 @@
     "Milk":2.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":17,
     "sort_id":17
   },
@@ -452,6 +470,7 @@
     "Milk":2.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":18,
     "sort_id":18
   },
@@ -476,6 +495,7 @@
     "Milk":1.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":19,
     "sort_id":19
   },
@@ -500,6 +520,7 @@
     "Milk":2.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":20,
     "sort_id":20
   },
@@ -524,6 +545,7 @@
     "Milk":2.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":21,
     "sort_id":21
   },
@@ -548,6 +570,7 @@
     "Milk":1.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":22,
     "sort_id":22
   },
@@ -572,6 +595,7 @@
     "Milk":2.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":23,
     "sort_id":23
   },
@@ -596,6 +620,7 @@
     "Milk":3.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":24,
     "sort_id":24
   },
@@ -620,6 +645,7 @@
     "Milk":1.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":25,
     "sort_id":25
   },
@@ -644,6 +670,7 @@
     "Milk":2.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":26,
     "sort_id":26
   },
@@ -668,6 +695,7 @@
     "Milk":3.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":27,
     "sort_id":27
   },
@@ -692,6 +720,7 @@
     "Milk":2.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":28,
     "sort_id":28
   },
@@ -716,6 +745,7 @@
     "Milk":3.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":29,
     "sort_id":29
   },
@@ -740,6 +770,7 @@
     "Milk":2.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":30,
     "sort_id":30
   },
@@ -764,6 +795,7 @@
     "Milk":3.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":31,
     "sort_id":31
   },
@@ -788,6 +820,7 @@
     "Milk":3.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":32,
     "sort_id":32
   },
@@ -812,6 +845,7 @@
     "Milk":2.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":33,
     "sort_id":33
   },
@@ -836,6 +870,7 @@
     "Milk":3.0,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":34,
     "sort_id":34
   },
@@ -860,6 +895,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":35,
     "sort_id":35
   },
@@ -884,6 +920,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":36,
     "sort_id":36
   },
@@ -908,6 +945,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":37,
     "sort_id":37
   },
@@ -932,6 +970,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":38,
     "sort_id":38
   },
@@ -956,6 +995,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":39,
     "sort_id":39
   },
@@ -980,6 +1020,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":40,
     "sort_id":40
   },
@@ -1004,6 +1045,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":41,
     "sort_id":41
   },
@@ -1028,6 +1070,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":42,
     "sort_id":42
   },
@@ -1052,6 +1095,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":43,
     "sort_id":43
   },
@@ -1076,6 +1120,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":44,
     "sort_id":44
   },
@@ -1100,6 +1145,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":45,
     "sort_id":45
   },
@@ -1124,6 +1170,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":46,
     "sort_id":46
   },
@@ -1148,6 +1195,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":47,
     "sort_id":47
   },
@@ -1172,6 +1220,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":48,
     "sort_id":48
   },
@@ -1196,6 +1245,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":49,
     "sort_id":49
   },
@@ -1220,6 +1270,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":50,
     "sort_id":50
   },
@@ -1244,6 +1295,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":51,
     "sort_id":51
   },
@@ -1268,6 +1320,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":52,
     "sort_id":52
   },
@@ -1292,6 +1345,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":53,
     "sort_id":53
   },
@@ -1316,6 +1370,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":54,
     "sort_id":54
   },
@@ -1340,6 +1395,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":55,
     "sort_id":55
   },
@@ -1364,6 +1420,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":56,
     "sort_id":56
   },
@@ -1388,6 +1445,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":57,
     "sort_id":57
   },
@@ -1412,6 +1470,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":58,
     "sort_id":58
   },
@@ -1436,6 +1495,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":59,
     "sort_id":59
   },
@@ -1460,6 +1520,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":60,
     "sort_id":60
   },
@@ -1484,6 +1545,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":61,
     "sort_id":61
   },
@@ -1508,6 +1570,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":62,
     "sort_id":62
   },
@@ -1532,6 +1595,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":63,
     "sort_id":63
   },
@@ -1556,6 +1620,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":64,
     "sort_id":64
   },
@@ -1580,6 +1645,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":65,
     "sort_id":65
   },
@@ -1604,6 +1670,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":66,
     "sort_id":66
   },
@@ -1628,6 +1695,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":67,
     "sort_id":67
   },
@@ -1652,6 +1720,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":68,
     "sort_id":68
   },
@@ -1676,6 +1745,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":69,
     "sort_id":69
   },
@@ -1700,6 +1770,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":70,
     "sort_id":70
   },
@@ -1724,6 +1795,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":71,
     "sort_id":71
   },
@@ -1748,6 +1820,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":72,
     "sort_id":72
   },
@@ -1772,6 +1845,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":73,
     "sort_id":73
   },
@@ -1796,6 +1870,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":74,
     "sort_id":74
   },
@@ -1820,6 +1895,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":75,
     "sort_id":75
   },
@@ -1844,6 +1920,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":76,
     "sort_id":76
   },
@@ -1868,6 +1945,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":77,
     "sort_id":77
   },
@@ -1892,6 +1970,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":78,
     "sort_id":78
   },
@@ -1916,6 +1995,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":79,
     "sort_id":79
   },
@@ -1940,6 +2020,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":80,
     "sort_id":80
   },
@@ -1964,6 +2045,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":81,
     "sort_id":81
   },
@@ -1988,6 +2070,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":82,
     "sort_id":82
   },
@@ -2012,6 +2095,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":83,
     "sort_id":83
   },
@@ -2036,6 +2120,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":84,
     "sort_id":84
   },
@@ -2060,6 +2145,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":85,
     "sort_id":85
   },
@@ -2084,6 +2170,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":86,
     "sort_id":86
   },
@@ -2108,6 +2195,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":87,
     "sort_id":87
   },
@@ -2132,6 +2220,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":88,
     "sort_id":88
   },
@@ -2156,6 +2245,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":89,
     "sort_id":89
   },
@@ -2180,6 +2270,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":90,
     "sort_id":90
   },
@@ -2204,6 +2295,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":91,
     "sort_id":91
   },
@@ -2228,6 +2320,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":92,
     "sort_id":92
   },
@@ -2252,6 +2345,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":93,
     "sort_id":93
   },
@@ -2276,6 +2370,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":94,
     "sort_id":94
   },
@@ -2300,6 +2395,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":95,
     "sort_id":95
   },
@@ -2324,6 +2420,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":96,
     "sort_id":96
   },
@@ -2348,6 +2445,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":97,
     "sort_id":97
   },
@@ -2372,6 +2470,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":98,
     "sort_id":98
   },
@@ -2396,6 +2495,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":99,
     "sort_id":99
   },
@@ -2420,6 +2520,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":100,
     "sort_id":100
   },
@@ -2444,6 +2545,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":101,
     "sort_id":101
   },
@@ -2468,6 +2570,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":102,
     "sort_id":102
   },
@@ -2492,6 +2595,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":103,
     "sort_id":103
   },
@@ -2516,6 +2620,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":104,
     "sort_id":104
   },
@@ -2540,6 +2645,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":105,
     "sort_id":105
   },
@@ -2564,6 +2670,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":106,
     "sort_id":106
   },
@@ -2588,6 +2695,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":107,
     "sort_id":107
   },
@@ -2612,6 +2720,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":108,
     "sort_id":108
   },
@@ -2636,6 +2745,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":109,
     "sort_id":109
   },
@@ -2660,6 +2770,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":110,
     "sort_id":110
   },
@@ -2684,6 +2795,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":111,
     "sort_id":111
   },
@@ -2708,6 +2820,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":112,
     "sort_id":112
   },
@@ -2732,6 +2845,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":113,
     "sort_id":113
   },
@@ -2756,6 +2870,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":114,
     "sort_id":114
   },
@@ -2780,6 +2895,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":115,
     "sort_id":115
   },
@@ -2804,6 +2920,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":116,
     "sort_id":116
   },
@@ -2828,6 +2945,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":117,
     "sort_id":117
   },
@@ -2835,7 +2953,7 @@
     "type":"Dragon",
     "number":119,
     "name":"Chameleon Coatl",
-    "ability":"Gain + [VP-3] for each *medium* dragon on your player mat (max [VP-12]).",
+    "ability":"Gain [VP-2] for each *medium* dragon on your player mat (max [VP-8]).",
     "abilityType":"EndGame",
     "VP":6.0,
     "size":"Medium",
@@ -2852,6 +2970,18 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":[
+      {
+        "expansion":"base",
+        "ability":"Gain [VP-2] for each *medium* dragon on your player mat (max [VP-8]).",
+        "source":"The publisher's print file of the base game's dragon cards (revision 14)."
+      },
+      {
+        "expansion":"academy",
+        "ability":"Gain +[VP-3] for each *medium* dragon on your player mat (max [VP-12]).",
+        "source":"The publisher's print file of the Dragon Academy dragon cards (revision 10)."
+      }
+    ],
     "id":118,
     "sort_id":118
   },
@@ -2876,6 +3006,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":119,
     "sort_id":119
   },
@@ -2900,6 +3031,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":120,
     "sort_id":120
   },
@@ -2924,6 +3056,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":121,
     "sort_id":121
   },
@@ -2948,6 +3081,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":122,
     "sort_id":122
   },
@@ -2955,7 +3089,7 @@
     "type":"Dragon",
     "number":124,
     "name":"Mosaic Guardian",
-    "ability":"Gain [VP-3] for each *large* dragon on your player mat (max [VP-12]).",
+    "ability":"Gain [VP-2] for each *large* dragon on your player mat (max [VP-8]).",
     "abilityType":"EndGame",
     "VP":6.0,
     "size":"Large",
@@ -2972,6 +3106,18 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":[
+      {
+        "expansion":"base",
+        "ability":"Gain [VP-2] for each *large* dragon on your player mat (max [VP-8]).",
+        "source":"The publisher's print file of the base game's dragon cards (revision 14)."
+      },
+      {
+        "expansion":"academy",
+        "ability":"Gain +[VP-3] for each *large* dragon on your player mat (max [VP-12]).",
+        "source":"The publisher's print file of the Dragon Academy dragon cards (revision 10)."
+      }
+    ],
     "id":123,
     "sort_id":123
   },
@@ -2996,6 +3142,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":124,
     "sort_id":124
   },
@@ -3020,6 +3167,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":125,
     "sort_id":125
   },
@@ -3044,6 +3192,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":126,
     "sort_id":126
   },
@@ -3068,6 +3217,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":127,
     "sort_id":127
   },
@@ -3092,6 +3242,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":128,
     "sort_id":128
   },
@@ -3116,6 +3267,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":129,
     "sort_id":129
   },
@@ -3123,7 +3275,7 @@
     "type":"Dragon",
     "number":131,
     "name":"Titanic Coatl",
-    "ability":"Gain [VP-6] for each *set* of dragon sizes on your player mat (1 *set*=1 of each: *hatchling*, *small*, *medium*, *large*).",
+    "ability":"Gain [VP-4] for each *set* of dragon sizes on your player mat (1 *set*=1 of each: *hatchling*, *small*, *medium*, *large*).",
     "abilityType":"EndGame",
     "VP":7.0,
     "size":"Large",
@@ -3140,6 +3292,19 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":[
+      {
+        "expansion":"base",
+        "ability":"Gain [VP-4] for each *set* of dragon sizes on your player mat (1 *set*=1 of each: *hatchling*, *small*, *medium*, *large*).",
+        "source":"The publisher's print file of the base game's dragon cards (revision 14)."
+      },
+      {
+        "expansion":"academy",
+        "ability":"Gain [VP-6] for each *set* of dragons on your player mat (1 *set* = 1 of each: *hatchling*, *fledgling*, *small*, *medium*, *large*).",
+        "source":"The publisher's print file of the Dragon Academy dragon cards (revision 10).",
+        "note":"The Dragon Academy rulebook (p. 1) pictures this card with a \"+\" before the 6. The print file, which is the later of the two, has none."
+      }
+    ],
     "id":130,
     "sort_id":130
   },
@@ -3147,7 +3312,7 @@
     "type":"Dragon",
     "number":132,
     "name":"Lilliputian Fae",
-    "ability":"Gain +[VP-3] for each small dragon on your player mat (max [VP-12]).",
+    "ability":"Gain [VP-2] for each *small* dragon on your player mat (max [VP-8]).",
     "abilityType":"EndGame",
     "VP":6.0,
     "size":"Small",
@@ -3164,6 +3329,18 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":[
+      {
+        "expansion":"base",
+        "ability":"Gain [VP-2] for each *small* dragon on your player mat (max [VP-8]).",
+        "source":"The publisher's print file of the base game's dragon cards (revision 14)."
+      },
+      {
+        "expansion":"academy",
+        "ability":"Gain +[VP-3] for each *small* dragon on your player mat (max [VP-12]).",
+        "source":"The publisher's print file of the Dragon Academy dragon cards (revision 10)."
+      }
+    ],
     "id":131,
     "sort_id":131
   },
@@ -3188,6 +3365,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":132,
     "sort_id":132
   },
@@ -3195,7 +3373,7 @@
     "type":"Dragon",
     "number":134,
     "name":"Customary Grazer",
-    "ability":"Gain +[VP-4] for each *hatchling* on your player mat (max [VP-12]).",
+    "ability":"Gain [VP-3] for each *hatchling* on your player mat (max [VP-9]).",
     "abilityType":"EndGame",
     "VP":6.0,
     "size":"Large",
@@ -3212,6 +3390,18 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":[
+      {
+        "expansion":"base",
+        "ability":"Gain [VP-3] for each *hatchling* on your player mat (max [VP-9]).",
+        "source":"The publisher's print file of the base game's dragon cards (revision 14)."
+      },
+      {
+        "expansion":"academy",
+        "ability":"Gain +[VP-4] for each *hatchling* on your player mat (max [VP-12]).",
+        "source":"The publisher's print file of the Dragon Academy dragon cards (revision 10)."
+      }
+    ],
     "id":133,
     "sort_id":133
   },
@@ -3236,6 +3426,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":134,
     "sort_id":134
   },
@@ -3260,6 +3451,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":135,
     "sort_id":135
   },
@@ -3284,6 +3476,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":136,
     "sort_id":136
   },
@@ -3308,6 +3501,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":137,
     "sort_id":137
   },
@@ -3332,6 +3526,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":138,
     "sort_id":138
   },
@@ -3356,6 +3551,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":139,
     "sort_id":139
   },
@@ -3380,6 +3576,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":140,
     "sort_id":140
   },
@@ -3404,6 +3601,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":141,
     "sort_id":141
   },
@@ -3428,6 +3626,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":142,
     "sort_id":142
   },
@@ -3452,6 +3651,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":143,
     "sort_id":143
   },
@@ -3476,6 +3676,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":144,
     "sort_id":144
   },
@@ -3500,6 +3701,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":145,
     "sort_id":145
   },
@@ -3524,6 +3726,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":146,
     "sort_id":146
   },
@@ -3548,6 +3751,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":147,
     "sort_id":147
   },
@@ -3572,6 +3776,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":148,
     "sort_id":148
   },
@@ -3596,6 +3801,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":149,
     "sort_id":149
   },
@@ -3620,6 +3826,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":150,
     "sort_id":150
   },
@@ -3644,6 +3851,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":151,
     "sort_id":151
   },
@@ -3668,6 +3876,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":152,
     "sort_id":152
   },
@@ -3692,6 +3901,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":153,
     "sort_id":153
   },
@@ -3716,6 +3926,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":154,
     "sort_id":154
   },
@@ -3740,6 +3951,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":155,
     "sort_id":155
   },
@@ -3764,6 +3976,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":156,
     "sort_id":156
   },
@@ -3788,6 +4001,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":157,
     "sort_id":157
   },
@@ -3812,6 +4026,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":158,
     "sort_id":158
   },
@@ -3836,6 +4051,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":159,
     "sort_id":159
   },
@@ -3860,6 +4076,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":160,
     "sort_id":160
   },
@@ -3884,6 +4101,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":161,
     "sort_id":161
   },
@@ -3908,6 +4126,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":162,
     "sort_id":162
   },
@@ -3932,6 +4151,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":163,
     "sort_id":163
   },
@@ -3956,6 +4176,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":164,
     "sort_id":164
   },
@@ -3980,6 +4201,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":165,
     "sort_id":165
   },
@@ -4004,6 +4226,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":166,
     "sort_id":166
   },
@@ -4028,6 +4251,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":167,
     "sort_id":167
   },
@@ -4052,6 +4276,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":168,
     "sort_id":168
   },
@@ -4076,6 +4301,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":169,
     "sort_id":169
   },
@@ -4100,6 +4326,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":170,
     "sort_id":170
   },
@@ -4124,6 +4351,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":171,
     "sort_id":171
   },
@@ -4148,6 +4376,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":172,
     "sort_id":172
   },
@@ -4172,6 +4401,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":173,
     "sort_id":173
   },
@@ -4196,6 +4426,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":174,
     "sort_id":174
   },
@@ -4220,6 +4451,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":175,
     "sort_id":175
   },
@@ -4244,6 +4476,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":176,
     "sort_id":176
   },
@@ -4268,6 +4501,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":177,
     "sort_id":177
   },
@@ -4292,6 +4526,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":178,
     "sort_id":178
   },
@@ -4316,6 +4551,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":179,
     "sort_id":179
   },
@@ -4340,6 +4576,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":180,
     "sort_id":180
   },
@@ -4364,6 +4601,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":181,
     "sort_id":181
   },
@@ -4388,6 +4626,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":182,
     "sort_id":182
   },
@@ -4412,6 +4651,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":258,
     "sort_id":183
   },
@@ -4436,6 +4676,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":259,
     "sort_id":184
   },
@@ -4460,6 +4701,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":260,
     "sort_id":185
   },
@@ -4484,6 +4726,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":261,
     "sort_id":186
   },
@@ -4508,6 +4751,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":262,
     "sort_id":187
   },
@@ -4532,6 +4776,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":263,
     "sort_id":188
   },
@@ -4556,6 +4801,7 @@
     "Milk":1.0,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":264,
     "sort_id":189
   },
@@ -4580,6 +4826,7 @@
     "Milk":1.0,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":265,
     "sort_id":190
   },
@@ -4604,6 +4851,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":266,
     "sort_id":191
   },
@@ -4628,6 +4876,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":267,
     "sort_id":192
   },
@@ -4652,6 +4901,7 @@
     "Milk":1.0,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":268,
     "sort_id":193
   },
@@ -4676,6 +4926,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":269,
     "sort_id":194
   },
@@ -4700,6 +4951,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":270,
     "sort_id":195
   },
@@ -4724,6 +4976,7 @@
     "Milk":1.0,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":271,
     "sort_id":196
   },
@@ -4748,6 +5001,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":272,
     "sort_id":197
   },
@@ -4772,6 +5026,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":273,
     "sort_id":198
   },
@@ -4796,6 +5051,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":274,
     "sort_id":199
   },
@@ -4820,6 +5076,7 @@
     "Milk":1.0,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":275,
     "sort_id":200
   },
@@ -4844,6 +5101,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":276,
     "sort_id":201
   },
@@ -4868,6 +5126,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":277,
     "sort_id":202
   },
@@ -4892,6 +5151,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":278,
     "sort_id":203
   },
@@ -4916,6 +5176,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":279,
     "sort_id":204
   },
@@ -4940,6 +5201,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":280,
     "sort_id":205
   },
@@ -4964,6 +5226,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":281,
     "sort_id":206
   },
@@ -4988,6 +5251,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":282,
     "sort_id":207
   },
@@ -5012,6 +5276,7 @@
     "Milk":2.0,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":283,
     "sort_id":208
   },
@@ -5036,6 +5301,7 @@
     "Milk":1.0,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":284,
     "sort_id":209
   },
@@ -5060,6 +5326,7 @@
     "Milk":1.0,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":285,
     "sort_id":210
   },
@@ -5084,6 +5351,7 @@
     "Milk":1.0,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":286,
     "sort_id":211
   },
@@ -5108,6 +5376,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":287,
     "sort_id":212
   },
@@ -5132,6 +5401,7 @@
     "Milk":2.0,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":288,
     "sort_id":213
   },
@@ -5156,6 +5426,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":289,
     "sort_id":214
   },
@@ -5180,6 +5451,7 @@
     "Milk":2.0,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":290,
     "sort_id":215
   },
@@ -5204,6 +5476,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":291,
     "sort_id":216
   },
@@ -5228,6 +5501,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":292,
     "sort_id":217
   },
@@ -5252,6 +5526,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":293,
     "sort_id":218
   },
@@ -5276,6 +5551,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":294,
     "sort_id":219
   },
@@ -5300,6 +5576,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":295,
     "sort_id":220
   },
@@ -5324,6 +5601,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":296,
     "sort_id":221
   },
@@ -5348,6 +5626,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":297,
     "sort_id":222
   },
@@ -5359,7 +5638,7 @@
     "abilityType":"Adventurer",
     "VP":7.0,
     "size":"Hatchling",
-    "capacity":1.0,
+    "capacity":null,
     "personality":"Aggressive",
     "Meat":null,
     "Gold":null,
@@ -5372,6 +5651,7 @@
     "Milk":3.0,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":298,
     "sort_id":223
   },
@@ -5383,7 +5663,7 @@
     "abilityType":"Adventurer",
     "VP":3.0,
     "size":"Hatchling",
-    "capacity":1.0,
+    "capacity":null,
     "personality":"Playful",
     "Meat":null,
     "Gold":null,
@@ -5396,6 +5676,7 @@
     "Milk":2.0,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":299,
     "sort_id":224
   },
@@ -5407,7 +5688,7 @@
     "abilityType":"Adventurer",
     "VP":2.0,
     "size":"Hatchling",
-    "capacity":1.0,
+    "capacity":null,
     "personality":"Helpful",
     "Meat":null,
     "Gold":null,
@@ -5420,6 +5701,7 @@
     "Milk":1.0,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":300,
     "sort_id":225
   },
@@ -5431,7 +5713,7 @@
     "abilityType":"Adventurer",
     "VP":3.0,
     "size":"Hatchling",
-    "capacity":1.0,
+    "capacity":null,
     "personality":"Shy",
     "Meat":null,
     "Gold":null,
@@ -5444,6 +5726,7 @@
     "Milk":2.0,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":301,
     "sort_id":226
   },
@@ -5455,7 +5738,7 @@
     "abilityType":"Adventurer",
     "VP":3.0,
     "size":"Hatchling",
-    "capacity":1.0,
+    "capacity":null,
     "personality":"Helpful",
     "Meat":null,
     "Gold":null,
@@ -5468,6 +5751,7 @@
     "Milk":3.0,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":302,
     "sort_id":227
   },
@@ -5492,6 +5776,7 @@
     "Milk":null,
     "ignoreCost":"x",
     "expansion":"academy",
+    "printings":null,
     "id":303,
     "sort_id":228
   },
@@ -5516,6 +5801,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":304,
     "sort_id":229
   },
@@ -5540,6 +5826,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":305,
     "sort_id":230
   },
@@ -5564,6 +5851,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":306,
     "sort_id":231
   },
@@ -5588,6 +5876,7 @@
     "Milk":null,
     "ignoreCost":"x",
     "expansion":"academy",
+    "printings":null,
     "id":307,
     "sort_id":232
   },
@@ -5612,6 +5901,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":308,
     "sort_id":233
   },
@@ -5619,7 +5909,7 @@
     "type":"Dragon",
     "number":235,
     "name":"Diminutive Pegasus Dragon",
-    "ability":"Gain +[VP-8] if there are at least 2 *hatchlings*D312 on your player mat.",
+    "ability":"Gain +[VP-8] if there are at least 2 *hatchlings* on your player mat.",
     "abilityType":"EndGame",
     "VP":5.0,
     "size":"Small",
@@ -5636,6 +5926,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":309,
     "sort_id":234
   },
@@ -5660,6 +5951,7 @@
     "Milk":null,
     "ignoreCost":"x",
     "expansion":"academy",
+    "printings":null,
     "id":310,
     "sort_id":235
   },
@@ -5684,6 +5976,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":311,
     "sort_id":236
   },
@@ -5708,6 +6001,7 @@
     "Milk":null,
     "ignoreCost":"x",
     "expansion":"academy",
+    "printings":null,
     "id":312,
     "sort_id":237
   },
@@ -5732,6 +6026,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":313,
     "sort_id":238
   },
@@ -5756,6 +6051,7 @@
     "Milk":null,
     "ignoreCost":"x",
     "expansion":"academy",
+    "printings":null,
     "id":314,
     "sort_id":239
   },
@@ -5780,6 +6076,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":315,
     "sort_id":240
   },
@@ -5804,6 +6101,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":316,
     "sort_id":241
   },
@@ -5828,6 +6126,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":317,
     "sort_id":242
   },
@@ -5852,6 +6151,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":318,
     "sort_id":243
   },
@@ -5876,6 +6176,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":319,
     "sort_id":244
   },
@@ -5900,6 +6201,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":320,
     "sort_id":245
   },
@@ -5924,6 +6226,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":321,
     "sort_id":246
   },
@@ -5948,6 +6251,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":322,
     "sort_id":247
   },
@@ -5972,6 +6276,7 @@
     "Milk":null,
     "ignoreCost":"x",
     "expansion":"academy",
+    "printings":null,
     "id":323,
     "sort_id":248
   },
@@ -5996,6 +6301,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":324,
     "sort_id":249
   },
@@ -6020,6 +6326,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":325,
     "sort_id":250
   },
@@ -6044,6 +6351,7 @@
     "Milk":null,
     "ignoreCost":"x",
     "expansion":"academy",
+    "printings":null,
     "id":326,
     "sort_id":251
   },
@@ -6068,6 +6376,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":327,
     "sort_id":252
   },
@@ -6092,6 +6401,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":328,
     "sort_id":253
   },
@@ -6116,6 +6426,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":329,
     "sort_id":254
   },
@@ -6140,6 +6451,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":330,
     "sort_id":255
   },
@@ -6164,6 +6476,7 @@
     "Milk":null,
     "ignoreCost":"x",
     "expansion":"academy",
+    "printings":null,
     "id":331,
     "sort_id":256
   },
@@ -6188,6 +6501,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":332,
     "sort_id":257
   },
@@ -6212,6 +6526,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":333,
     "sort_id":258
   },
@@ -6236,6 +6551,7 @@
     "Milk":null,
     "ignoreCost":"x",
     "expansion":"academy",
+    "printings":null,
     "id":334,
     "sort_id":259
   },
@@ -6260,6 +6576,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":335,
     "sort_id":260
   },
@@ -6284,6 +6601,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":336,
     "sort_id":261
   },
@@ -6308,6 +6626,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":337,
     "sort_id":262
   },
@@ -6332,6 +6651,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":183,
     "sort_id":263
   },
@@ -6356,6 +6676,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":184,
     "sort_id":264
   },
@@ -6380,6 +6701,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":185,
     "sort_id":265
   },
@@ -6404,6 +6726,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":186,
     "sort_id":266
   },
@@ -6428,6 +6751,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":187,
     "sort_id":267
   },
@@ -6452,6 +6776,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":188,
     "sort_id":268
   },
@@ -6476,6 +6801,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":189,
     "sort_id":269
   },
@@ -6500,6 +6826,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":190,
     "sort_id":270
   },
@@ -6524,6 +6851,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":191,
     "sort_id":271
   },
@@ -6548,6 +6876,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":192,
     "sort_id":272
   },
@@ -6572,6 +6901,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":193,
     "sort_id":273
   },
@@ -6596,6 +6926,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":194,
     "sort_id":274
   },
@@ -6620,6 +6951,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":195,
     "sort_id":275
   },
@@ -6644,6 +6976,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":196,
     "sort_id":276
   },
@@ -6668,6 +7001,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":197,
     "sort_id":277
   },
@@ -6692,6 +7026,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":198,
     "sort_id":278
   },
@@ -6716,6 +7051,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":199,
     "sort_id":279
   },
@@ -6740,6 +7076,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":200,
     "sort_id":280
   },
@@ -6764,6 +7101,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":201,
     "sort_id":281
   },
@@ -6788,6 +7126,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":202,
     "sort_id":282
   },
@@ -6812,6 +7151,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":203,
     "sort_id":283
   },
@@ -6836,6 +7176,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":204,
     "sort_id":284
   },
@@ -6860,6 +7201,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":205,
     "sort_id":285
   },
@@ -6884,6 +7226,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":206,
     "sort_id":286
   },
@@ -6908,6 +7251,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":207,
     "sort_id":287
   },
@@ -6932,6 +7276,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":208,
     "sort_id":288
   },
@@ -6956,6 +7301,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":209,
     "sort_id":289
   },
@@ -6980,6 +7326,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":210,
     "sort_id":290
   },
@@ -7004,6 +7351,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":211,
     "sort_id":291
   },
@@ -7028,6 +7376,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":212,
     "sort_id":292
   },
@@ -7052,6 +7401,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":213,
     "sort_id":293
   },
@@ -7076,6 +7426,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":214,
     "sort_id":294
   },
@@ -7100,6 +7451,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":215,
     "sort_id":295
   },
@@ -7124,6 +7476,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":216,
     "sort_id":296
   },
@@ -7148,6 +7501,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":217,
     "sort_id":297
   },
@@ -7172,6 +7526,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":218,
     "sort_id":298
   },
@@ -7196,6 +7551,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":219,
     "sort_id":299
   },
@@ -7220,6 +7576,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":220,
     "sort_id":300
   },
@@ -7244,6 +7601,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":221,
     "sort_id":301
   },
@@ -7268,6 +7626,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":222,
     "sort_id":302
   },
@@ -7292,6 +7651,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":223,
     "sort_id":303
   },
@@ -7316,6 +7676,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":224,
     "sort_id":304
   },
@@ -7340,6 +7701,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":225,
     "sort_id":305
   },
@@ -7364,6 +7726,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":226,
     "sort_id":306
   },
@@ -7388,6 +7751,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":227,
     "sort_id":307
   },
@@ -7412,6 +7776,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":228,
     "sort_id":308
   },
@@ -7436,6 +7801,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":229,
     "sort_id":309
   },
@@ -7460,6 +7826,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":230,
     "sort_id":310
   },
@@ -7484,6 +7851,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":231,
     "sort_id":311
   },
@@ -7491,7 +7859,7 @@
     "type":"Cave",
     "number":50,
     "name":null,
-    "ability":"Gain 2 different benefits: [DragonCard]\/[CaveCard]\/[AnyResource]. Each opponent gains 1 benefit of their choice.",
+    "ability":"Gain 2 different benefits: [DragonCard]\/[DragonGuild]\/[CaveCard]\/[AnyResource]. Each opponent gains 1 benefit of their choice.",
     "abilityType":"WhenPlayed",
     "VP":null,
     "size":null,
@@ -7508,6 +7876,19 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":[
+      {
+        "expansion":"base",
+        "ability":"Gain 2 different benefits: [DragonCard]\/[DragonGuild]\/[CaveCard]\/[AnyResource]. Each opponent gains 1 benefit of their choice.",
+        "source":"This site's card data as it stood before the Dragon Academy cards were added (September 2025).",
+        "note":"Not checked against a print file of the base game's cave cards."
+      },
+      {
+        "expansion":"academy",
+        "ability":"Gain 2 different benefits: [DragonCard]\/[CaveCard]\/[AnyResource]. All opponents gain 1 benefit of their choice.",
+        "source":"The publisher's print file of the Dragon Academy cave cards (revision 4)."
+      }
+    ],
     "id":232,
     "sort_id":312
   },
@@ -7515,7 +7896,7 @@
     "type":"Cave",
     "number":51,
     "name":null,
-    "ability":"Gain 2 different benefits: [DragonCard]\/[CaveCard]\/[AnyResource]. Each opponent gains 1 benefit of their choice.",
+    "ability":"Gain 2 different benefits: [DragonCard]\/[DragonGuild]\/[CaveCard]\/[AnyResource]. Each opponent gains 1 benefit of their choice.",
     "abilityType":"WhenPlayed",
     "VP":null,
     "size":null,
@@ -7532,6 +7913,19 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":[
+      {
+        "expansion":"base",
+        "ability":"Gain 2 different benefits: [DragonCard]\/[DragonGuild]\/[CaveCard]\/[AnyResource]. Each opponent gains 1 benefit of their choice.",
+        "source":"This site's card data as it stood before the Dragon Academy cards were added (September 2025).",
+        "note":"Not checked against a print file of the base game's cave cards."
+      },
+      {
+        "expansion":"academy",
+        "ability":"Gain 2 different benefits: [DragonCard]\/[CaveCard]\/[AnyResource]. All opponents gain 1 benefit of their choice.",
+        "source":"The publisher's print file of the Dragon Academy cave cards (revision 4)."
+      }
+    ],
     "id":233,
     "sort_id":313
   },
@@ -7556,6 +7950,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":234,
     "sort_id":314
   },
@@ -7580,6 +7975,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":235,
     "sort_id":315
   },
@@ -7604,6 +8000,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":236,
     "sort_id":316
   },
@@ -7628,6 +8025,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":237,
     "sort_id":317
   },
@@ -7652,6 +8050,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":238,
     "sort_id":318
   },
@@ -7676,6 +8075,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":239,
     "sort_id":319
   },
@@ -7700,6 +8100,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":240,
     "sort_id":320
   },
@@ -7724,6 +8125,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":241,
     "sort_id":321
   },
@@ -7748,6 +8150,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":242,
     "sort_id":322
   },
@@ -7772,6 +8175,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":243,
     "sort_id":323
   },
@@ -7796,6 +8200,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":244,
     "sort_id":324
   },
@@ -7820,6 +8225,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":245,
     "sort_id":325
   },
@@ -7844,6 +8250,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":246,
     "sort_id":326
   },
@@ -7868,6 +8275,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":247,
     "sort_id":327
   },
@@ -7892,6 +8300,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":248,
     "sort_id":328
   },
@@ -7916,6 +8325,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":249,
     "sort_id":329
   },
@@ -7940,6 +8350,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":250,
     "sort_id":330
   },
@@ -7964,6 +8375,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":251,
     "sort_id":331
   },
@@ -7988,6 +8400,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":252,
     "sort_id":332
   },
@@ -8012,6 +8425,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":253,
     "sort_id":333
   },
@@ -8036,6 +8450,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":254,
     "sort_id":334
   },
@@ -8060,6 +8475,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":255,
     "sort_id":335
   },
@@ -8084,6 +8500,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":256,
     "sort_id":336
   },
@@ -8108,6 +8525,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"base",
+    "printings":null,
     "id":257,
     "sort_id":337
   },
@@ -8132,6 +8550,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":338,
     "sort_id":338
   },
@@ -8156,6 +8575,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":339,
     "sort_id":339
   },
@@ -8180,6 +8600,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":340,
     "sort_id":340
   },
@@ -8204,6 +8625,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":341,
     "sort_id":341
   },
@@ -8228,6 +8650,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":342,
     "sort_id":342
   },
@@ -8252,6 +8675,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":343,
     "sort_id":343
   },
@@ -8276,6 +8700,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":344,
     "sort_id":344
   },
@@ -8300,6 +8725,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":345,
     "sort_id":345
   },
@@ -8324,6 +8750,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":346,
     "sort_id":346
   },
@@ -8348,6 +8775,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":347,
     "sort_id":347
   },
@@ -8372,6 +8800,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":348,
     "sort_id":348
   },
@@ -8396,6 +8825,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":349,
     "sort_id":349
   },
@@ -8420,6 +8850,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":350,
     "sort_id":350
   },
@@ -8444,6 +8875,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":351,
     "sort_id":351
   },
@@ -8468,6 +8900,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":352,
     "sort_id":352
   },
@@ -8492,6 +8925,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":353,
     "sort_id":353
   },
@@ -8516,6 +8950,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":354,
     "sort_id":354
   },
@@ -8540,6 +8975,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":355,
     "sort_id":355
   },
@@ -8564,6 +9000,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":356,
     "sort_id":356
   },
@@ -8588,6 +9025,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":357,
     "sort_id":357
   },
@@ -8612,6 +9050,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":358,
     "sort_id":358
   },
@@ -8636,6 +9075,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":359,
     "sort_id":359
   },
@@ -8660,6 +9100,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":360,
     "sort_id":360
   },
@@ -8684,6 +9125,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":361,
     "sort_id":361
   },
@@ -8708,6 +9150,7 @@
     "Milk":null,
     "ignoreCost":null,
     "expansion":"academy",
+    "printings":null,
     "id":362,
     "sort_id":362
   }

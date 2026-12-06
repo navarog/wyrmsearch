@@ -59,13 +59,18 @@ test("the expansion filter narrows the list to Dragon Academy", async ({ page })
   await expect(base).toHaveText("Base Game (269)");
   await base.click();
   await expect(page.getByRole("button", { name: /^Dragon Academy/ })).toHaveText(
-    "Dragon Academy (113)" // 105 cards + 4 guilds + 4 objectives
+    // 105 cards + the 7 cards of the base game it brings an updated card for
+    // (e2e/printings.spec.mjs) + 4 guilds + 4 objectives
+    "Dragon Academy (120)"
   );
   await expect(cards(page)).toHaveCount(30);
-  // Every card shown carries the "DA" expansion marker. (The count and the
-  // Dragon Academy button read the same before the click takes effect, so
-  // the markers themselves are waited for.)
-  await expect(cards(page).locator(".expansion-indicator")).toHaveText(Array(30).fill("DA"));
+  // The first five are the dragons the expansion updates, which show both
+  // printings; every other card shown carries the "DA" expansion marker.
+  // (The count and the Dragon Academy button read the same before the click
+  // takes effect, so the markers themselves are waited for.)
+  await expect(cards(page).locator(".expansion-indicator")).toHaveText(Array(25).fill("DA"));
+  await expect(cards(page).filter({ has: page.locator(".printings") })).toHaveCount(5);
+  await expect(cards(page).filter({ has: page.locator(".printings, .expansion-indicator") })).toHaveCount(30);
   expectHealthyPage(page);
 });
 

@@ -5,6 +5,8 @@ import EggCapacity from "../assets/icons/EggCapacity.svg";
 import BlueStar from "../assets/icons/BlueStar.svg";
 import ExpansionIndicator from "./ExpansionIndicator";
 import { silhouetteMissing, silhouettePlace, silhouetteUrl, useSilhouette } from "../silhouettes/silhouettes";
+import { printingsOf } from "../printings/printings.mjs";
+import { Printings } from "../printings/Printings";
 import { plainPattern } from "../i18n/i18n.mjs";
 import shyBackground from "../assets/card-backgrounds/dragon-card-background-shy.png";
 import playfulBackground from "../assets/card-backgrounds/dragon-card-background-playful.png";
@@ -122,9 +124,70 @@ function renderAbilityWithIgnoreCost(text, abilityType, ignoreCost, t) {
   );
 }
 
+// The ability as the card's kind draws it: a hatchling's in a part for each
+// sentence, a fledgling's under its training boxes, any other beside its
+// symbol.
+function renderAbility(data, ability, t) {
+  if (data.size === "Hatchling") {
+    return (
+      <div>
+        {sentences(ability.trim(), t)
+          .map(
+            (sentence, index) =>
+              sentence && (
+                <div key={index}>
+                  {index > 0 && (
+                    <div className="divider"></div>
+                  )}
+                   <div className="ability-hatchling">
+                  {data.abilityType.split(", ").length > index && (
+                    <img
+                    className="hatchling-ability-icon"
+                    src={require(`../assets/icons/${
+                      data.abilityType.split(", ")[index]
+                    }.svg`)}
+                    alt={data.abilityType.split(", ").map(t.symbol).join(", ")}
+                    />
+                  )}
+                  <div className="hatchling-ability-text">{renderText(sentence, t)}</div>
+                  </div>
+                </div>
+              )
+            )}
+      </div>
+    );
+  }
+  if (data.size === "Fledgling") {
+    return renderFledglingAbility(ability, data.abilityType, t);
+  }
+  return renderAbilityWithIgnoreCost(ability, data.abilityType, data.ignoreCost, t);
+}
+
+// A card that was printed twice with other words shows both printings, one
+// under the other, each under the name of its box (src/printings/). The
+// printings differ in their words only, so where the ability stands beside
+// one symbol the two share it.
+function renderPrintings(data, printings, t) {
+  const besideOneSymbol = data.size !== "Hatchling" && data.size !== "Fledgling" && data.ignoreCost !== "x";
+  if (!besideOneSymbol) {
+    return <Printings printings={printings} t={t} render={(ability) => renderAbility(data, ability, t)} />;
+  }
+  return (
+    <div className="ability-default">
+      <img
+        className="ability-icon"
+        src={require(`../assets/icons/${data.abilityType}.svg`)}
+        alt={t.symbol(data.abilityType)}
+      />
+      <Printings printings={printings} t={t} render={(ability) => renderText(ability, t)} />
+    </div>
+  );
+}
+
 const DragonCard = ({ data, t }) => {
   const backgroundImage = backgroundMap[data.personality.toLowerCase()];
   const withSilhouette = useSilhouette(data.id);
+  const printings = printingsOf(data);
   return (
     <div className="dragon-card" style={{ backgroundImage: `url("${backgroundImage}")` }}>
       {/* The dragon's silhouette, behind everything else on the card. It
@@ -195,43 +258,9 @@ const DragonCard = ({ data, t }) => {
           </div>
         </div>
       </div>
-      <div className={data.size === "Fledgling" ? "lower-container fledgling" : "lower-container"}>
+      <div className={["lower-container", data.size === "Fledgling" && "fledgling", printings && "printed-twice"].filter(Boolean).join(" ")}>
         <div className="ability">
-          {data.size === "Hatchling" ? (
-            <div>
-              {sentences(data.ability.trim(), t)
-                .map(
-                  (sentence, index) =>
-                    sentence && (
-                      <div key={index}>
-                        {index > 0 && (
-                          <div className="divider"></div>
-                        )}
-                         <div className="ability-hatchling">
-                        {data.abilityType.split(", ").length > index && (
-                          <img
-                          className="hatchling-ability-icon"
-                          src={require(`../assets/icons/${
-                            data.abilityType.split(", ")[index]
-                          }.svg`)}
-                          alt={data.abilityType.split(", ").map(t.symbol).join(", ")}
-                          />
-                        )}
-                        <div className="hatchling-ability-text">{renderText(sentence, t)}</div>
-                        </div>
-                      </div>
-                    )
-                  )}
-            </div>
-          ) : data.size === "Fledgling" ? (
-            <>
-              {renderFledglingAbility(data.ability, data.abilityType, t)}
-            </>
-          ) : (
-            <>
-              {renderAbilityWithIgnoreCost(data.ability, data.abilityType, data.ignoreCost, t)}
-            </>
-          )}
+          {printings ? renderPrintings(data, printings, t) : renderAbility(data, data.ability, t)}
         </div>
       </div>
       <ExpansionIndicator expansion={data.expansion} variant="dragon" />
