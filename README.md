@@ -578,3 +578,22 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+## Licence and credits
+
+The source code of this site is released under the [MIT licence](LICENSE). The contributions of the people listed in [CONTRIBUTORS.md](CONTRIBUTORS.md) are under the MIT licence with their agreement, which is on record in [issue #27](https://github.com/navarog/wyrmsearch/issues/27). "Contributors" above says who did what.
+
+Wyrmspan, its card text, card names, icons and artwork belong to Stonemaier Games and are not covered by the MIT licence. In this repository that means the card data (`src/assets/cards.json` and `scripts/cards.xlsx`), the guild and objective tiles (`src/assets/tiles.json`), the images in `src/assets/`, and the icons and link-preview image in `public/`, which `scripts/make-icons.mjs` makes from those images and from a screenshot of the site. This is an unofficial fan project. Stonemaier Games publishes its fan-content rules on its [Wingspan Fan Creations page](https://stonemaiergames.com/games/wingspan/wingspan-fan-creations/). This is not an official Stonemaier product.
+
+The dragon silhouettes in `public/silhouettes/` are not covered by the MIT licence either. "Dragon silhouettes" above says where they come from.
+
+The rulings shown on the cards (`src/assets/rulings.json`) are short summaries of Stonemaier Games' answers, written for this site, with links to the original comments. The copies of those pages in `scripts/rulings/stonemaier-comments.json` and `scripts/rulings/stonemaier-faq.json`, and the quotes from them in `scripts/rulings/rulings.json`, are © Stonemaier Games and the individual commenters and are not covered by the MIT licence. `scripts/rulings/README.md` says where they come from.
+
+The font files in `src/assets/fonts/` are third-party fonts under the SIL Open Font License 1.1, not the MIT licence. "Fonts" above names them.
+
+[NOTICE](NOTICE) sorts every file of the repository into one of these, by its path. `test/licence.test.mjs` fails when a file is in none of its lists.
+
+Credits:
+
+- Built with React, MUI, Emotion and react-infinite-scroll-component (MIT licence) and FlexSearch (Apache License 2.0). Each library keeps its own licence.
+- Started from [Create React App](https://github.com/facebook/create-react-app) (MIT licence).

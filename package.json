@@ -2,6 +2,7 @@
   "name": "wyrmsearch",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "homepage": "wyrmsearch",
   "dependencies": {
     "@emotion/react": "^11.11.4",
