@@ -9,7 +9,7 @@ export default {
    * or choices can stand: the search text and every other parameter of the
    * view (`VIEW_PARAMS`: the filters, the sorting, "Has rulings", the
    * language), a parameter that is not the site's, the name the search text
-   * had at first (`q`, which the sister sites gave it too), and the fragment.
+   * had here at first (`q`, which old links still hold), and the fragment.
    */
   addressWith: (word) => `./?${[...VIEW_PARAMS, "utm_source", "q"].map((name) => `${name}=${word}`).join("&")}#${word}`,
 
