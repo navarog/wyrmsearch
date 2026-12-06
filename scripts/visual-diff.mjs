@@ -128,6 +128,13 @@ async function capture(url, view) {
     colorScheme: "light",
   });
   await context.route(ANALYTICS, (route) => route.abort());
+  // Every other host is stopped as well: a capture asks nothing but the build
+  // it shows. (The count without cookies, src/count/count.mjs, is sent by the
+  // published site alone; a build on this machine's address counts nothing.)
+  await context.route(
+    (address) => address.origin !== new URL(url).origin,
+    (route) => route.abort()
+  );
   const page = await context.newPage();
   page.setDefaultTimeout(5_000);
   let note = "";

@@ -3,7 +3,9 @@
 //
 // - A dragon with a silhouette draws one picture from the site's own folder,
 //   a dragon without one asks for nothing, and nothing is asked of another
-//   host, before the analytics question is answered or after.
+//   host, before the analytics question is answered or after. (This is a
+//   local build, which counts nothing. The published site asks one more
+//   host, the counter, for its count without cookies: e2e/count.spec.mjs.)
 // - The picture lies behind the card's content, takes no room and leaves the
 //   card's paper as it is where the picture is white.
 // - The credit: an ⓘ on the card that the keyboard reaches and a finger hits,
@@ -105,7 +107,8 @@ test("over the whole list every listed dragon's picture is asked for once, from 
   await expect(infos(page)).toHaveCount(IDS.length);
   await expect(page.locator(".card-slot:not(.slot-dragon)").locator(".silhouette, .silhouette-info")).toHaveCount(0);
 
-  // Nothing was asked of another host, and nothing of the site's was missing.
+  // Nothing was asked of another host by this local build, and nothing of
+  // the site's was missing.
   expect(elsewhere).toEqual([]);
   expect(context.analyticsBlocked).toEqual([]);
   expectHealthyPage(page);
@@ -131,7 +134,7 @@ test("after the analytics question is accepted the pictures still come from the 
   await pageAtRest(page);
   expect(pictures.length).toBeGreaterThan(0);
   expect(pictures.filter((address) => !address.startsWith(`${origin}/`))).toEqual([]);
-  // The only other host that was asked is the analytics tag's.
+  // The only other host that this local build asked is the analytics tag's.
   expect(elsewhere.filter((address) => !ANALYTICS.test(address))).toEqual([]);
   expectHealthyPage(page);
 });

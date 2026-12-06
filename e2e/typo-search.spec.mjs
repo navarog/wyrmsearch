@@ -3,6 +3,7 @@
 // that finds something, or nothing close to any name, is as it was. Runs at
 // 1280x800 and 390x844.
 import { test, expect, expectHealthyPage, openFilters } from "./fixtures.mjs";
+import { stopOtherHosts } from "./other-hosts.mjs";
 
 const slots = (page) => page.locator(".card-slot");
 const searchBox = (page) => page.getByRole("textbox", { name: /^Search the / });
@@ -98,7 +99,7 @@ test("Has rulings counts the closest names with rulings, not those among the six
   await expect(rulingsFilter(page)).toHaveText("Has rulings (2)");
 });
 
-test("a shared link with a typo shows the same guesses, and Back and Forward work as before", async ({ page, browser }) => {
+test("a shared link with a typo shows the same guesses, and Back and Forward work as before", async ({ page, browser, baseURL }) => {
   await searchBox(page).fill("mothdragn");
   await expect(page).toHaveURL(/\?find=mothdragn$/);
   await expect(slots(page)).toHaveCount(2);
@@ -106,6 +107,9 @@ test("a shared link with a typo shows the same guesses, and Back and Forward wor
   // The same address in a fresh browser.
   const context = await browser.newContext({ viewport: page.viewportSize() });
   await context.route(/google-analytics\.com|googletagmanager\.com|analytics\.google\.com/, (route) => route.abort());
+  // A context made by hand has none of the fixtures' routes: every other
+  // host is stopped here too, the counter's among them.
+  await stopOtherHosts(context, baseURL);
   const other = await context.newPage();
   await other.goto(page.url());
   await expect(other.locator(".suggestion-note")).toHaveText("Nothing matches “mothdragn”. Showing the closest names instead.");
