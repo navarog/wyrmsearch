@@ -1,0 +1,118 @@
+// The suite's wait for a page at rest (`pageAtRest` in e2e/fixtures.mjs),
+// held by itself. Runs at 1280x800 and 390x844; see playwright.config.mjs.
+//
+// A test that compares pictures pixel by pixel takes them after that wait.
+// While a transform is moving anywhere before a dragon card, this Chromium
+// draws the card a shade otherwise than at rest: the faded end of the cost
+// bar is one step of 255 off, and so are a few pixels of a symbol. Typing
+// into the empty search field is enough, because the field's label and its
+// underline then move for 200 ms. So the wait lasts until whatever is moving
+// and comes to an end has reached it:
+//
+// - after typing into the empty search field nothing is moving any more, and
+//   the card is drawn as it is half a second later;
+// - a movement of the test's own that lasts a second and a half is waited
+//   for to its end, and the card is then drawn as it was before;
+// - a movement that never ends and one that is paused are not waited for.
+import { readFileSync } from "node:fs";
+import { test, expect, pageAtRest } from "./fixtures.mjs";
+
+const json = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
+const IDS = json("src/assets/silhouettes.json");
+// The first dragon with a silhouette: its card has a cost bar and a picture.
+const DRAGON = json("src/assets/cards.json").find((card) => card.type === "Dragon" && IDS.includes(card.id));
+
+const searchBox = (page) => page.getByRole("textbox", { name: /^Search the / });
+
+async function open(page) {
+  await page.goto("./");
+  await expect(page.locator(".dragon-card").first()).toBeVisible();
+  await pageAtRest(page);
+}
+
+/** Types the dragon's name. Its card is then the only one, but the page is not yet at rest. */
+async function type(page) {
+  await searchBox(page).fill(DRAGON.name);
+  await expect(page.locator(".card-slot")).toHaveCount(1);
+  await expect(page.locator(".upper-container")).toHaveText(DRAGON.name.toUpperCase());
+  return page.locator(".dragon-card");
+}
+
+/** The card's picture has arrived and can be drawn. */
+async function pictureDrawn(card) {
+  const picture = card.locator("img.silhouette");
+  await expect.poll(() => picture.evaluate((img) => img.complete && img.naturalWidth)).toBe(450);
+  await picture.evaluate((img) => img.decode());
+}
+
+/** What is moving on the page and comes to an end, each as "transform of MuiFormLabel-root". */
+const moving = (page) =>
+  page.evaluate(() =>
+    document
+      .getAnimations()
+      .filter((motion) => motion.playState === "running" && Number.isFinite(motion.effect?.getComputedTiming().endTime))
+      .map((motion) => `${motion.transitionProperty || motion.animationName || "a movement"} of ${String(motion.effect.target?.className).split(" ")[0]}`)
+  );
+
+/**
+ * Puts a box of the test's own at the start of the page, where it takes no
+ * room and shows nothing, and keeps under `name` a movement of its transform
+ * that has not begun yet.
+ */
+const ownMovement = (page, name, timing) =>
+  page.evaluate(
+    ([key, how]) => {
+      const box = document.body.insertBefore(document.createElement("div"), document.body.firstChild);
+      box.style.cssText = "position: absolute; top: 0; left: 0; width: 1px; height: 1px";
+      window[key] = box.animate([{ transform: "translateX(0)" }, { transform: "translateX(1px)" }], how);
+      window[key].pause();
+    },
+    [name, timing]
+  );
+const stateOf = (page, name) => page.evaluate((key) => window[key].playState, name);
+
+test("after typing into the empty search field the wait ends with nothing moving, and the card is drawn as it is half a second later", async ({ page }) => {
+  await open(page);
+  expect(await moving(page)).toEqual([]);
+  // Every transition the typing begins is kept, whenever it is looked for.
+  await page.evaluate(() => {
+    window.begun = [];
+    document.addEventListener("transitionrun", (event) => window.begun.push(event.propertyName), true);
+  });
+  const card = await type(page);
+  await pageAtRest(page);
+  // The typing did move something, a transform among it, and that is over.
+  expect(await moving(page)).toEqual([]);
+  expect(await page.evaluate(() => window.begun)).toContain("transform");
+
+  await pictureDrawn(card);
+  const afterTheWait = await card.screenshot();
+  await page.waitForTimeout(500);
+  expect((await card.screenshot()).equals(afterTheWait), "the card after the wait and half a second later").toBe(true);
+});
+
+test("a movement that lasts a second and a half is waited for to its end, and the card is then drawn as it was before", async ({ page }) => {
+  await open(page);
+  const card = await type(page);
+  await pageAtRest(page);
+  await pictureDrawn(card);
+  const before = await card.screenshot();
+
+  await ownMovement(page, "own", { duration: 1500 });
+  expect(await page.evaluate(() => (window.own.play(), window.own.playState))).toBe("running");
+  await pageAtRest(page);
+  expect(await stateOf(page, "own")).toBe("finished");
+  expect(await moving(page)).toEqual([]);
+  expect((await card.screenshot()).equals(before), "the card before the movement and after the wait").toBe(true);
+});
+
+test("a movement that never ends and one that is paused are not waited for", async ({ page }) => {
+  await open(page);
+  await ownMovement(page, "endless", { duration: 1000, iterations: Infinity });
+  await ownMovement(page, "paused", { duration: 1000 });
+  await page.evaluate(() => window.endless.play());
+  // The wait comes back all the same, and both are as they were.
+  await pageAtRest(page);
+  expect(await stateOf(page, "endless")).toBe("running");
+  expect(await stateOf(page, "paused")).toBe("paused");
+});

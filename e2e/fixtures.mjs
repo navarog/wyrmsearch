@@ -9,7 +9,8 @@
 //   for the site's own files, and anything that reached an analytics host.
 //   `expectHealthyPage(page)` asserts all of these are empty.
 // - Every page keeps the requests for the site's own files that are still on
-//   their way; `pageAtRest(page)` waits until there are none.
+//   their way; `pageAtRest(page)` waits until there are none and nothing on
+//   the page is moving any more.
 // - `test.use({ site: … })` shows the build as the published site, where
 //   visits are counted without cookies (src/count/count.mjs): the published
 //   address is answered here from the build folder and the counter by a
@@ -253,19 +254,48 @@ export async function imagesSettled(page) {
 }
 
 /**
- * Waits until the page has drawn what it shows now, every <img> has loaded and
- * no request for the site's own files is still on its way. Call it before a
- * reload or a new visit: the browser cuts off what is still loading, and the
- * fixture counts that as a failed request for the site's own files. (Not
- * Playwright's "networkidle": it fires once per page, so a second wait returns
- * at once while the pictures of a new search are still loading, and on a busy
- * machine it sometimes did not come within 30 seconds although every request
- * had finished.)
+ * Waits until nothing on the page is moving any more: every transition and
+ * every animation that has an end has reached it, and the page has been
+ * drawn again after that. One that never ends (the ring that pulses on the
+ * "Has rulings" switch while the keyboard is on it) or that is paused is not
+ * waited for.
+ *
+ * Call it, or `pageAtRest`, before a picture that is compared pixel by
+ * pixel. While a transform is moving, this Chromium draws what is painted
+ * after the moving part in layers of its own, and puts them together a shade
+ * otherwise than it draws the page at rest: the faded end of a dragon's cost
+ * bar is one step of 255 off, and so are a few pixels of a symbol. Typing
+ * into the empty search field is enough, because the field's label and
+ * underline then move for 200 ms.
+ */
+export async function motionEnded(page) {
+  await page.evaluate(async () => {
+    const frame = () => new Promise((done) => requestAnimationFrame(done));
+    const moving = () =>
+      document.getAnimations().filter((motion) => motion.playState === "running" && Number.isFinite(motion.effect?.getComputedTiming().endTime));
+    // One that is cut short (its part goes, or turns round) is over too, and
+    // what began meanwhile is looked for again.
+    for (let left = moving(); left.length; left = moving()) await Promise.allSettled(left.map((motion) => motion.finished));
+    await frame();
+    await frame();
+  });
+}
+
+/**
+ * Waits until the page has drawn what it shows now, nothing on it is moving
+ * (`motionEnded`), every <img> has loaded and no request for the site's own
+ * files is still on its way. Call it before a reload or a new visit: the
+ * browser cuts off what is still loading, and the fixture counts that as a
+ * failed request for the site's own files. (Not Playwright's "networkidle":
+ * it fires once per page, so a second wait returns at once while the pictures
+ * of a new search are still loading, and on a busy machine it sometimes did
+ * not come within 30 seconds although every request had finished.)
  */
 export async function pageAtRest(page) {
   // Two animation frames: the styles of the last change are applied, so its
-  // background pictures are asked for.
+  // background pictures are asked for and its transitions have begun.
   await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+  await motionEnded(page);
   await imagesSettled(page);
   await expect.poll(() => page.ownInFlight.size, { message: "requests for the site's own files still on their way" }).toBe(0);
 }

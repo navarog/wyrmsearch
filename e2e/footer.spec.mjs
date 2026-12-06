@@ -4,7 +4,7 @@
 // loaded) and the accessibility basics. Runs at 1280x800 and 390x844; see
 // playwright.config.mjs.
 import { existsSync, readFileSync } from "node:fs";
-import { test, expect, expectHealthyPage } from "./fixtures.mjs";
+import { test, expect, expectHealthyPage, pageAtRest } from "./fixtures.mjs";
 
 const SITE = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).name;
 const SITES = JSON.parse(readFileSync(new URL("../src/footer/sites.json", import.meta.url), "utf8"));
@@ -162,6 +162,9 @@ async function worstContrast(page, locator) {
   await page.addStyleTag({
     content: ".site-footer *, .site-footer, .site-note *, .site-note { color: transparent !important; text-decoration-color: transparent !important; }",
   });
+  // The picture is of the page at rest: the test types a text just before,
+  // and the search field's label is still moving then.
+  await pageAtRest(page);
   const box = await locator.boundingBox();
   const inset = 4;
   const png = await page.screenshot({

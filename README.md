@@ -208,6 +208,15 @@ the counter's too (see "Counting visits"): no test ever reaches the real
 count address. A test that opens a second browser by hand gives it the same
 stop (`e2e/other-hosts.mjs`, held by its own spec).
 
+A test that compares pictures pixel by pixel takes them after
+`pageAtRest(page)` (`e2e/fixtures.mjs`). Among the rest that waits until no
+transition or animation that has an end is still running. While a transform
+is moving on the page, Chromium draws a dragon card a shade otherwise than at
+rest (the faded end of the cost bar, a few pixels of a symbol), and typing
+into the empty search field moves the field's label for 200 ms. A picture
+taken in that time made a test of the silhouettes fail now and then.
+`e2e/at-rest.spec.mjs` holds the wait by itself.
+
 `e2e/consent.spec.mjs` checks the analytics question: no request to Google
 before an answer or after "Decline", the tag after "Accept", the answer kept
 after a reload, the footer link that asks again, the keyboard, and that the
