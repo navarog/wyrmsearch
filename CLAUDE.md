@@ -56,7 +56,7 @@ The `handleSearch` reducer in Search.jsx:
 - The cave chips keep the caves' three colours. Their text is black, and white only on the full crimson; a cave that is switched off shows its colour at half strength behind the same text. Do not fade a chip with `opacity`: it fades the text with the ground
 
 ### Rulings
-- `scripts/rulings/` holds Stonemaier's public answers (comment threads and FAQ) and `rulings.json`, the hand-written rulings; see its README.md
+- `scripts/rulings/` holds Stonemaier's public answers (comment threads and FAQ) and `rulings.json`, the rulings: short summaries of those answers, drafted with a language model in December 2026 and each read against the answer it links to in a second, separate reading by a model. Not all of them have been read by a person; see its README.md
 - `node scripts/rulings/build.mjs` writes `src/assets/rulings.json` (high-confidence card rulings only, keyed by card id) and `scripts/rulings/pending.json`
 - `npm run test:data` checks card ids, source links, quotes and that nothing pending is shown
 - `src/rulings/` renders the gavel marker, the rulings dialog and the "Has rulings" switch; App.js applies that filter after the search; the switch's state is part of the view kept in the address (`rulings=on`), and Back or Forward closes an open rulings dialog
