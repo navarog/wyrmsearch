@@ -374,7 +374,7 @@ off; a dragon's ability has the place a plain dragon's has, with a pixel of
 it left over, and has it still with the words' column 3% narrower; no
 symbol's box reaches the line the letters of its label stand on; the letters
 are no smaller than on the narrowest card. It runs at the desktop size only
-and takes about four minutes. "Printings" says which widths of a card those
+and takes about five minutes. "Printings" says which widths of a card those
 windows give and which they leave out.
 
 `e2e/readable-text.spec.mjs` checks that the search panel's own text can be
