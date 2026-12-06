@@ -15,6 +15,7 @@
 //   for to its end, and the card is then drawn as it was before;
 // - a movement that begins when another has ended, and one that begins a
 //   frame after that, are waited for too;
+// - a movement that runs backwards is waited for to its start;
 // - a movement that never ends, one that goes on for an hour, one that is
 //   paused and one that stands still are not waited for;
 // - a movement that begins again each time it has ended is given up after
@@ -132,6 +133,24 @@ test("a movement that begins when another has ended, and one that begins a frame
   await pageAtRest(page);
   expect([await stateOf(page, "first"), await stateOf(page, "second"), await stateOf(page, "third")]).toEqual(["finished", "finished", "finished"]);
   expect(await moving(page)).toEqual([]);
+});
+
+test("a movement that runs backwards is waited for to its start, when that is near", async ({ page }) => {
+  await open(page);
+  // Both last an hour. One stands 300 ms from its start and runs back to it;
+  // the other has half an hour to run back.
+  await ownMovement(page, "near", { duration: 60 * 60 * 1000 });
+  await ownMovement(page, "far", { duration: 60 * 60 * 1000 });
+  await page.evaluate(() => {
+    for (const [movement, at] of [[window.near, 300], [window.far, 30 * 60 * 1000]]) {
+      movement.currentTime = at;
+      movement.playbackRate = -1;
+      movement.play();
+    }
+  });
+  expect([await stateOf(page, "near"), await stateOf(page, "far")]).toEqual(["running", "running"]);
+  await pageAtRest(page);
+  expect([await stateOf(page, "near"), await stateOf(page, "far")]).toEqual(["finished", "running"]);
 });
 
 test("a movement that never ends, one that goes on for an hour, one that is paused and one that stands still are not waited for", async ({ page }) => {
