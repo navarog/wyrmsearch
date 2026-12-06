@@ -213,9 +213,9 @@ A test that compares pictures pixel by pixel takes them after
 transition or animation is still on its way to its end (one that ends within
 five seconds; one that never ends is not waited for). While a transform is
 moving on the page, Chromium draws a dragon card a shade otherwise than at
-rest (the faded end of the cost bar, a few pixels of a symbol), and typing
-into the empty search field moves the field's label for 200 ms. A picture
-taken in that time made a test of the silhouettes fail now and then.
+rest (the faded end of the cost bar, a few pixels of a symbol), and the
+first text typed into the search field moves the field's label for 200 ms. A
+picture taken in that time made a test of the silhouettes fail now and then.
 `e2e/at-rest.spec.mjs` holds the wait by itself.
 
 `e2e/consent.spec.mjs` checks the analytics question: no request to Google

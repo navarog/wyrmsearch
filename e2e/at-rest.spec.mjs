@@ -4,13 +4,13 @@
 // A test that compares pictures pixel by pixel takes them after that wait.
 // While a transform is moving anywhere before a dragon card, this Chromium
 // draws the card a shade otherwise than at rest: the faded end of the cost
-// bar is one step of 255 off, and so are a few pixels of a symbol. Typing
-// into the empty search field is enough, because the field's label and its
-// underline then move for 200 ms. So the wait lasts until whatever is moving
-// and comes to an end has reached it:
+// bar is one step of 255 off, and so are a few pixels of a symbol. The first
+// text a test types is enough: when the search field gets the keyboard, its
+// label and its underline move for 200 ms. So the wait lasts until whatever
+// is moving and comes to an end has reached it:
 //
-// - after typing into the empty search field nothing is moving any more, and
-//   the card is drawn as it is half a second later;
+// - after the first text is typed into the search field nothing is moving
+//   any more, and the card is drawn as it is half a second later;
 // - a movement of the test's own that lasts a second and a half is waited
 //   for to its end, and the card is then drawn as it was before;
 // - a movement that never ends, one that goes on for an hour and one that is
@@ -54,7 +54,6 @@ const moving = (page) =>
       .filter((motion) => motion.playState === "running" && Number.isFinite(motion.effect?.getComputedTiming().endTime))
       .map((motion) => `${motion.transitionProperty || motion.animationName || "a movement"} of ${String(motion.effect.target?.className).split(" ")[0]}`)
   );
-const HOUR = 60 * 60 * 1000;
 
 /**
  * Puts a box of the test's own at the start of the page, where it takes no
@@ -73,7 +72,7 @@ const ownMovement = (page, name, timing) =>
   );
 const stateOf = (page, name) => page.evaluate((key) => window[key].playState, name);
 
-test("after typing into the empty search field the wait ends with nothing moving, and the card is drawn as it is half a second later", async ({ page }) => {
+test("after the first text is typed into the search field the wait ends with nothing moving, and the card is drawn as it is half a second later", async ({ page }) => {
   await open(page);
   expect(await moving(page)).toEqual([]);
   // Every transition the typing begins is kept, whenever it is looked for.
@@ -111,7 +110,7 @@ test("a movement that lasts a second and a half is waited for to its end, and th
 test("a movement that never ends, one that goes on for an hour and one that is paused are not waited for", async ({ page }) => {
   await open(page);
   await ownMovement(page, "endless", { duration: 1000, iterations: Infinity });
-  await ownMovement(page, "long", { duration: HOUR });
+  await ownMovement(page, "long", { duration: 60 * 60 * 1000 });
   await ownMovement(page, "paused", { duration: 1000 });
   await page.evaluate(() => (window.endless.play(), window.long.play()));
   // The wait comes back all the same, and the three are as they were.

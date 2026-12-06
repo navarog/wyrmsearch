@@ -262,9 +262,9 @@ export async function imagesSettled(page) {
  * pixel. While a transform is moving, this Chromium draws what is painted
  * after the moving part in layers of its own, and puts them together a shade
  * otherwise than it draws the page at rest: the faded end of a dragon's cost
- * bar is one step of 255 off, and so are a few pixels of a symbol. Typing
- * into the empty search field is enough, because the field's label and
- * underline then move for 200 ms.
+ * bar is one step of 255 off, and so are a few pixels of a symbol. The
+ * first text a test types is enough: when the search field gets the
+ * keyboard, its label and its underline move for 200 ms.
  *
  * Only a movement that ends within five seconds is waited for, as in
  * `steadyTexts` (e2e/contrast.mjs). One without an end (the ring that pulses
