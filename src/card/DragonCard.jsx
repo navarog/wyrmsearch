@@ -4,6 +4,8 @@ import VP from "../assets/icons/VP.svg";
 import EggCapacity from "../assets/icons/EggCapacity.svg";
 import BlueStar from "../assets/icons/BlueStar.svg";
 import ExpansionIndicator from "./ExpansionIndicator";
+import { silhouetteMissing, silhouettePlace, silhouetteUrl, useSilhouette } from "../silhouettes/silhouettes";
+import { plainPattern } from "../i18n/i18n.mjs";
 import shyBackground from "../assets/card-backgrounds/dragon-card-background-shy.png";
 import playfulBackground from "../assets/card-backgrounds/dragon-card-background-playful.png";
 import helpfulBackground from "../assets/card-backgrounds/dragon-card-background-helpful.png";
@@ -16,7 +18,23 @@ const backgroundMap = {
   aggressive: aggressiveBackground
 };
 
-function costToIcons(data) {
+// The size as the card prints it, in the language shown.
+const sizeNames = (t) => ({
+  Hatchling: t("Hatchling"),
+  Small: t("Small"),
+  Medium: t("Medium"),
+  Large: t("Large"),
+  Fledgling: t("Fledgling"),
+});
+
+// A hatchling's ability has a sentence for each of its ability icons. Where a
+// sentence ends is the language's to say (`sentenceEnd` in its file).
+function sentences(text, t) {
+  const end = plainPattern(t.sentenceEnd);
+  return text.split(new RegExp(`([^${end}]+${end}?)`, "u")).filter(Boolean);
+}
+
+function costToIcons(data, t) {
   const costFields = ["Coin", "Meat", "Gold", "Crystal", "Egg", "Milk"];
   const finalCost = [];
   costFields.forEach((field) => {
@@ -34,7 +52,7 @@ function costToIcons(data) {
         className="cost-icon"
         key={index}
         src={require(`../assets/icons/${part}.svg`)}
-        alt={part}
+        alt={t.symbol(part)}
       />
     );
   });
@@ -48,7 +66,7 @@ function costToIcons(data) {
         <img
           className="cost-icon"
           src={BlueStar}
-          alt="Ignore Cost"
+          alt={t("Ignore Cost")}
         />
       </>
     );
@@ -57,13 +75,14 @@ function costToIcons(data) {
   return costIcons;
 }
 
-function renderAbilityWithIgnoreCost(text, abilityType, ignoreCost) {
+function renderAbilityWithIgnoreCost(text, abilityType, ignoreCost, t) {
   if (ignoreCost === "x") {
-    // Find the first sentence ending with a dot
-    const dotIndex = text.indexOf('.');
+    // Find the first sentence, up to where the language ends one
+    const dotIndex = text.indexOf(t.sentenceEnd);
     if (dotIndex !== -1) {
-      const firstSentence = text.substring(0, dotIndex + 1);
-      const remainingText = text.substring(dotIndex + 1).trim();
+      const afterFirst = dotIndex + t.sentenceEnd.length;
+      const firstSentence = text.substring(0, afterFirst);
+      const remainingText = text.substring(afterFirst).trim();
       
       return (
         <div className="ability-ignore-cost">
@@ -71,18 +90,18 @@ function renderAbilityWithIgnoreCost(text, abilityType, ignoreCost) {
             <img
               className="ability-star-icon"
               src={BlueStar}
-              alt="Ignore Cost"
+              alt={t("Ignore Cost")}
             />
-            <div className="first-sentence-text">{renderText(firstSentence)}</div>
+            <div className="first-sentence-text">{renderText(firstSentence, t)}</div>
           </div>
           {remainingText && (
             <div className="ability-remaining-text">
               <img
                 className="ability-icon"
                 src={require(`../assets/icons/${abilityType}.svg`)}
-                alt={abilityType}
+                alt={t.symbol(abilityType)}
               />
-              <div>{renderText(remainingText)}</div>
+              <div>{renderText(remainingText, t)}</div>
             </div>
           )}
         </div>
@@ -96,21 +115,44 @@ function renderAbilityWithIgnoreCost(text, abilityType, ignoreCost) {
       <img
         className="ability-icon"
         src={require(`../assets/icons/${abilityType}.svg`)}
-        alt={abilityType}
+        alt={t.symbol(abilityType)}
       />
-      <div>{renderText(text)}</div>
+      <div>{renderText(text, t)}</div>
     </div>
   );
 }
 
-const DragonCard = ({ data }) => {
+const DragonCard = ({ data, t }) => {
   const backgroundImage = backgroundMap[data.personality.toLowerCase()];
+  const withSilhouette = useSilhouette(data.id);
   return (
     <div className="dragon-card" style={{ backgroundImage: `url("${backgroundImage}")` }}>
-      <div className="upper-container">{data.name.toUpperCase()}</div>
+      {/* The dragon's silhouette, behind everything else on the card. It
+          says nothing the name does not, hence the empty alt. The layer
+          around it holds a second copy of the card's paper for the picture
+          to be multiplied onto; DragonCard.css says why, and where the
+          picture is put. A shape that does not sit in the middle of its
+          picture is moved (silhouettePlace). A picture that does not
+          arrive takes its layer with it, so no broken-picture box is drawn
+          on the card. */}
+      {withSilhouette && (
+        <div className="silhouette-layer" style={{ backgroundImage: `url("${backgroundImage}")`, ...silhouettePlace(data.id) }}>
+          <img
+            className="silhouette"
+            src={silhouetteUrl(data.id)}
+            alt=""
+            width="450"
+            height="685"
+            loading="lazy"
+            decoding="async"
+            onError={() => silhouetteMissing(data.id)}
+          />
+        </div>
+      )}
+      <div className="upper-container">{t.upper(data.name)}</div>
       <div className="middle-container">
         <div className="left-column">
-          <div className="cost">{costToIcons(data)}</div>
+          <div className="cost">{costToIcons(data, t)}</div>
           <div className="habitats">
             <div
               className={
@@ -132,13 +174,13 @@ const DragonCard = ({ data }) => {
         </div>
         <div className="right-column">
           <div className="VP">
-            <img src={VP} alt="VP" />
+            <img src={VP} alt={t("VP")} />
             <div className="VP-value">{data.VP}</div>
           </div>
           {data.size === "Fledgling" && (
-            <div className="per-text">per</div>
+            <div className="per-text">{t("per")}</div>
           )}
-          <div className="size">{data.size.toUpperCase()}</div>
+          <div className="size">{t.upper(sizeNames(t)[data.size] || data.size)}</div>
           <div className="eggs">
             {Array(Number(data.capacity))
               .fill(0)
@@ -147,7 +189,7 @@ const DragonCard = ({ data }) => {
                 className="egg-icon"
                 key={index}
                 src={EggCapacity}
-                alt="Egg"
+                alt={t("Egg")}
                 />
               ))}
           </div>
@@ -157,10 +199,7 @@ const DragonCard = ({ data }) => {
         <div className="ability">
           {data.size === "Hatchling" ? (
             <div>
-              {data.ability
-                .trim()
-                .split(/([^.]+\.?)/)
-                .filter(Boolean)
+              {sentences(data.ability.trim(), t)
                 .map(
                   (sentence, index) =>
                     sentence && (
@@ -175,10 +214,10 @@ const DragonCard = ({ data }) => {
                           src={require(`../assets/icons/${
                             data.abilityType.split(", ")[index]
                           }.svg`)}
-                          alt={data.abilityType}
+                          alt={data.abilityType.split(", ").map(t.symbol).join(", ")}
                           />
                         )}
-                        <div className="hatchling-ability-text">{renderText(sentence)}</div>
+                        <div className="hatchling-ability-text">{renderText(sentence, t)}</div>
                         </div>
                       </div>
                     )
@@ -186,11 +225,11 @@ const DragonCard = ({ data }) => {
             </div>
           ) : data.size === "Fledgling" ? (
             <>
-              {renderFledglingAbility(data.ability, data.abilityType)}
+              {renderFledglingAbility(data.ability, data.abilityType, t)}
             </>
           ) : (
             <>
-              {renderAbilityWithIgnoreCost(data.ability, data.abilityType, data.ignoreCost)}
+              {renderAbilityWithIgnoreCost(data.ability, data.abilityType, data.ignoreCost, t)}
             </>
           )}
         </div>

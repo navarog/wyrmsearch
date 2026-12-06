@@ -1,5 +1,6 @@
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import SortIcon from "@mui/icons-material/Sort";
+import EmojiEventsOutlinedIcon from "@mui/icons-material/EmojiEventsOutlined";
 import {
   Accordion,
   AccordionDetails,
@@ -9,8 +10,7 @@ import {
   Tooltip,
   createTheme,
 } from "@mui/material";
-import FlexSearch from "flexsearch";
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import "./Search.css";
 import {
   DragonCard,
@@ -31,20 +31,72 @@ import {
   WhenPlayed,
   EndGame,
   OncePerRound,
+  DragonGuild,
 } from "@/assets";
-import cards from "@/assets/cards.json";
+import { entries } from "@/tiles/tiles";
+import { hasRulings } from "@/rulings/rulings";
+import { nameSuggester, suggestIds } from "@/suggest/suggest.mjs";
+import { useT } from "@/i18n/language";
+import { KindChips, ShownKinds } from "@/kinds/Kinds";
+import { textSearch } from "./textSearch.mjs";
+import { compareEntries } from "./sorting.mjs";
 
-const cardIndex = FlexSearch.Document({
-  tokenize: "full",
-  document: {
-    id: "id",
-    index: ["name", "ability", "number"],
+// The text index and the name guesser of the English entries. In another
+// language `state` brings its own, made from the entries in that language
+// (catalogue.js).
+const searchText = textSearch(entries);
+
+// Built on the first search that finds nothing; see src/suggest/suggest.mjs.
+const names = nameSuggester(entries);
+
+// The count chips of the header, in the order they are drawn: one per value
+// of the "type" group in address.mjs. See src/kinds/. `one` and `many` are
+// the kind's name in English; `says` gives the same words through the
+// lookup `t`, and `face` what the chip draws after its number.
+export const KINDS = [
+  {
+    key: "Dragon",
+    one: "dragon card",
+    many: "dragon cards",
+    says: (t) => ({
+      counted: (count) => t.plural(count, "{count} dragon card", "{count} dragon cards"),
+      many: t("dragon cards"),
+    }),
+    face: (count, t) => <img src={DragonCard} alt={t("Dragon Cards")} />,
   },
-});
-
-cards
-  .sort((a, b) => a.sort_id - b.sort_id)
-  .forEach((card) => cardIndex.add(card));
+  {
+    key: "Cave",
+    one: "cave card",
+    many: "cave cards",
+    says: (t) => ({
+      counted: (count) => t.plural(count, "{count} cave card", "{count} cave cards"),
+      many: t("cave cards"),
+    }),
+    face: (count, t) => <img src={CaveCard} alt={t("Cave Cards")} />,
+  },
+  {
+    key: "Guild",
+    one: "guild tile",
+    many: "guild tiles",
+    says: (t) => ({
+      counted: (count) => t.plural(count, "{count} guild tile", "{count} guild tiles"),
+      many: t("guild tiles"),
+    }),
+    face: (count, t) => <img src={DragonGuild} alt={t("Guild Tiles")} />,
+  },
+  {
+    key: "Objective",
+    one: "objective tile",
+    many: "objective tiles",
+    says: (t) => ({
+      counted: (count) => t.plural(count, "{count} objective tile", "{count} objective tiles"),
+      many: t("objective tiles"),
+    }),
+    face: (count, t) => (
+      <EmojiEventsOutlinedIcon className="search-count-icon" titleAccess={t("Objective Tiles")} />
+    ),
+  },
+];
 
 const fields = [
   "type",
@@ -67,19 +119,15 @@ const fields = [
 
 export function handleSearch(state, query) {
   const searchedIds = query.text
-    ? [
-        ...new Set(
-          cardIndex
-            .search(query.text)
-            .reduce((acc, item) => [...acc, ...item.result], [])
-        ),
-      ]
+    ? (state.searchText || searchText)(query.text)
     : state.allCards.map((card) => card.id);
-  const filteredIds = searchedIds.filter((id) => {
+  // Whether an entry passes the filters, with the kinds of `type` in the list.
+  const passes = (type) => (id) => {
     const card = state.allCardsById[id];
+    if (!card) return false;
     
     // Type filter
-    if (!query.type[card.type]) return false;
+    if (!type[card.type]) return false;
     
     // Personality filter (only for Dragon cards)
     if (card.type === "Dragon" && !query.personality[card.personality]) return false;
@@ -131,93 +179,63 @@ export function handleSearch(state, query) {
     }
     
     return true;
-  });
+  };
+  // A text that matched nothing at all, before any filter, is most often a
+  // misspelt name: show the closest names that pass the same filters, in
+  // order of closeness. A text that matched anything keeps its own result,
+  // even when the filters leave nothing of it.
+  const nothingMatches = !!query.text && !searchedIds.length;
 
-  // Sort the filtered cards
-  const sortedIds = filteredIds.sort((a, b) => {
-    const cardA = state.allCardsById[a];
-    const cardB = state.allCardsById[b];
-    let comparison = 0;
-    
-    switch(query.sortBy) {
-      case "number":
-        comparison = cardA.sort_id - cardB.sort_id;
-        break;
-      case "name":
-        // Cave cards have no name: keep them after the dragons, by number,
-        // whichever way the names are sorted
-        if (!cardA.name || !cardB.name) {
-          if (cardA.name || cardB.name) return cardA.name ? -1 : 1;
-          return cardA.sort_id - cardB.sort_id;
-        }
-        comparison = cardA.name.localeCompare(cardB.name);
-        break;
-      case "vp":
-        comparison = (cardA.VP || 0) - (cardB.VP || 0);
-        break;
-      case "size":
-        const sizeOrder = { "Hatchling": 1, "Fledgling": 2, "Small": 3, "Medium": 4, "Large": 5 };
-        comparison = (sizeOrder[cardA.size] || 0) - (sizeOrder[cardB.size] || 0);
-        break;
-      default:
-        comparison = cardA.sort_id - cardB.sort_id;
+  // The list with the kinds of `type` in it.
+  const listFor = (type) => {
+    const passesFilters = passes(type);
+
+    // The six closest with rulings are chosen apart from the six closest, so
+    // that "Has rulings" counts and shows the closest ones it has, not the few of
+    // the six that happen to have rulings. App uses `guessIdsWithRulings` instead
+    // of filtering `filteredCardIds`.
+    if (nothingMatches) {
+      const guesser = state.names || names;
+      const all = suggestIds(guesser, query.text, passesFilters);
+      const withRulings = suggestIds(guesser, query.text, (id) => passesFilters(id) && hasRulings(id));
+      return {
+        filteredCardIds: all.ids,
+        guessIdsWithRulings: withRulings.ids,
+        guessFor: all.guess || withRulings.guess ? query.text : null,
+      };
     }
-    
-    return query.sortOrder === "desc" ? -comparison : comparison;
-  });
 
-  return { ...state, filteredCardIds: sortedIds };
+    // Sort the filtered cards; entries without the key (caves have no name and
+    // no points) come last, see sorting.mjs
+    const compare = compareEntries(query.sortBy, query.sortOrder, state.locale);
+    const sortedIds = searchedIds.filter(passesFilters).sort((a, b) =>
+      compare(state.allCardsById[a], state.allCardsById[b])
+    );
+
+    return { filteredCardIds: sortedIds, guessIdsWithRulings: null, guessFor: null };
+  };
+
+  // What each kind that is not in the list would add to it, and what it
+  // would add with "Has rulings" on. Its count chip shows the first number,
+  // and the page offers these when the list is empty (src/kinds/).
+  const hiddenIds = {};
+  const hiddenIdsWithRulings = {};
+  for (const kind of Object.keys(query.type).filter((kind) => !query.type[kind])) {
+    const withKind = listFor({ ...query.type, [kind]: true });
+    const ofKind = (id) => state.allCardsById[id].type === kind;
+    hiddenIds[kind] = withKind.filteredCardIds.filter(ofKind);
+    hiddenIdsWithRulings[kind] = (
+      withKind.guessIdsWithRulings || withKind.filteredCardIds.filter(hasRulings)
+    ).filter(ofKind);
+  }
+
+  return { ...state, ...listFor(query.type), hiddenIds, hiddenIdsWithRulings, nothingMatches };
 }
 
-function Search({ cardState, triggerSearch }) {
-  const defaultQuery = {
-    text: "",
-    type: {
-      Dragon: true,
-      Cave: true,
-    },
-    personality: {
-      Shy: true,
-      Playful: true,
-      Helpful: true,
-      Aggressive: true,
-    },
-    expansion: {
-      base: true,
-      academy: true,
-    },
-    size: {
-      Hatchling: true,
-      Fledgling: true,
-      Small: true,
-      Medium: true,
-      Large: true,
-    },
-    resource: {
-      Egg: true,
-      Milk: true,
-      Meat: true,
-      Gold: true,
-      Crystal: true,
-      Coin: true,
-      NoResourceCost: true,
-      IgnoreCost: true,
-    },
-    abilityType: {
-      Adventurer: true,
-      WhenPlayed: true,
-      OncePerRound: true,
-      EndGame: true,
-    },
-    cave: {
-      "Crimson Cavern": false,
-      "Golden Grotto": false,
-      "Amethyst Abyss": false,
-    },
-    sortBy: "number", // number, name, vp, size
-    sortOrder: "asc", // asc, desc
-  };
-  const [query, setQuery] = useState(defaultQuery);
+// The view itself (`query`) is kept by App, which keeps it in the address
+// bar; see useViewInAddress.js and address.mjs.
+function Search({ cardState, triggerSearch, query, setQuery }) {
+  const t = useT();
 
   useEffect(() => {
     triggerSearch(query);
@@ -283,9 +301,15 @@ function Search({ cardState, triggerSearch }) {
       );
   }, [cardState]);
 
+  // A chip counts what the list holds of its kind, or would hold if the
+  // kind were in it.
+  const kindCounts = { ...stats.type };
+  for (const [kind, ids] of Object.entries(cardState.hiddenIds || {})) kindCounts[kind] = ids.length;
+  const setKinds = (type) => setQuery({ ...query, type });
+
   const theme = createTheme({
     typography: {
-      fontFamily: "'Acumin Pro Condensed', sans-serif",
+      fontFamily: "'Barlow Condensed', sans-serif",
     },
   });
 
@@ -301,56 +325,22 @@ function Search({ cardState, triggerSearch }) {
             <div className="search-summary">
               <TextField
                 variant="standard"
-                label="Search the dragon and cave cards"
+                label={t("Search the cards, guilds and objectives")}
                 className="search-input"
                 value={query.text}
                 onChange={(e) => setQuery({ ...query, text: e.target.value })}
                 onClick={(e) => e.stopPropagation()}
-                placeholder="Search the cards by its ability, title or number"
+                placeholder={t("Search by ability, title or number")}
               />
-              <div className="search-count-container">
-                <Tooltip title="Filter out all dragon cards">
-                  <div
-                    className={`search-count ${
-                      query.type.Dragon ? "" : "disabled"
-                    }`}
-                    onClick={(e) => {
-                      setQuery({
-                        ...query,
-                        type: { ...query.type, Dragon: !query.type.Dragon },
-                      });
-                      e.stopPropagation();
-                    }}
-                  >
-                    {stats.type.Dragon || 0}
-                    <img src={DragonCard} alt="Dragon Cards" />
-                  </div>
-                </Tooltip>
-                <Tooltip title="Filter out all cave cards">
-                  <div
-                    className={`search-count ${
-                      query.type.Cave ? "" : "disabled"
-                    }`}
-                    onClick={(e) => {
-                      setQuery({
-                        ...query,
-                        type: { ...query.type, Cave: !query.type.Cave },
-                      });
-                      e.stopPropagation();
-                    }}
-                  >
-                    {stats.type.Cave || 0}
-                    <img src={CaveCard} alt="Cave Cards" />
-                  </div>
-                </Tooltip>
-              </div>
+              <KindChips kinds={KINDS} selection={query.type} counts={kindCounts} onChange={setKinds} />
             </div>
+            <ShownKinds kinds={KINDS} selection={query.type} onChange={setKinds} />
           </AccordionSummary>
           <AccordionDetails>
             <div className="search-details">
               <div className="filter-section">
                 <div className="filter-header">
-                  <label className="filter-label">Personality:</label>
+                  <label className="filter-label">{t("Personality:")}</label>
                   <div className="filter-header-buttons">
                     <button
                       className="filter-select-all"
@@ -367,7 +357,7 @@ function Search({ cardState, triggerSearch }) {
                         })
                       }
                     >
-                      All
+                      {t("All")}
                     </button>
                     <button
                       className="filter-clear-all"
@@ -384,15 +374,15 @@ function Search({ cardState, triggerSearch }) {
                         })
                       }
                     >
-                      Clear
+                      {t("Clear")}
                     </button>
                   </div>
                 </div>
-                <Tooltip title="Filter out cards by personality">
+                <Tooltip title={t("Filter out cards by personality")}>
                   <div className="row">
                     <img
                       src={Shy}
-                      alt="Shy"
+                      alt={t("Shy")}
                       className={`personality ${
                         query.personality.Shy ? "" : "disabled"
                       }`}
@@ -408,7 +398,7 @@ function Search({ cardState, triggerSearch }) {
                     />
                     <img
                       src={Playful}
-                      alt="Playful"
+                      alt={t("Playful")}
                       className={`personality ${
                         query.personality.Playful ? "" : "disabled"
                       }`}
@@ -424,7 +414,7 @@ function Search({ cardState, triggerSearch }) {
                     />
                     <img
                       src={Helpful}
-                      alt="Helpful"
+                      alt={t("Helpful")}
                       className={`personality ${
                         query.personality.Helpful ? "" : "disabled"
                       }`}
@@ -440,7 +430,7 @@ function Search({ cardState, triggerSearch }) {
                     />
                     <img
                       src={Aggressive}
-                      alt="Aggressive"
+                      alt={t("Aggressive")}
                       className={`personality ${
                         query.personality.Aggressive ? "" : "disabled"
                       }`}
@@ -460,7 +450,7 @@ function Search({ cardState, triggerSearch }) {
 
               <div className="filter-section">
                 <div className="filter-header">
-                  <label className="filter-label">Type:</label>
+                  <label className="filter-label">{t("Type:")}</label>
                   <div className="filter-header-buttons">
                     <button
                       className="filter-select-all"
@@ -478,7 +468,7 @@ function Search({ cardState, triggerSearch }) {
                         })
                       }
                     >
-                      All
+                      {t("All")}
                     </button>
                     <button
                       className="filter-clear-all"
@@ -496,7 +486,7 @@ function Search({ cardState, triggerSearch }) {
                         })
                       }
                     >
-                      Clear
+                      {t("Clear")}
                     </button>
                   </div>
                 </div>
@@ -513,7 +503,7 @@ function Search({ cardState, triggerSearch }) {
                       })
                     }
                   >
-                    Hatchling ({stats.size?.Hatchling || 0})
+                    {t("Hatchling")} ({stats.size?.Hatchling || 0})
                   </button>
                   <button
                     className={`type-filter ${query.size.Fledgling ? "active" : ""}`}
@@ -527,7 +517,7 @@ function Search({ cardState, triggerSearch }) {
                       })
                     }
                   >
-                    Fledgling ({stats.size?.Fledgling || 0})
+                    {t("Fledgling")} ({stats.size?.Fledgling || 0})
                   </button>
                   <button
                     className={`type-filter ${query.size.Small ? "active" : ""}`}
@@ -541,7 +531,7 @@ function Search({ cardState, triggerSearch }) {
                       })
                     }
                   >
-                    Small ({stats.size?.Small || 0})
+                    {t("Small")} ({stats.size?.Small || 0})
                   </button>
                   <button
                     className={`type-filter ${query.size.Medium ? "active" : ""}`}
@@ -555,7 +545,7 @@ function Search({ cardState, triggerSearch }) {
                       })
                     }
                   >
-                    Medium ({stats.size?.Medium || 0})
+                    {t("Medium")} ({stats.size?.Medium || 0})
                   </button>
                   <button
                     className={`type-filter ${query.size.Large ? "active" : ""}`}
@@ -569,14 +559,14 @@ function Search({ cardState, triggerSearch }) {
                       })
                     }
                   >
-                    Large ({stats.size?.Large || 0})
+                    {t("Large")} ({stats.size?.Large || 0})
                   </button>
                 </div>
               </div>
 
               <div className="filter-section">
                 <div className="filter-header">
-                  <label className="filter-label">Resources:</label>
+                  <label className="filter-label">{t("Resources:")}</label>
                   <div className="filter-header-buttons">
                     <button
                       className="filter-select-all"
@@ -597,7 +587,7 @@ function Search({ cardState, triggerSearch }) {
                         })
                       }
                     >
-                      All
+                      {t("All")}
                     </button>
                     <button
                       className="filter-clear-all"
@@ -618,11 +608,11 @@ function Search({ cardState, triggerSearch }) {
                         })
                       }
                     >
-                      Clear
+                      {t("Clear")}
                     </button>
                   </div>
                 </div>
-                <Tooltip title="Filter by resource cost">
+                <Tooltip title={t("Filter by resource cost")}>
                   <div className="row resource-icons">
                     <button
                       type="button"
@@ -638,7 +628,7 @@ function Search({ cardState, triggerSearch }) {
                         })
                       }
                     >
-                      <img src={Egg} alt="Egg" className="resource-svg" />
+                      <img src={Egg} alt={t("Egg")} className="resource-svg" />
                       <span>({stats.hasEgg?.Egg || 0})</span>
                     </button>
                     <button
@@ -655,7 +645,7 @@ function Search({ cardState, triggerSearch }) {
                         })
                       }
                     >
-                      <img src={Milk} alt="Milk" className="resource-svg" />
+                      <img src={Milk} alt={t("Milk")} className="resource-svg" />
                       <span>({stats.hasMilk?.Milk || 0})</span>
                     </button>
                     <button
@@ -672,7 +662,7 @@ function Search({ cardState, triggerSearch }) {
                         })
                       }
                     >
-                      <img src={Meat} alt="Meat" className="resource-svg" />
+                      <img src={Meat} alt={t("Meat")} className="resource-svg" />
                       <span>({stats.hasMeat?.Meat || 0})</span>
                     </button>
                     <button
@@ -689,7 +679,7 @@ function Search({ cardState, triggerSearch }) {
                         })
                       }
                     >
-                      <img src={Gold} alt="Gold" className="resource-svg" />
+                      <img src={Gold} alt={t("Gold")} className="resource-svg" />
                       <span>({stats.hasGold?.Gold || 0})</span>
                     </button>
                     <button
@@ -706,7 +696,7 @@ function Search({ cardState, triggerSearch }) {
                         })
                       }
                     >
-                      <img src={Crystal} alt="Crystal" className="resource-svg" />
+                      <img src={Crystal} alt={t("Crystal")} className="resource-svg" />
                       <span>({stats.hasCrystal?.Crystal || 0})</span>
                     </button>
                     <button
@@ -723,7 +713,7 @@ function Search({ cardState, triggerSearch }) {
                         })
                       }
                     >
-                      <img src={Coin} alt="Coin" className="resource-svg" />
+                      <img src={Coin} alt={t("Coin")} className="resource-svg" />
                       <span>({stats.hasCoin?.Coin || 0})</span>
                     </button>
                     <button
@@ -740,7 +730,7 @@ function Search({ cardState, triggerSearch }) {
                         })
                       }
                     >
-                      <img src={NoResourceCost} alt="No Resource Cost" className="resource-svg" />
+                      <img src={NoResourceCost} alt={t("No Resource Cost")} className="resource-svg" />
                       <span>({stats.hasNoResourceCost?.NoResourceCost || 0})</span>
                     </button>
                     <button
@@ -756,9 +746,9 @@ function Search({ cardState, triggerSearch }) {
                           },
                         })
                       }
-                      title="Ignore Cost"
+                      title={t("Ignore Cost")}
                     >
-                      <img src={BlueStar} alt="Ignore Cost" className="resource-svg" />
+                      <img src={BlueStar} alt={t("Ignore Cost")} className="resource-svg" />
                       <span>({stats.hasIgnoreCost?.IgnoreCost || 0})</span>
                     </button>
                   </div>
@@ -767,7 +757,7 @@ function Search({ cardState, triggerSearch }) {
 
               <div className="filter-section">
                 <div className="filter-header">
-                  <label className="filter-label">Ability:</label>
+                  <label className="filter-label">{t("Ability:")}</label>
                   <div className="filter-header-buttons">
                     <button
                       className="filter-select-all"
@@ -784,7 +774,7 @@ function Search({ cardState, triggerSearch }) {
                         })
                       }
                     >
-                      All
+                      {t("All")}
                     </button>
                     <button
                       className="filter-clear-all"
@@ -801,11 +791,11 @@ function Search({ cardState, triggerSearch }) {
                         })
                       }
                     >
-                      Clear
+                      {t("Clear")}
                     </button>
                   </div>
                 </div>
-                <Tooltip title="Filter by ability type">
+                <Tooltip title={t("Filter by ability type")}>
                   <div className="row ability-icons">
                     <button
                       type="button"
@@ -820,9 +810,9 @@ function Search({ cardState, triggerSearch }) {
                           },
                         })
                       }
-                      title="When Played"
+                      title={t("When Played")}
                     >
-                      <img src={WhenPlayed} alt="When Played" className="ability-svg" />
+                      <img src={WhenPlayed} alt={t("When Played")} className="ability-svg" />
                     </button>
                     <button
                       type="button"
@@ -837,9 +827,9 @@ function Search({ cardState, triggerSearch }) {
                           },
                         })
                       }
-                      title="On Explore (Adventurer)"
+                      title={t("On Explore (Adventurer)")}
                     >
-                      <img src={Adventurer} alt="Adventurer" className="ability-svg" />
+                      <img src={Adventurer} alt={t("Adventurer")} className="ability-svg" />
                     </button>
                     <button
                       type="button"
@@ -854,9 +844,9 @@ function Search({ cardState, triggerSearch }) {
                           },
                         })
                       }
-                      title="Once Per Round"
+                      title={t("Once Per Round")}
                     >
-                      <img src={OncePerRound} alt="Once Per Round" className="ability-svg" />
+                      <img src={OncePerRound} alt={t("Once Per Round")} className="ability-svg" />
                     </button>
                     <button
                       type="button"
@@ -871,9 +861,9 @@ function Search({ cardState, triggerSearch }) {
                           },
                         })
                       }
-                      title="End Game"
+                      title={t("End Game")}
                     >
-                      <img src={EndGame} alt="End Game" className="ability-svg" />
+                      <img src={EndGame} alt={t("End Game")} className="ability-svg" />
                     </button>
                   </div>
                 </Tooltip>
@@ -881,7 +871,7 @@ function Search({ cardState, triggerSearch }) {
 
               <div className="filter-section">
                 <div className="filter-header">
-                  <label className="filter-label">Cave:</label>
+                  <label className="filter-label">{t("Cave:")}</label>
                   <div className="filter-header-buttons">
                     <button
                       className="filter-select-all"
@@ -897,7 +887,7 @@ function Search({ cardState, triggerSearch }) {
                         })
                       }
                     >
-                      All
+                      {t("All")}
                     </button>
                     <button
                       className="filter-clear-all"
@@ -913,11 +903,11 @@ function Search({ cardState, triggerSearch }) {
                         })
                       }
                     >
-                      Clear
+                      {t("Clear")}
                     </button>
                   </div>
                 </div>
-                <Tooltip title="Filter by cave type (cards must match ALL selected caves)">
+                <Tooltip title={t("Filter by cave type (cards must match ALL selected caves)")}>
                   <div className="row cave-icons">
                     <button
                       type="button"
@@ -932,9 +922,9 @@ function Search({ cardState, triggerSearch }) {
                           },
                         })
                       }
-                      title="Crimson Cavern"
+                      title={t("Crimson Cavern")}
                     >
-                      Crimson ({stats["Crimson Cavern"]?.x || 0})
+                      {t("Crimson")} ({stats["Crimson Cavern"]?.x || 0})
                     </button>
                     <button
                       type="button"
@@ -949,9 +939,9 @@ function Search({ cardState, triggerSearch }) {
                           },
                         })
                       }
-                      title="Golden Grotto"
+                      title={t("Golden Grotto")}
                     >
-                      Golden ({stats["Golden Grotto"]?.x || 0})
+                      {t("Golden")} ({stats["Golden Grotto"]?.x || 0})
                     </button>
                     <button
                       type="button"
@@ -966,9 +956,9 @@ function Search({ cardState, triggerSearch }) {
                           },
                         })
                       }
-                      title="Amethyst Abyss"
+                      title={t("Amethyst Abyss")}
                     >
-                      Amethyst ({stats["Amethyst Abyss"]?.x || 0})
+                      {t("Amethyst")} ({stats["Amethyst Abyss"]?.x || 0})
                     </button>
                   </div>
                 </Tooltip>
@@ -976,11 +966,11 @@ function Search({ cardState, triggerSearch }) {
 
               <div className="filter-section">
                 <div className="sort-header">
-                  <label className="filter-label">Sort By:</label>
+                  <label className="filter-label">{t("Sort By:")}</label>
                   <button
                     className={`sort-order-toggle ${query.sortOrder === "desc" ? "active" : ""}`}
                     onClick={() => setQuery({ ...query, sortOrder: query.sortOrder === "asc" ? "desc" : "asc" })}
-                    title={`Sort Order: ${query.sortOrder === "asc" ? "Ascending" : "Descending"}`}
+                    title={query.sortOrder === "asc" ? t("Sort Order: Ascending") : t("Sort Order: Descending")}
                   >
                     <SortIcon sx={{ fontSize: 20 }} />
                   </button>
@@ -990,25 +980,25 @@ function Search({ cardState, triggerSearch }) {
                     className={`type-filter ${query.sortBy === "number" ? "active" : ""}`}
                     onClick={() => setQuery({ ...query, sortBy: "number" })}
                   >
-                    Number
+                    {t("Number")}
                   </button>
                   <button
                     className={`type-filter ${query.sortBy === "name" ? "active" : ""}`}
                     onClick={() => setQuery({ ...query, sortBy: "name" })}
                   >
-                    Name
+                    {t("Name")}
                   </button>
                   <button
                     className={`type-filter ${query.sortBy === "vp" ? "active" : ""}`}
                     onClick={() => setQuery({ ...query, sortBy: "vp" })}
                   >
-                    Victory Points
+                    {t("Victory Points")}
                   </button>
                 </div>
               </div>
 
               <div className="filter-section">
-                <label className="filter-label">Expansion:</label>
+                <label className="filter-label">{t("Expansion:")}</label>
                 <div className="row">
                   <button
                     className={`expansion-filter ${query.expansion.base ? "active" : ""}`}
@@ -1022,7 +1012,7 @@ function Search({ cardState, triggerSearch }) {
                       })
                     }
                   >
-                    Base Game ({stats.expansion?.base || 0})
+                    {t("Base Game")} ({stats.expansion?.base || 0})
                   </button>
                   <button
                     className={`expansion-filter ${query.expansion.academy ? "active" : ""}`}
@@ -1036,7 +1026,7 @@ function Search({ cardState, triggerSearch }) {
                       })
                     }
                   >
-                    Dragon Academy ({stats.expansion?.academy || 0})
+                    {t("Dragon Academy")} ({stats.expansion?.academy || 0})
                   </button>
                 </div>
               </div>

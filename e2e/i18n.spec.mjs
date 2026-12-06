@@ -1,0 +1,183 @@
+// The site in another language (src/i18n, README "Languages"). The site
+// ships English only, so the language here is made up and lives in the
+// tests: e2e/made-up-language.mjs builds it from the site's own texts and
+// cards and answers the browser's requests for its files. What is tested is
+// the plumbing: every text of the interface goes through the lookup, the
+// cards' texts are laid over the English ones, `lang` in the address follows
+// the rules, Google's tag learns nothing of the language, and the English
+// site asks for nothing new. Runs at 1280x800 and 390x844; the count chips
+// are tried at 1000x800 as well.
+import { readdirSync, readFileSync } from "node:fs";
+import * as fixtures from "./fixtures.mjs";
+import {
+  CODE,
+  SENTENCE_END,
+  languageFile,
+  languageTests,
+  madeUp,
+  madeUpCardText,
+  rulingTexts,
+  speak,
+} from "./made-up-language.mjs";
+
+const { test, expect, openFilters, pageAtRest } = fixtures;
+
+const readJson = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
+const cards = readJson("src/assets/cards.json");
+const tiles = readJson("src/assets/tiles.json");
+const rulings = readJson("src/assets/rulings.json");
+
+// The language's texts for every entry, by its id: a card's name and
+// ability; a tile's name, note and rows (src/search/catalogue.js).
+const cardTexts = Object.fromEntries([
+  ...cards.map((card) => [
+    card.id,
+    { ...(card.name && { name: madeUp(card.name) }), ...(card.ability && { ability: madeUpCardText(card.ability) }) },
+  ]),
+  ...tiles.map((tile) => [
+    tile.id,
+    {
+      name: madeUp(tile.name),
+      ...(tile.note && { note: madeUpCardText(tile.note) }),
+      ...(tile.rows && { rows: tile.rows.map((row) => ({ text: madeUpCardText(row.text) })) }),
+    },
+  ]),
+]);
+
+const file = languageFile({
+  // A symbol is named by its file in src/assets/icons.
+  symbols: readdirSync(new URL("../src/assets/icons", import.meta.url))
+    .filter((name) => name.endsWith(".svg"))
+    .map((name) => name.replace(/\.svg$/, "")),
+  cards: cardTexts,
+});
+
+const entries = (page) => page.locator(".card-slot");
+const searchBox = (page) => page.getByRole("textbox");
+const inTheLanguage = async (page, address) => {
+  await speak(page, { file, rulings: rulingTexts() });
+  await page.goto(`./?lang=${CODE}&${address}`);
+  await expect(page.locator("html")).toHaveAttribute("lang", CODE);
+  await expect(entries(page).first()).toBeVisible();
+};
+const find = (text) => `find=${encodeURIComponent(text)}`;
+
+languageTests(fixtures, {
+  file,
+  rulings: rulingTexts(),
+  ready: (page) => entries(page).first(),
+  searchBox,
+  word: "cache",
+  short: "kind=guild",
+  views: [
+    { name: "the first dragons, with the panel open and the question shown", address: "", open: openFilters },
+    { name: "the cave cards", address: "kind=cave" },
+    {
+      name: "the guilds and the objectives, down to the footer",
+      address: "kind=guild,objective",
+      open: (page) => expect(page.getByRole("contentinfo")).toBeVisible(),
+    },
+    {
+      name: "the closest names for a misspelt one",
+      address: find(madeUp("mothdragn")),
+      open: (page) => expect(page.locator(".suggestion-note")).toContainText(madeUp("Nothing matches")),
+    },
+    {
+      name: "the rulings of a card",
+      address: "rulings=on",
+      open: async (page) => {
+        await page.locator(".rulings-badge").first().click();
+        await expect(page.getByRole("dialog")).toBeVisible();
+      },
+    },
+    {
+      name: "the credit of a dragon's silhouette",
+      address: "",
+      open: async (page) => {
+        await page.locator(".silhouette-info").first().click();
+        await expect(page.locator(".silhouette-credit")).toBeVisible();
+      },
+    },
+    {
+      name: "the credits of all silhouettes",
+      address: "",
+      open: async (page) => {
+        await page.locator(".silhouette-info").first().click();
+        await page.locator(".silhouette-credit-all").click();
+        await expect(page.locator(".silhouette-credits")).toBeVisible();
+      },
+    },
+  ],
+  // What stays English, by name: the titles of the rulebooks a tile is
+  // from, who gave a ruling, and the sister site that the credits of the
+  // silhouettes name.
+  allow: {
+    texts: [
+      ...new Set(tiles.map((tile) => tile.source.document)),
+      ...new Set(Object.values(rulings).flat().flatMap((ruling) => ruling.sources.map((source) => source.author))),
+      "Wingsearch",
+    ],
+  },
+});
+
+// The places that used to read English as a pattern.
+
+test("the personalities are highlighted by the language's own words for them", async ({ page }) => {
+  const card = cards.find((entry) => / SHY /.test(entry.ability || ""));
+  await inTheLanguage(page, find(madeUp(card.name)));
+  await expect(entries(page)).toHaveCount(1);
+  await expect(page.locator(".dragon-card .highlight-shy")).toHaveText(madeUp("SHY"));
+  // The name is printed in capitals, by the language's own rules.
+  await expect(page.locator(".dragon-card .upper-container")).toHaveText(madeUp(card.name.toUpperCase()));
+});
+
+test("a hatchling's ability is cut where the language ends a sentence", async ({ page }) => {
+  const card = cards.find((entry) => entry.size === "Hatchling" && entry.ability.split(".").filter((part) => part.trim()).length === 3);
+  await page.goto(`./?${find(card.name)}`);
+  await expect(entries(page)).toHaveCount(1);
+  await expect(page.locator(".ability-hatchling")).toHaveCount(3);
+  await pageAtRest(page);
+
+  await inTheLanguage(page, find(madeUp(card.name)));
+  await expect(entries(page)).toHaveCount(1);
+  await expect(page.locator(".ability-hatchling")).toHaveCount(3);
+  await expect(page.locator(".hatchling-ability-text").first()).toHaveText(new RegExp(`${SENTENCE_END}$`));
+});
+
+test("the sentence that waives a dragon's cost ends where the language ends it", async ({ page }) => {
+  const card = cards.find((entry) => entry.ignoreCost === "x" && entry.ability.split(".").filter((part) => part.trim()).length > 1);
+  const [first] = card.ability.split(".");
+  await inTheLanguage(page, find(madeUp(card.name)));
+  await expect(entries(page)).toHaveCount(1);
+  await expect(page.locator(".first-sentence-text")).toHaveText(`${madeUp(first)}${SENTENCE_END}`);
+  await expect(page.locator(".ability-remaining-text")).toBeVisible();
+});
+
+test("the search looks in the language's texts, and finds as many as the English one", async ({ page }) => {
+  const counters = () => page.locator(".search-count").allInnerTexts();
+  await page.goto(`./?${find("cache")}`);
+  await expect(entries(page).first()).toBeVisible();
+  const english = await counters();
+  await pageAtRest(page);
+
+  await inTheLanguage(page, find(madeUp("cache")));
+  expect(await counters()).toEqual(english);
+  // The English word finds nothing in it, and a name close to it is not a
+  // guess either.
+  await searchBox(page).fill("cache");
+  await expect(entries(page)).toHaveCount(0);
+});
+
+test("a ruling the language has no text for is shown in English", async ({ page }) => {
+  const [first, ...rest] = Object.entries(rulingTexts());
+  await speak(page, { file, rulings: Object.fromEntries(rest) });
+  const cardId = Object.keys(rulings).find((id) => rulings[id].some((ruling) => ruling.id === first[0]));
+  const card = [...cards, ...tiles].find((entry) => String(entry.id) === cardId);
+  const english = rulings[cardId].find((ruling) => ruling.id === first[0]).text;
+  await page.goto(`./?lang=${CODE}&${card.name ? find(madeUp(card.name)) : find(card.number)}`);
+  await expect(page.locator("html")).toHaveAttribute("lang", CODE);
+  await page.locator(".rulings-badge").first().click();
+  const texts = page.getByRole("dialog").locator(".rulings-list li > p:first-child");
+  await expect(texts.filter({ hasText: english })).toHaveCount(1);
+  expect(rulings[cardId].length - 1).toBe(await texts.filter({ hasText: /[Ａ-ｚ]/ }).count());
+});

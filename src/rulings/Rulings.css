@@ -5,10 +5,18 @@
   justify-content: center;
 }
 
+/* The scroll wrapper sets overflow: auto inline, which clips the marker on
+   the first row. The page scrolls the window, so the wrapper needs none. */
+.infinite-scroll-component {
+  overflow: visible !important;
+}
+
 .rulings-badge {
   position: absolute;
   top: -0.6em;
-  right: -0.6em;
+  /* No further out than the list's side padding (2vw on a phone), so the
+     page does not get wider than the screen. */
+  right: -0.4em;
   z-index: 20;
   display: flex;
   align-items: center;
@@ -18,7 +26,7 @@
   border-radius: 1em;
   background-color: #46342f;
   color: white;
-  font-family: "Acumin Pro Condensed", sans-serif;
+  font-family: "Barlow Condensed", sans-serif;
   font-size: 16px;
   line-height: 1;
   cursor: pointer;
@@ -82,7 +90,11 @@
   font-size: 0.9em;
 }
 
+/* At least 24 px high, so a finger finds the right link when they wrap. */
 .rulings-sources a {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
   color: #6b3fa0;
 }
 

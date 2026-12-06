@@ -20,9 +20,25 @@
   max-width: 270px;
 }
 
+/* While the field is in use the header behind it is grey (#d8d8d4), and the
+   theme's blue (#1976d2) is 3.2:1 on that. This blue is 4.6:1. */
+.search-input .MuiInputLabel-root.Mui-focused {
+  color: #145ea8;
+}
+
+/* The hint in the empty field, in the grey of the label at rest (5.1:1)
+   instead of the theme's 42% (2.5:1). */
+.search-input .MuiInputBase-input::placeholder {
+  color: rgba(0, 0, 0, 0.6);
+  opacity: 1;
+}
+
+/* The gap between two chips has a name: on a touch screen each chip takes a
+   press as far as the middle of it (src/kinds/Kinds.css). */
 .search-count-container {
+  --kind-gap: 10px;
   display: flex;
-  gap: 10px;
+  gap: var(--kind-gap);
 }
 
 .search-count {
@@ -35,6 +51,10 @@
 
   img {
     width: 1em;
+  }
+
+  .search-count-icon {
+    font-size: 1em;
   }
 }
 
@@ -101,7 +121,7 @@
   cursor: pointer;
   font-weight: 500;
   transition: all 0.2s ease;
-  font-family: 'Acumin Pro Condensed', sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;
   margin-left: auto;
 }
 
@@ -122,7 +142,7 @@
 
 .filter-clear-all {
   background-color: #e67e22;
-  color: white;
+  color: #000;
 }
 
 .filter-clear-all:hover:not(:disabled) {
@@ -131,6 +151,7 @@
 
 .filter-clear-all:disabled {
   background-color: #bdc3c7;
+  color: white;
   cursor: not-allowed;
   opacity: 0.6;
 }
@@ -161,7 +182,7 @@
   cursor: pointer;
   font-weight: 500;
   transition: all 0.2s ease;
-  font-family: 'Acumin Pro Condensed', sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;
   white-space: nowrap;
 }
 
@@ -182,7 +203,7 @@
 
 .filter-clear-all {
   background-color: #e67e22;
-  color: white;
+  color: #000;
 }
 
 .filter-clear-all:hover:not(:disabled) {
@@ -191,6 +212,7 @@
 
 .filter-clear-all:disabled {
   background-color: #bdc3c7;
+  color: white;
   cursor: not-allowed;
   opacity: 0.6;
 }
@@ -203,9 +225,9 @@
   font-size: 14px;
   font-weight: 500;
   transition: all 0.2s ease;
-  font-family: 'Acumin Pro Condensed', sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;
   background-color: transparent;
-  color: #7f8c8d;
+  color: #5f6b6d;
   outline: 1px solid #bdc3c7;
   margin-right: 8px;
   margin-bottom: 8px;
@@ -236,7 +258,7 @@
   font-size: 14px;
   font-weight: 500;
   transition: transform 0.3s ease;
-  font-family: 'Acumin Pro Condensed', sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;
   background-color: transparent;
   color: #7f8c8d;
   display: flex;
@@ -281,7 +303,7 @@
   transition: all 0.2s ease;
   background-color: #ecf0f1;
   border: 2px solid #bdc3c7;
-  font-family: 'Acumin Pro Condensed', sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;
   font-weight: 500;
 }
 
@@ -328,9 +350,11 @@
   font-weight: 600;
 }
 
+/* Black text reads on the gold, on the amethyst and on all three colours at
+   half strength; white reads only on the full crimson. */
 .search-details .cave-icon {
   border: none;
-  color: white;
+  color: #000;
   font-weight: 600;
   padding: 10px 16px;
 }
@@ -349,6 +373,7 @@
 
 .search-details .cave-icon.active.crimson {
   background-color: #b25552;
+  color: white;
   box-shadow: 0 2px 8px rgba(178, 85, 82, 0.5);
 }
 
@@ -362,8 +387,18 @@
   box-shadow: 0 2px 8px rgba(165, 125, 159, 0.5);
 }
 
-.search-details .cave-icon:not(.active) {
-  opacity: 0.5;
+/* A cave that is switched off shows its colour at half strength, as before,
+   but no longer fades its text with it. */
+.search-details .cave-icon.crimson:not(.active) {
+  background-color: rgba(178, 85, 82, 0.5);
+}
+
+.search-details .cave-icon.golden:not(.active) {
+  background-color: rgba(241, 198, 74, 0.5);
+}
+
+.search-details .cave-icon.amethyst:not(.active) {
+  background-color: rgba(165, 125, 159, 0.5);
 }
 
 .expansion-filter {
@@ -374,9 +409,9 @@
   font-size: 14px;
   font-weight: 500;
   transition: all 0.2s ease;
-  font-family: 'Acumin Pro Condensed', sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;
   background-color: transparent;
-  color: #7f8c8d;
+  color: #5f6b6d;
   outline: 1px solid #bdc3c7;
   margin-right: 8px;
   margin-bottom: 8px;
@@ -394,5 +429,19 @@
     min-width: 500px;
     max-width: 700px;
     margin: min(10vh, 100px) auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .search-summary {
+    gap: 8px;
+  }
+
+  .search-count-container {
+    --kind-gap: 6px;
+  }
+
+  .search-count {
+    font-size: 1.15em;
   }
 }
