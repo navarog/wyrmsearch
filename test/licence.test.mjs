@@ -39,7 +39,10 @@ test("LICENSE is the MIT licence", () => {
   const [first, blank, copyright, ...rest] = licence.split("\n");
   assert.equal(first, "MIT License");
   assert.equal(blank, "");
-  assert.match(copyright, /^Copyright \(c\) \d{4}(-\d{4})? Matej Cief$/);
+  // Both who wrote the code are named: the owner, and the contributor by the
+  // handle CONTRIBUTORS.md and their own commits name them by.
+  assert.match(copyright, /^Copyright \(c\) \d{4}(-\d{4})? Matej Cief, fadeltd and the Wyrmsearch contributors$/);
+  assert.ok(read("CONTRIBUTORS.md").includes("[@fadeltd](https://github.com/fadeltd)"), "CONTRIBUTORS.md must keep the credit");
   assert.equal(rest.join("\n"), mitBody, "the MIT text after the copyright line must be the standard text");
 });
 
