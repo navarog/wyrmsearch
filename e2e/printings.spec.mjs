@@ -51,9 +51,10 @@ const shown = (card) =>
 /**
  * Where the printings of each card given stand, in px of the page: the
  * card, the place its ability has, each printing, each label, each line of
- * words and each symbol, the size of the letters, the room the printings
- * leave in their place, and the place once more with the words' column a
- * little narrower (`narrower`, a part of its width).
+ * words and each symbol, the dotted line beside each label, the size of the
+ * letters, the room the printings leave in their place, and the place once
+ * more with the words' column a little narrower (`narrower`, a part of its
+ * width).
  */
 const placedAll = (elements, narrower = 0) =>
   elements.map((element) => {
@@ -68,7 +69,8 @@ const placedAll = (elements, narrower = 0) =>
     };
     const number = element.querySelector(".number");
     // The letters of a label: from the left of the first to the right of the
-    // last, and the line they stand on (capitals reach no lower).
+    // last, the line they stand on (capitals reach no lower) and how high
+    // the capitals reach.
     const letters = (label) => {
       const range = document.createRange();
       range.selectNodeContents(label);
@@ -77,7 +79,23 @@ const placedAll = (elements, narrower = 0) =>
       const pen = document.createElement("canvas").getContext("2d");
       pen.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
       // The browser lays a line out with the font's ascent in whole pixels.
-      return { left, right, foot: top + Math.round(pen.measureText(label.textContent).fontBoundingBoxAscent) };
+      const foot = top + Math.round(pen.measureText(label.textContent).fontBoundingBoxAscent);
+      // How high a capital is: read at a large size, where no letter is fitted to whole pixels.
+      pen.font = `${style.fontWeight} 100px ${style.fontFamily}`;
+      const capital = (pen.measureText(label.textContent).actualBoundingBoxAscent / 100) * parseFloat(style.fontSize);
+      return { left, right, foot, head: foot - capital };
+    };
+    // The dotted line beside a label's letters, to the end of the label's
+    // row. It is a part of the label the page cannot be asked about, so its
+    // place is worked out: as long and as thick as its style says, at half
+    // the height of the row. The test of the line's pixels holds this
+    // against what is drawn.
+    const dotted = (label) => {
+      const row = label.getBoundingClientRect();
+      const line = getComputedStyle(label, "::after");
+      const thick = parseFloat(line.borderTopWidth) || 0;
+      const middle = (row.top + row.bottom) / 2;
+      return { style: line.borderTopStyle, left: row.right - (parseFloat(line.width) || 0), right: row.right, top: middle - thick / 2, bottom: middle + thick / 2 };
     };
     const place = element.querySelector(".lower-container, .container");
     const list = element.querySelector(".printings");
@@ -108,10 +126,12 @@ const placedAll = (elements, narrower = 0) =>
           box: box(printing),
           label: box(label),
           letters: letters(label),
+          dotted: dotted(label),
           labelLines: Math.round(label.getBoundingClientRect().height / parseFloat(getComputedStyle(label).lineHeight)),
           labelPx: parseFloat(getComputedStyle(label).fontSize),
           wordsPx: parseFloat(getComputedStyle(words).fontSize),
           lines: [...lines(label), ...lines(words)],
+          words: lines(words),
           pictures: [...words.querySelectorAll("img")].map(box),
           // Words wider than their place: a word that cannot be broken.
           tooWide: words.scrollWidth > words.clientWidth,
@@ -130,6 +150,9 @@ const placedAll = (elements, narrower = 0) =>
 const placed = async (card) => (await card.evaluateAll(placedAll))[0];
 
 const HALF = 0.5; // px: where two boxes meet, a browser may round each its own way
+// The dotted line beside a label: at least this part of the label's row, and
+// this many px from the label's letters and from every word and symbol.
+const DOTTED = { least: 0.2, clear: 1 };
 const inside = (inner, outer) =>
   inner.top >= outer.top - HALF && inner.bottom <= outer.bottom + HALF && inner.left >= outer.left - HALF && inner.right <= outer.right + HALF;
 
@@ -192,11 +215,21 @@ function problemsOf(place, name, usual) {
       if (picture.left < printing.letters.right && picture.right > printing.letters.left)
         hold(picture.top >= printing.letters.foot, `a symbol reaches the letters of its label (by ${(printing.letters.foot - picture.top).toFixed(2)} px)`);
     }
+    // The dotted line beside the label: right of the letters, no higher and
+    // no lower than the capitals, and clear of the words and symbols under it.
+    const line = printing.dotted;
+    const long = line.right - line.left;
+    hold(line.style === "dotted" && line.bottom > line.top, `a label has its dotted line (${line.style}, ${(line.bottom - line.top).toFixed(1)} px)`);
+    hold(long >= DOTTED.least * (printing.label.right - printing.label.left), `the dotted line beside a label is ${long.toFixed(1)} px long`);
+    hold(line.left >= printing.letters.right + DOTTED.clear, "the dotted line of a label begins in its letters");
+    hold(line.top >= printing.letters.head - HALF && line.bottom <= printing.letters.foot + HALF, "the dotted line of a label stands above or below its capitals");
+    hold([...printing.words, ...printing.pictures].every((part) => part.top >= line.bottom + DOTTED.clear), "the words or a symbol reach the dotted line of their label");
   }
   // One under the other, and the two do not meet.
   hold(first.box.bottom <= second.box.top + HALF, "the first printing ends where the second begins");
   hold(first.lines.every((line) => line.bottom <= second.label.top + HALF), "a line of the first printing lies on the second");
   hold(first.pictures.every((picture) => picture.bottom <= second.label.top + HALF), "a symbol of the first printing lies on the second");
+  hold([...first.words, ...first.pictures].every((part) => part.bottom <= second.dotted.top - DOTTED.clear), "the first printing reaches the dotted line of the second label");
   // Beside the ability's symbol, not on it.
   hold(place.list.left >= place.symbol.right - HALF, "the printings stand beside the symbol");
   hold(inside(place.symbol, place.card), "the symbol ends outside the card");
@@ -384,6 +417,67 @@ test("the two printings fit their card at every window width, with room to spare
   }
   expect(problems).toEqual([]);
   await pageAtRest(page);
+  expectHealthyPage(page);
+});
+
+// The dotted line is a part of its label that the page cannot be asked
+// about; the tests above work its place out. Here it is read off the picture:
+// right of the label's letters the label's row holds dots in one place, where
+// the measure says, and nothing else.
+test("the dotted line beside each label is drawn where the measure says, alone in its part of the row", async ({ page }) => {
+  // For each row of pixels of a part of the window: how much of it is drawn
+  // on, that is, differs clearly from the ground (the lightness most of the
+  // part has).
+  const drawnOn = async (clip) => {
+    const png = await page.screenshot({ clip });
+    return page.evaluate(async (b64) => {
+      const img = new Image();
+      img.src = `data:image/png;base64,${b64}`;
+      await img.decode();
+      const canvas = Object.assign(document.createElement("canvas"), { width: img.width, height: img.height });
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0);
+      const { data } = ctx.getImageData(0, 0, img.width, img.height);
+      const light = [];
+      for (let i = 0; i < data.length; i += 4) light.push(0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2]);
+      const ground = [...light].sort((a, b) => a - b)[light.length >> 1];
+      const rows = [];
+      for (let y = 0; y < img.height; y++) {
+        let drawn = 0;
+        for (let x = 0; x < img.width; x++) if (Math.abs(light[y * img.width + x] - ground) > 60) drawn++;
+        rows.push(drawn / img.width);
+      }
+      return rows;
+    }, png.toString("base64"));
+  };
+  const read = async (face, name) => {
+    await face.scrollIntoViewIfNeeded();
+    await pageAtRest(page);
+    const place = await placed(face);
+    for (const [index, printing] of place.printings.entries()) {
+      // The label's row, from a little right of the letters to its end, in whole pixels.
+      const x = Math.ceil(printing.letters.right + DOTTED.clear);
+      const y = Math.ceil(printing.label.top);
+      const rows = await drawnOn({ x, y, width: Math.floor(printing.label.right) - x, height: Math.floor(printing.label.bottom) - y });
+      const dots = rows.map((part, row) => ({ part, top: y + row })).filter((row) => row.part > 0);
+      const what = `${name}, label ${index + 1}`;
+      // Dots and gaps: a good part of a row of pixels, and not all of it.
+      expect(dots.length, `${what}: rows of pixels with something drawn (${JSON.stringify(dots)})`).toBeGreaterThanOrEqual(1);
+      for (const row of dots) {
+        expect(row.part, `${what}: how much of the row at ${row.top} px is drawn on`).toBeGreaterThanOrEqual(0.25);
+        expect(Math.abs(row.top - printing.dotted.top), `${what}: a drawn row at ${row.top} px, the line worked out at ${printing.dotted.top} px`).toBeLessThanOrEqual(1);
+      }
+      expect(dots.length, `${what}: the line is a pixel or two thick`).toBeLessThanOrEqual(2);
+    }
+  };
+  for (const card of dragons) {
+    await page.goto(find(card.name));
+    await expect(slots(page)).toHaveCount(1);
+    await read(dragon(page, card), card.name);
+  }
+  await page.goto(find(CAVES));
+  await expect(slots(page)).toHaveCount(caves.length);
+  for (const card of caves) await read(cave(page, card), `cave ${card.number}`);
   expectHealthyPage(page);
 });
 

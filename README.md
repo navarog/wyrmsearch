@@ -97,6 +97,11 @@ into that place and the rest of the card is drawn as it was. The letters follow 
 like everything on a card: on the narrowest card the grid gives (150 px) the words are 7.7 px and
 the labels 6.2 px; in a window of 390 px, 9.3 px and 7.5 px.
 
+Beside each label a dotted line runs to the end of the label's row, at half the height of its
+capitals. It takes no room of its own, and no words stand above or below it in that row. There is
+no line between the two printings: the narrowest dragon card has no room for one (the letters of
+the second label stood half a pixel under it).
+
 The fit has room to spare at every width a card can have. A printing that took a line more would
 make the ability's place grow up the card and put its first label on the card's line. So the words
 have a wider column than a single ability has (`Printings.css`). Measured at every window width
@@ -276,9 +281,12 @@ were printed twice (see "Printings"). The browser test goes through every
 card with two printings at both window sizes: both printings are shown, each
 under the name of its box and with its own words and symbols; nothing is cut
 off; neither printing lies on the other, on the ability's symbol or on
-another part of the card; the ability's place of a dragon is where it is on
-a dragon with one printing; and the white words of a cave stand on the dark
-foot of its picture. It searches by words that only one of the two printings
+another part of the card; the dotted line beside each label is clear of the
+label's letters and of the words and symbols; the ability's place of a
+dragon is where it is on a dragon with one printing; and the white words of
+a cave stand on the dark foot of its picture. The page cannot be asked where
+that dotted line is, so the test works its place out, and one test reads it
+off a picture of each card to hold the working-out. It searches by words that only one of the two printings
 has, and tries the expansion filter both ways. A card with one printing must
 be drawn as before.
 

@@ -12,9 +12,24 @@
   margin: 0;
 }
 
+/* The name of a printing's box and, beside it, a dotted line to the end of
+   its row. The line stands in the label's own row, at half the height of
+   its capitals: it takes no room of its own, and no words above or below
+   can meet it. A line between the two printings would need room that the
+   narrowest dragon card does not have: there the letters of the second
+   label stood half a pixel under it. */
 .printing-box {
   font-weight: 600;
   letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+}
+
+.printing-box::after {
+  content: "";
+  flex: 1;
+  margin-left: 1.5cqw;
+  border-top: 1px dotted #444;
 }
 
 /* On a dragon card the two stand in the place of one ability, which is
@@ -32,10 +47,9 @@
    on the card's line. So the words get a wider column than a single
    ability has: 3cqw of the place's room on the right, 1cqw of the room
    beside the symbol. And the list reaches a little into the place's room
-   above and below; the line between the two printings takes no room of
-   its own. README, "Printings", has the room this leaves. */
+   above and below. README, "Printings", has the room this leaves. */
 .dragon-card .printings {
-  gap: 1cqw;
+  gap: 2cqw;
   margin: -0.6cqw -3cqw -0.9cqw -1cqw;
 }
 
@@ -50,11 +64,6 @@
   color: #46342f;
 }
 
-.dragon-card .printing + .printing {
-  border-top: 1px dotted #444;
-  padding-top: calc(1cqw - 1px);
-}
-
 /* On a cave card the words are white on the picture's dark foot. Two
    printings stand higher than that foot, so CaveCard.css draws it higher
    for such a card. */
@@ -65,14 +74,13 @@
 }
 
 .cave-card .printings {
-  gap: 2.5cqw;
+  gap: 4.5cqw;
 }
 
 .cave-card .printing-box {
   font-size: 5cqw;
 }
 
-.cave-card .printing + .printing {
-  border-top: 1px dotted #ffffffb0;
-  padding-top: 2cqw;
+.cave-card .printing-box::after {
+  border-top-color: #ffffffb0;
 }
