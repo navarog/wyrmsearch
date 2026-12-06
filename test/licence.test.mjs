@@ -52,8 +52,10 @@ test("LICENSE is the MIT licence", () => {
   assert.equal(rest.join("\n"), mitBody, "the MIT text after the copyright line must be the standard text");
 });
 
-test("package.json declares the MIT licence", () => {
+test("package.json and the lock file declare the MIT licence", () => {
   assert.equal(JSON.parse(read("package.json")).license, "MIT");
+  // npm copies the licence of package.json into the lock file at the next install.
+  assert.equal(JSON.parse(read("package-lock.json")).packages[""].license, "MIT", "package-lock.json must name the licence that package.json names");
 });
 
 // The contributor's work came in before there was a licence, so the licence
