@@ -9,7 +9,8 @@
 //   for the site's own files, and anything that reached an analytics host.
 //   `expectHealthyPage(page)` asserts all of these are empty.
 // - Every page keeps the requests for the site's own files that are still on
-//   their way; `pageAtRest(page)` waits until there are none.
+//   their way; `pageAtRest(page)` waits until there are none and nothing on
+//   the page is moving any more.
 // - `test.use({ site: … })` shows the build as the published site, where
 //   visits are counted without cookies (src/count/count.mjs): the published
 //   address is answered here from the build folder and the counter by a
@@ -253,19 +254,92 @@ export async function imagesSettled(page) {
 }
 
 /**
- * Waits until the page has drawn what it shows now, every <img> has loaded and
- * no request for the site's own files is still on its way. Call it before a
- * reload or a new visit: the browser cuts off what is still loading, and the
- * fixture counts that as a failed request for the site's own files. (Not
- * Playwright's "networkidle": it fires once per page, so a second wait returns
- * at once while the pictures of a new search are still loading, and on a busy
- * machine it sometimes did not come within 30 seconds although every request
- * had finished.)
+ * Waits until nothing on the page is moving any more: every transition and
+ * every animation that is on its way to an end has reached it, and the page
+ * has been drawn again after that.
+ *
+ * Call it, or `pageAtRest`, before a picture that is compared pixel by
+ * pixel. While a transform is moving, this Chromium draws what is painted
+ * after the moving part in layers of its own, and puts them together a shade
+ * otherwise than it draws the page at rest: the faded end of a dragon's cost
+ * bar is one step of 255 off, and so are a few pixels of a symbol. The
+ * first text a test types is enough: when the search field gets the
+ * keyboard, its label and its underline move for 200 ms.
+ *
+ * It looks once a frame, and comes back two frames after a look that found
+ * nothing moving, when the looks in those two found nothing either. So a
+ * movement that begins when another ends, or a frame after that, is waited
+ * for too. One that a timer begins later (a tooltip after its delay) is
+ * not: it has not begun.
+ *
+ * Only a movement that ends within five seconds, at the speed it has, is
+ * waited for, as in `steadyTexts` (e2e/contrast.mjs). One without an end
+ * (the ring that pulses on the "Has rulings" switch while the keyboard is on
+ * it), one that is paused or stands still and one that goes on for longer
+ * would hold a test until it runs out of time. So would movements that begin
+ * again and again: after ten seconds the wait gives up, and the failure
+ * names what was moving.
+ *
+ * At rest a card is not always drawn as it was at rest before. At the
+ * desktop size, after a transform has moved on a part that is painted after
+ * a dragon card (a box at the page's end) and has ended, the card can stay
+ * otherwise in a few dozen pixels of its symbols, until something painted
+ * before it moves. No wait chooses between the two pictures: compare a card
+ * before and after a change only when nothing after it has moved between.
+ */
+export async function motionEnded(page) {
+  const still = await page.evaluate(
+    async ([soon, patience]) => {
+      const frame = () => new Promise((done) => requestAnimationFrame(done));
+      // How long a movement still takes at the speed it has. One that stands
+      // still never ends, and one that runs backwards ends at its start.
+      const ahead = (motion) => {
+        const at = Number(motion.currentTime || 0);
+        const speed = motion.playbackRate;
+        return speed > 0 ? (motion.effect.getComputedTiming().endTime - at) / speed : speed < 0 ? at / -speed : Infinity;
+      };
+      const moving = () => document.getAnimations().filter((motion) => motion.playState === "running" && motion.effect && ahead(motion) <= soon);
+      // "transform of label.MuiFormLabel-root"
+      const name = (motion) => {
+        const part = motion.effect.target;
+        return `${motion.transitionProperty || motion.animationName || motion.id || "a movement"} of ${part ? [part.localName, ...part.classList].slice(0, 2).join(".") : "no part"}`;
+      };
+      // The page's own clock for movements: a test's clock (page.clock) does
+      // not set it.
+      const began = document.timeline.currentTime;
+      let left = moving();
+      let last = left;
+      // Frames since a look that found nothing moving.
+      let frames = 0;
+      while (left.length || frames < 2) {
+        if (document.timeline.currentTime - began > patience) return last.length ? last.map(name) : ["nothing, but the page drew no two frames"];
+        await frame();
+        frames = left.length ? 0 : frames + 1;
+        left = moving();
+        if (left.length) last = left;
+      }
+      return [];
+    },
+    [5000, 10_000]
+  );
+  if (still.length) throw new Error(`the page did not come to rest within ten seconds; moving: ${[...new Set(still)].join(", ")}`);
+}
+
+/**
+ * Waits until the page has drawn what it shows now, nothing on it is moving
+ * (`motionEnded`), every <img> has loaded and no request for the site's own
+ * files is still on its way. Call it before a reload or a new visit: the
+ * browser cuts off what is still loading, and the fixture counts that as a
+ * failed request for the site's own files. (Not Playwright's "networkidle":
+ * it fires once per page, so a second wait returns at once while the pictures
+ * of a new search are still loading, and on a busy machine it sometimes did
+ * not come within 30 seconds although every request had finished.)
  */
 export async function pageAtRest(page) {
   // Two animation frames: the styles of the last change are applied, so its
-  // background pictures are asked for.
+  // background pictures are asked for and its transitions have begun.
   await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+  await motionEnded(page);
   await imagesSettled(page);
   await expect.poll(() => page.ownInFlight.size, { message: "requests for the site's own files still on their way" }).toBe(0);
 }

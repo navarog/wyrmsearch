@@ -208,6 +208,18 @@ the counter's too (see "Counting visits"): no test ever reaches the real
 count address. A test that opens a second browser by hand gives it the same
 stop (`e2e/other-hosts.mjs`, held by its own spec).
 
+A test that compares pictures pixel by pixel takes them after
+`pageAtRest(page)` (`e2e/fixtures.mjs`). Among the rest that waits until no
+transition or animation is still on its way to its end (one that ends within
+five seconds; one that never ends is not waited for). While a transform is
+moving on the page, Chromium draws a dragon card a shade otherwise than at
+rest (the faded end of the cost bar, a few pixels of a symbol), and the
+first text typed into the search field moves the field's label for 200 ms. A
+picture taken in that time made a test of the silhouettes fail now and then.
+A movement that has not begun yet (a tooltip that opens after its delay) is
+not waited for, and when movements go on beginning for ten seconds the wait
+fails and names them. `e2e/at-rest.spec.mjs` holds the wait by itself.
+
 `e2e/consent.spec.mjs` checks the analytics question: no request to Google
 before an answer or after "Decline", the tag after "Accept", the answer kept
 after a reload, the footer link that asks again, the keyboard, and that the
@@ -362,7 +374,7 @@ off; a dragon's ability has the place a plain dragon's has, with a pixel of
 it left over, and has it still with the words' column 3% narrower; no
 symbol's box reaches the line the letters of its label stand on; the letters
 are no smaller than on the narrowest card. It runs at the desktop size only
-and takes about four minutes. "Printings" says which widths of a card those
+and takes about five minutes. "Printings" says which widths of a card those
 windows give and which they leave out.
 
 `e2e/readable-text.spec.mjs` checks that the search panel's own text can be
