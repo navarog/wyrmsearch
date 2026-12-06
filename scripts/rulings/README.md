@@ -42,6 +42,12 @@ in a second, separate reading by a model. Not all of them have been read by
 a person. The quotes in `rulings.json` are the publisher's own words; the
 data test checks that each one is in the comment it cites.
 
+The site says so beside every ruling it shows: a small ⓘ opens a note that
+the text is a summary of the publisher's answer, drafted with a language
+model, and that the answer itself is at the source, with the ruling's source
+links in the note (`src/rulings/RulingItem.jsx`; the words are in
+`src/rulings/note.mjs`).
+
 ## Who can make a ruling
 
 Anyone can type any name into a WordPress comment form, so a comment's role
@@ -72,6 +78,11 @@ comes from the site account, not the name:
 - Rulings not about one card have `scope: "general"`. They are kept but not
   shown in the app yet.
 - Answers that were read and left out on purpose go in `notUsed`, with why.
+- A new ruling is marked the same way as the others: the app puts the same
+  note beside every ruling it shows, so there is nothing to add for it. The
+  note says the text was drafted with a language model. If a text is written
+  another way, change the note's words (`src/rulings/note.mjs`) in the same
+  change, so that the note stays true of every text shown.
 
 ## Refreshing
 
