@@ -79,8 +79,17 @@ test("NOTICE and the README say that the contributors agreed, and where", () => 
 const agreed = ["navarog", "fadeltd"];
 
 test("the people CONTRIBUTORS.md lists are the ones who agreed", () => {
-  const listed = [...read("CONTRIBUTORS.md").matchAll(/^- \[@([\w-]+)\]\(https:\/\/github\.com\/\1\)/gm)].map((m) => m[1]);
+  const text = read("CONTRIBUTORS.md");
+  const listed = [...text.matchAll(/^- \[@([\w-]+)\]\(https:\/\/github\.com\/\1\)/gm)].map((m) => m[1]);
   assert.deepEqual(listed, agreed, "NOTICE says that the people listed in CONTRIBUTORS.md agreed to the MIT licence. Add a new name to this list once that person has agreed");
+  // A person written another way must not get past the pattern above. So
+  // every line of a list in the file is one of those lines, and every link
+  // to somebody's page on GitHub is to one of them. A name in running text,
+  // without a link, is still not seen.
+  const lines = text.split("\n").filter((line) => /^\s*([-*+]|\d+[.)])\s/.test(line));
+  assert.equal(lines.length, listed.length, "CONTRIBUTORS.md has a line of a list that is not written like the others: - [@handle](https://github.com/handle): …");
+  const pages = [...text.matchAll(/github\.com\/([\w-]+)(?![\w-]|\/)/g)].map((m) => m[1]);
+  assert.deepEqual([...new Set(pages)].sort(), [...agreed].sort(), "CONTRIBUTORS.md links to the GitHub page of somebody who is not in this list");
 });
 
 test("README keeps the note about Stonemaier Games content", () => {
@@ -134,9 +143,11 @@ test("NOTICE keeps the note about Stonemaier Games content", () => {
 });
 
 // The repository holds no permission of the publisher, so neither text may
-// read as if it did.
-test("NOTICE and the README's licence part claim no permission of the publisher", () => {
-  const claim = /\b(permission|permitted|approved|endorsed|authori[sz]ed|licensed by)\b/i;
+// read as if it did. This is a list of words and catches the plain ones; a
+// claim in other words ("the publisher has agreed to this use") gets past
+// it, and whoever changes these texts has to read them for that.
+test("NOTICE and the README's licence part use none of the plain words of a permission", () => {
+  const claim = /\b(permission|permitted|consent|approved|endorsed|authori[sz]ed|licensed by)\b/i;
   assert.doesNotMatch(read("NOTICE"), claim);
   assert.doesNotMatch(licencePart(), claim);
 });
