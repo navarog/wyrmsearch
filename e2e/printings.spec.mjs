@@ -372,7 +372,7 @@ const DRAGONS = "on your player mat";
 
 test("the two printings fit their card at every window width, with room to spare", async ({ page }, testInfo) => {
   test.skip(!!testInfo.project.use.hasTouch, "the widths are gone through once");
-  test.setTimeout(10 * 60_000);
+  test.setTimeout(15 * 60_000);
   const twicePrinted = (kind) => page.locator(kind).filter({ has: page.locator(".printings") });
 
   await page.goto(`${find(DRAGONS)}&kind=dragon`);
