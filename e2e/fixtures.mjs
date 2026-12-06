@@ -255,10 +255,8 @@ export async function imagesSettled(page) {
 
 /**
  * Waits until nothing on the page is moving any more: every transition and
- * every animation that has an end has reached it, and the page has been
- * drawn again after that. One that never ends (the ring that pulses on the
- * "Has rulings" switch while the keyboard is on it) or that is paused is not
- * waited for.
+ * every animation that is on its way to an end has reached it, and the page
+ * has been drawn again after that.
  *
  * Call it, or `pageAtRest`, before a picture that is compared pixel by
  * pixel. While a transform is moving, this Chromium draws what is painted
@@ -267,18 +265,26 @@ export async function imagesSettled(page) {
  * bar is one step of 255 off, and so are a few pixels of a symbol. Typing
  * into the empty search field is enough, because the field's label and
  * underline then move for 200 ms.
+ *
+ * Only a movement that ends within five seconds is waited for, as in
+ * `steadyTexts` (e2e/contrast.mjs). One without an end (the ring that pulses
+ * on the "Has rulings" switch while the keyboard is on it), one that is
+ * paused and one that goes on for longer would hold a test until it runs out
+ * of time.
  */
 export async function motionEnded(page) {
-  await page.evaluate(async () => {
+  await page.evaluate(async (soon) => {
     const frame = () => new Promise((done) => requestAnimationFrame(done));
     const moving = () =>
-      document.getAnimations().filter((motion) => motion.playState === "running" && Number.isFinite(motion.effect?.getComputedTiming().endTime));
+      document
+        .getAnimations()
+        .filter((motion) => motion.playState === "running" && motion.effect && motion.effect.getComputedTiming().endTime - Number(motion.currentTime || 0) <= soon);
     // One that is cut short (its part goes, or turns round) is over too, and
     // what began meanwhile is looked for again.
     for (let left = moving(); left.length; left = moving()) await Promise.allSettled(left.map((motion) => motion.finished));
     await frame();
     await frame();
-  });
+  }, 5000);
 }
 
 /**

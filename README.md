@@ -210,8 +210,9 @@ stop (`e2e/other-hosts.mjs`, held by its own spec).
 
 A test that compares pictures pixel by pixel takes them after
 `pageAtRest(page)` (`e2e/fixtures.mjs`). Among the rest that waits until no
-transition or animation that has an end is still running. While a transform
-is moving on the page, Chromium draws a dragon card a shade otherwise than at
+transition or animation is still on its way to its end (one that ends within
+five seconds; one that never ends is not waited for). While a transform is
+moving on the page, Chromium draws a dragon card a shade otherwise than at
 rest (the faded end of the cost bar, a few pixels of a symbol), and typing
 into the empty search field moves the field's label for 200 ms. A picture
 taken in that time made a test of the silhouettes fail now and then.

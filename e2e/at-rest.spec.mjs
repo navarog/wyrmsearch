@@ -13,7 +13,8 @@
 //   the card is drawn as it is half a second later;
 // - a movement of the test's own that lasts a second and a half is waited
 //   for to its end, and the card is then drawn as it was before;
-// - a movement that never ends and one that is paused are not waited for.
+// - a movement that never ends, one that goes on for an hour and one that is
+//   paused are not waited for.
 import { readFileSync } from "node:fs";
 import { test, expect, pageAtRest } from "./fixtures.mjs";
 
@@ -53,6 +54,7 @@ const moving = (page) =>
       .filter((motion) => motion.playState === "running" && Number.isFinite(motion.effect?.getComputedTiming().endTime))
       .map((motion) => `${motion.transitionProperty || motion.animationName || "a movement"} of ${String(motion.effect.target?.className).split(" ")[0]}`)
   );
+const HOUR = 60 * 60 * 1000;
 
 /**
  * Puts a box of the test's own at the start of the page, where it takes no
@@ -106,13 +108,15 @@ test("a movement that lasts a second and a half is waited for to its end, and th
   expect((await card.screenshot()).equals(before), "the card before the movement and after the wait").toBe(true);
 });
 
-test("a movement that never ends and one that is paused are not waited for", async ({ page }) => {
+test("a movement that never ends, one that goes on for an hour and one that is paused are not waited for", async ({ page }) => {
   await open(page);
   await ownMovement(page, "endless", { duration: 1000, iterations: Infinity });
+  await ownMovement(page, "long", { duration: HOUR });
   await ownMovement(page, "paused", { duration: 1000 });
-  await page.evaluate(() => window.endless.play());
-  // The wait comes back all the same, and both are as they were.
+  await page.evaluate(() => (window.endless.play(), window.long.play()));
+  // The wait comes back all the same, and the three are as they were.
   await pageAtRest(page);
   expect(await stateOf(page, "endless")).toBe("running");
+  expect(await stateOf(page, "long")).toBe("running");
   expect(await stateOf(page, "paused")).toBe("paused");
 });
