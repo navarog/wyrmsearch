@@ -102,14 +102,24 @@ capitals. It takes no room of its own, and no words stand above or below it in t
 no line between the two printings: the narrowest dragon card has no room for one (the letters of
 the second label stood half a pixel under it).
 
-The fit has room to spare at every width a card can have. A printing that took a line more would
+The fit has room to spare at every width a card has in a window of 320 px or more. A printing that
+took a line more would
 make the ability's place grow up the card and put its first label on the card's line. So the words
 have a wider column than a single ability has (`Printings.css`). Measured at every window width
-from 320 to 1500 px, which is every width the grid gives a card: the two printings of Titanic Coatl
-leave 1.3 px or more of the place's height, and they keep their lines while the column is 3.5%
-narrower in a browser that sets each letter on whole pixels (the browser of the tests), and 10%
-narrower in one that sets letters on parts of a pixel. The browser test holds a pixel and 3%. Two
-printings that need more than six lines between them do not fit a dragon card at this size.
+from 320 to 2000 px: the two printings of Titanic Coatl leave 1.3 px or more of the place's height,
+and they keep their lines while the column is 3.5% narrower in a browser that sets each letter on
+whole pixels (the browser of the tests), and 10% narrower in one that sets letters on parts of a
+pixel. The browser test holds a pixel and 3%. Two printings that need more than six lines between
+them do not fit a dragon card at this size.
+
+Those windows give cards of 150 to 242 px, and of 307 to 309 px in the three narrowest. From 2000 px
+on a card's width stays as it is (the list is no wider than 1400 px, the gap no wider than 60 px),
+so that is every width a card has in a window of 320 px or more. Windows under 320 px, where one
+card of 230 to 306 px fills the row, were not measured here.
+
+The measure is of boxes: the box of a symbol in a printing's first line begins under the line its
+label's letters stand on, at every one of those widths. By the pixels, on cards of 150 to 155 px,
+the hook of a points symbol can still touch the foot of the label's letters.
 
 On a cave card the dark foot of the picture is drawn higher, so that the white words stay on a dark
 ground. A cave has room for a line more.
@@ -290,13 +300,14 @@ off a picture of each card to hold the working-out. It searches by words that on
 has, and tries the expansion filter both ways. A card with one printing must
 be drawn as before.
 
-One test of that file makes one page wider pixel by pixel, from 320 to 1500
+One test of that file makes one page wider pixel by pixel, from 320 to 2000
 px, and looks at every card with two printings at each width: nothing is cut
 off; a dragon's ability has the place a plain dragon's has, with a pixel of
-it left over, and has it still with the words' column 3% narrower; no symbol
-reaches the letters of its label; the letters are no smaller than on the
-narrowest card. It runs at the desktop size only and takes about three
-minutes.
+it left over, and has it still with the words' column 3% narrower; no
+symbol's box reaches the line the letters of its label stand on; the letters
+are no smaller than on the narrowest card. It runs at the desktop size only
+and takes about four minutes. "Printings" says which widths of a card those
+windows give and which they leave out.
 
 `e2e/readable-text.spec.mjs` checks that the search panel's own text can be
 read: the field's label and hint while the field is in use, and every label

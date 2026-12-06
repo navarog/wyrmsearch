@@ -54,9 +54,11 @@
 }
 
 /* A symbol in the words is higher than its line. The room under a label
-   keeps a symbol of the first line off the label's letters; the label's
-   own line is only as high as its capitals, so the two together take
-   little. */
+   keeps the box of a symbol of the first line under the line the label's
+   letters stand on; the label's own line is only as high as its capitals,
+   so the two together take little. On the narrowest cards the hook of a
+   points symbol can still touch the foot of the letters by the pixels:
+   the place has no more room to give. */
 .dragon-card .printing-box {
   font-size: 4.2cqw;
   line-height: 0.8em;

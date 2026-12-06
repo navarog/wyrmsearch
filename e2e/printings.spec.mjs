@@ -1,9 +1,9 @@
 // A card that was printed twice with other words shows both printings, one
 // under the other, each under the name of its box (src/printings/, README
 // "Printings"). Runs at 1280x800 and 390x844, and one test goes through
-// every window width from 320 to 1500 px, which is every width the grid
-// gives a card. Every card with two printings in cards.json is looked at,
-// so a new one is tested the day it is added.
+// every window width from 320 to 2000 px, which is every width the grid
+// gives a card in a window of 320 px or more. Every card with two printings
+// in cards.json is looked at, so a new one is tested the day it is added.
 import { readFileSync } from "node:fs";
 import { test, expect, expectHealthyPage, openFilters, pageAtRest } from "./fixtures.mjs";
 
@@ -133,8 +133,7 @@ const placedAll = (elements, narrower = 0) =>
           lines: [...lines(label), ...lines(words)],
           words: lines(words),
           pictures: [...words.querySelectorAll("img")].map(box),
-          // Words wider than their place: a word that cannot be broken.
-          tooWide: words.scrollWidth > words.clientWidth,
+          column: box(words),
         };
       }),
     };
@@ -207,11 +206,19 @@ function problemsOf(place, name, usual) {
     hold(inside(printing.box, place.card), "a printing ends outside the card");
     hold(inside(printing.label, place.card), "a label ends outside the card");
     hold(printing.labelLines === 1, `a label is one line (${printing.labelLines})`);
-    hold(!printing.tooWide, "words are wider than their place");
+    // Words wider than their place: a word that cannot be broken stands out
+    // of the words' column. Measured by the lines' own boxes. The browser's
+    // two whole numbers for it, scrollWidth and clientWidth, differ already
+    // when a line is a 64th of a pixel longer than its column, which it is
+    // on a card of 235.9 px.
+    hold(
+      [...printing.words, ...printing.pictures].every((part) => part.left >= printing.column.left - HALF && part.right <= printing.column.right + HALF),
+      "words are wider than their place"
+    );
     hold(printing.lines.every((line) => inside(line, place.card)), "a line of words ends outside the card");
     for (const picture of printing.pictures) {
       hold(inside(picture, place.card), "a symbol ends outside the card");
-      // A symbol is higher than its line of words: one under the label must not reach the label's letters.
+      // A symbol is higher than its line of words: the box of one under the label must not reach the line the label's letters stand on.
       if (picture.left < printing.letters.right && picture.right > printing.letters.left)
         hold(picture.top >= printing.letters.foot, `a symbol reaches the letters of its label (by ${(printing.letters.foot - picture.top).toFixed(2)} px)`);
     }
@@ -343,12 +350,17 @@ test("nothing of the two printings is cut off, and neither lies on the other or 
   expectHealthyPage(page);
 });
 
-// A card is as wide as the grid makes it: 150 to 309 px, and the same widths
-// come round again with every column the window gains. The letters follow
-// the card's width, and this browser sets each letter on whole pixels, so a
-// line of words that fits at one width can be too long a pixel further on.
-// Hence every window width, on one page that is made wider step by step.
-const WIDTHS = { from: 320, to: 1500 };
+// A card is as wide as the grid makes it, and the same widths come round
+// again with every column the window gains. The letters follow the card's
+// width, and this browser sets each letter on whole pixels, so a line of
+// words that fits at one width can be too long a pixel further on. Hence
+// every window width, on one page that is made wider step by step.
+// Windows of 320 to 2000 px give cards of 150 to 242 px, and of 307 to 309
+// px in the three narrowest. From 2000 px on a card's width stays as it is
+// (the list is no wider than 1400 px and the gap no wider than 60 px), so
+// nothing wider is left out. Windows under 320 px, where one card of 230 to
+// 306 px fills the row, are not visited.
+const WIDTHS = { from: 320, to: 2000 };
 // The words' column may be this much narrower and the printings still fit:
 // room for a browser that sets the letters a little wider.
 const NARROWER = 0.03;
