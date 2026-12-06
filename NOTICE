@@ -15,7 +15,7 @@ A star is used in three places only: for code in list 1, for the silhouettes in 
 
 The application, its tests and scripts, the settings and the documentation, with this notice and the licence.
 Also what was written for the site as data: the list of the sister sites, the lists of the silhouettes and the record of how each was cut (the pictures are in list 3), the results the typo tests keep, and the rulings.
-The rulings shown on the cards (src/assets/rulings.json) and those that wait (scripts/rulings/pending.json) are short summaries of Stonemaier Games' answers, written for this site.
+The rulings shown on the cards (src/assets/rulings.json) and those that wait (scripts/rulings/pending.json) are short summaries of Stonemaier Games' answers, drafted with a language model for this site.
 Many of these files name a card or quote its text. The names and the text stay Stonemaier's wherever they stand.
 
   .github/workflows/*.yml
@@ -122,7 +122,7 @@ The star takes the pictures that src/assets/silhouettes.json lists and no other:
 The copies of the source pages of the rulings in scripts/rulings/stonemaier-comments.json and scripts/rulings/stonemaier-faq.json,
 and the quotes from them in scripts/rulings/rulings.json, are (c) Stonemaier Games and the individual commenters.
 scripts/rulings/rulings.json holds the rulings as they were written for this site, each with the quotes it rests on, and is in this list for the quotes.
-scripts/rulings/README.md says where they come from.
+scripts/rulings/README.md says where they come from and how the summaries were written.
 
   scripts/rulings/rulings.json
   scripts/rulings/stonemaier-comments.json
