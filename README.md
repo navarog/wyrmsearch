@@ -490,7 +490,7 @@ Wyrmspan, its card text, card names, icons and artwork belong to Stonemaier Game
 
 The dragon silhouettes in `public/silhouettes/` are not covered by the MIT licence either. "Dragon silhouettes" above says where they come from.
 
-The rulings shown on the cards (`src/assets/rulings.json`) are short summaries of Stonemaier Games' answers, written for this site, with links to the original comments. The copies of those pages in `scripts/rulings/stonemaier-comments.json` and `scripts/rulings/stonemaier-faq.json`, and the quotes from them in `scripts/rulings/rulings.json`, are © Stonemaier Games and the individual commenters and are not covered by the MIT licence. `scripts/rulings/README.md` says where they come from.
+The rulings shown on the cards (`src/assets/rulings.json`) are short summaries of Stonemaier Games' answers, drafted with a language model for this site, with links to the original comments. The copies of those pages in `scripts/rulings/stonemaier-comments.json` and `scripts/rulings/stonemaier-faq.json`, and the quotes from them in `scripts/rulings/rulings.json`, are © Stonemaier Games and the individual commenters and are not covered by the MIT licence. `scripts/rulings/README.md` says where they come from.
 
 The font files in `src/assets/fonts/` are third-party fonts under the SIL Open Font License 1.1, not the MIT licence. "Fonts" above names them.
 
