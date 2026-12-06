@@ -18,34 +18,41 @@
 }
 
 /* On a dragon card the two stand in the place of one ability, which is
-   three lines high at the card's usual letters. At 85% of that size, and
-   reaching a little into the room above and below, the longest pair
-   (Titanic Coatl, three lines each) ends inside the card, and the place
-   stays as high as on every other card. */
+   three lines high at the card's usual letters. At 85% of that size the
+   longest pair (Titanic Coatl, three lines each) fits into that place, so
+   the place stays as high as on every other card. */
 .dragon-card .lower-container.printed-twice {
   font-size: 5.2cqw;
 }
 
+/* The fit must hold at every width a card can have, also in a browser that
+   sets each letter on whole pixels: there the same line of words is wider
+   at some sizes of the letters than at others, by up to 7% of the column.
+   A line more, and the place grows up the card and its first label stands
+   on the card's line. So the words get a wider column than a single
+   ability has: 3cqw of the place's room on the right, 1cqw of the room
+   beside the symbol. And the list reaches a little into the place's room
+   above and below; the line between the two printings takes no room of
+   its own. README, "Printings", has the room this leaves. */
 .dragon-card .printings {
-  gap: 1.2cqw;
-  margin-top: -0.6cqw;
-  margin-bottom: -0.6cqw;
+  gap: 1cqw;
+  margin: -0.6cqw -3cqw -0.9cqw -1cqw;
 }
 
-/* A symbol in the words is higher than its line, by a fifth of the words'
-   size. The room under a label keeps a symbol of the first line off the
-   label's letters, at every width of the card; the label's own line is
-   only as high as its capitals, so the two together take little. */
+/* A symbol in the words is higher than its line. The room under a label
+   keeps a symbol of the first line off the label's letters; the label's
+   own line is only as high as its capitals, so the two together take
+   little. */
 .dragon-card .printing-box {
   font-size: 4.2cqw;
   line-height: 0.8em;
-  margin-bottom: 2cqw;
+  margin-bottom: 2.3cqw;
   color: #46342f;
 }
 
 .dragon-card .printing + .printing {
   border-top: 1px dotted #444;
-  padding-top: 1cqw;
+  padding-top: calc(1cqw - 1px);
 }
 
 /* On a cave card the words are white on the picture's dark foot. Two

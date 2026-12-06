@@ -1,8 +1,9 @@
 // A card that was printed twice with other words shows both printings, one
 // under the other, each under the name of its box (src/printings/, README
 // "Printings"). Runs at 1280x800 and 390x844, and one test goes through
-// other window widths. Every card with two printings in cards.json is looked
-// at, so a new one is tested the day it is added.
+// every window width from 320 to 1500 px, which is every width the grid
+// gives a card. Every card with two printings in cards.json is looked at,
+// so a new one is tested the day it is added.
 import { readFileSync } from "node:fs";
 import { test, expect, expectHealthyPage, openFilters, pageAtRest } from "./fixtures.mjs";
 
@@ -48,12 +49,14 @@ const shown = (card) =>
   );
 
 /**
- * Where a card's printings stand, in px of the page: the card, the place
- * its ability has, each printing, each label, each line of words and each
- * symbol, and the size of the letters.
+ * Where the printings of each card given stand, in px of the page: the
+ * card, the place its ability has, each printing, each label, each line of
+ * words and each symbol, the size of the letters, the room the printings
+ * leave in their place, and the place once more with the words' column a
+ * little narrower (`narrower`, a part of its width).
  */
-const placed = (card) =>
-  card.evaluate((element) => {
+const placedAll = (elements, narrower = 0) =>
+  elements.map((element) => {
     const box = (node) => {
       const { top, bottom, left, right } = node.getBoundingClientRect();
       return { top, bottom, left, right };
@@ -76,13 +79,29 @@ const placed = (card) =>
       // The browser lays a line out with the font's ascent in whole pixels.
       return { left, right, foot: top + Math.round(pen.measureText(label.textContent).fontBoundingBoxAscent) };
     };
-    return {
+    const place = element.querySelector(".lower-container, .container");
+    const list = element.querySelector(".printings");
+    const blocks = [...element.querySelectorAll(".printing")];
+    // The room the printings leave: the height of their place without its
+    // own padding, less what they take of it. A place that is too low for
+    // them grows with them, and then this is nothing.
+    const padding = getComputedStyle(place);
+    const margin = getComputedStyle(list);
+    const height = (styles, ...sides) => sides.reduce((sum, side) => sum + parseFloat(styles[side]), 0);
+    const room =
+      place.getBoundingClientRect().height -
+      height(padding, "paddingTop", "paddingBottom") -
+      (blocks[blocks.length - 1].getBoundingClientRect().bottom - blocks[0].getBoundingClientRect().top) -
+      height(margin, "marginTop", "marginBottom");
+    const found = {
+      name: (element.querySelector(".upper-container")?.textContent || `cave ${number.textContent}`).trim(),
       card: box(element),
-      place: box(element.querySelector(".lower-container, .container")),
+      place: box(place),
       number: box(number),
       symbol: box(element.querySelector(".ability-icon")),
-      list: box(element.querySelector(".printings")),
-      printings: [...element.querySelectorAll(".printing")].map((printing) => {
+      list: box(list),
+      room,
+      printings: blocks.map((printing) => {
         const label = printing.querySelector("dt");
         const words = printing.querySelector("dd");
         return {
@@ -99,7 +118,16 @@ const placed = (card) =>
         };
       }),
     };
+    if (narrower) {
+      const all = blocks.map((printing) => printing.querySelector("dd"));
+      const widths = all.map((words) => words.getBoundingClientRect().width);
+      all.forEach((words, index) => (words.style.width = `${widths[index] * (1 - narrower)}px`));
+      found.narrowed = { card: box(element), place: box(place) };
+      all.forEach((words) => (words.style.width = ""));
+    }
+    return found;
   });
+const placed = async (card) => (await card.evaluateAll(placedAll))[0];
 
 const HALF = 0.5; // px: where two boxes meet, a browser may round each its own way
 const inside = (inner, outer) =>
@@ -111,59 +139,85 @@ const plain = cards
   .filter((card) => card.type === "Dragon" && !card.printings && !["Hatchling", "Fledgling"].includes(card.size) && card.ignoreCost !== "x")
   .sort((a, b) => a.ability.length - b.ability.length || a.number - b.number)[0];
 
-/** Where the ability's place begins and ends on that card, as parts of the card's height. */
+/**
+ * Where the ability's place begins and ends on a card, as parts of the
+ * card's height, and the size of the ability's letters.
+ */
+const placeOn = (element) => {
+  const card = element.getBoundingClientRect();
+  const place = element.querySelector(".lower-container");
+  const { top, bottom } = place.getBoundingClientRect();
+  return {
+    top: (top - card.top) / card.height,
+    bottom: (bottom - card.top) / card.height,
+    lettersPx: parseFloat(getComputedStyle(place).fontSize),
+    window: window.innerWidth,
+  };
+};
+
+/** The same of that plain dragon, on a visit of its own. */
 async function usualPlace(page) {
   await page.goto(find(plain.name));
   await expect(slots(page)).toHaveCount(1);
   await pageAtRest(page);
-  return dragon(page, plain).evaluate((element) => {
-    const card = element.getBoundingClientRect();
-    const place = element.querySelector(".lower-container").getBoundingClientRect();
-    return { top: (place.top - card.top) / card.height, bottom: (place.bottom - card.top) / card.height };
-  });
+  return dragon(page, plain).evaluate(placeOn);
 }
 
+// How near two parts of a card's height count as the same: a seventh of a pixel on a card of 150 px.
+const SAME_PLACE = 0.0005;
+
 /**
- * Fails when a part of a card's printings is cut off, or lies on another
- * part. `usual` is the place of a dragon's ability (usualPlace); a cave has
- * none.
+ * What is wrong with where a card's printings stand: a part that is cut
+ * off or lies on another part. `usual` is the place of a plain dragon's
+ * ability at the same width (placeOn); a cave has none. A list, so that the
+ * test of every width asks the reporter once and not for every card.
  */
-function expectNothingCutOff(place, name, usual) {
-  expect(place.printings, `${name}: both printings`).toHaveLength(2);
+function problemsOf(place, name, usual) {
+  const problems = [];
+  const hold = (right, what) => {
+    if (!right) problems.push(`${name}: ${what}`);
+  };
+  hold(place.printings.length === 2, `both printings (${place.printings.length})`);
+  if (place.printings.length !== 2) return problems;
   const [first, second] = place.printings;
   for (const printing of place.printings) {
-    expect(inside(printing.box, place.card), `${name}: a printing ends outside the card`).toBe(true);
-    expect(inside(printing.label, place.card), `${name}: a label ends outside the card`).toBe(true);
-    expect(printing.labelLines, `${name}: a label is one line`).toBe(1);
-    expect(printing.tooWide, `${name}: words are wider than their place`).toBe(false);
-    for (const line of printing.lines) expect(inside(line, place.card), `${name}: a line of words ends outside the card`).toBe(true);
+    hold(inside(printing.box, place.card), "a printing ends outside the card");
+    hold(inside(printing.label, place.card), "a label ends outside the card");
+    hold(printing.labelLines === 1, `a label is one line (${printing.labelLines})`);
+    hold(!printing.tooWide, "words are wider than their place");
+    hold(printing.lines.every((line) => inside(line, place.card)), "a line of words ends outside the card");
     for (const picture of printing.pictures) {
-      expect(inside(picture, place.card), `${name}: a symbol ends outside the card`).toBe(true);
+      hold(inside(picture, place.card), "a symbol ends outside the card");
       // A symbol is higher than its line of words: one under the label must not reach the label's letters.
       if (picture.left < printing.letters.right && picture.right > printing.letters.left)
-        expect(picture.top, `${name}: a symbol reaches the letters of its label`).toBeGreaterThanOrEqual(printing.letters.foot);
+        hold(picture.top >= printing.letters.foot, `a symbol reaches the letters of its label (by ${(printing.letters.foot - picture.top).toFixed(2)} px)`);
     }
   }
   // One under the other, and the two do not meet.
-  expect(first.box.bottom, `${name}: the first printing ends where the second begins`).toBeLessThanOrEqual(second.box.top + HALF);
-  for (const line of first.lines) expect(line.bottom, `${name}: a line of the first printing lies on the second`).toBeLessThanOrEqual(second.label.top + HALF);
-  for (const picture of first.pictures) expect(picture.bottom, `${name}: a symbol of the first printing lies on the second`).toBeLessThanOrEqual(second.label.top + HALF);
+  hold(first.box.bottom <= second.box.top + HALF, "the first printing ends where the second begins");
+  hold(first.lines.every((line) => line.bottom <= second.label.top + HALF), "a line of the first printing lies on the second");
+  hold(first.pictures.every((picture) => picture.bottom <= second.label.top + HALF), "a symbol of the first printing lies on the second");
   // Beside the ability's symbol, not on it.
-  expect(place.list.left, `${name}: the printings stand beside the symbol`).toBeGreaterThanOrEqual(place.symbol.right - HALF);
-  expect(inside(place.symbol, place.card), `${name}: the symbol ends outside the card`).toBe(true);
+  hold(place.list.left >= place.symbol.right - HALF, "the printings stand beside the symbol");
+  hold(inside(place.symbol, place.card), "the symbol ends outside the card");
   if (usual) {
     // Inside the ability's place, which is where it is on every other
     // dragon card: under the dragon's picture, the personality's band and
     // the card number. The two printings fit into it, so the rest of the
     // card is drawn as it was.
-    expect(inside(place.list, place.place), `${name}: the printings leave the ability's place`).toBe(true);
+    hold(inside(place.list, place.place), "the printings leave the ability's place");
     const height = place.card.bottom - place.card.top;
-    expect((place.place.top - place.card.top) / height, `${name}: where the ability's place begins`).toBeCloseTo(usual.top, 3);
-    expect((place.place.bottom - place.card.top) / height, `${name}: where the ability's place ends`).toBeCloseTo(usual.bottom, 3);
+    const begins = (place.place.top - place.card.top) / height;
+    const ends = (place.place.bottom - place.card.top) / height;
+    hold(Math.abs(begins - usual.top) < SAME_PLACE, `the ability's place begins at ${begins.toFixed(4)} of the card's height, a plain dragon's at ${usual.top.toFixed(4)}`);
+    hold(Math.abs(ends - usual.bottom) < SAME_PLACE, `the ability's place ends at ${ends.toFixed(4)} of the card's height, a plain dragon's at ${usual.bottom.toFixed(4)}`);
+    // And not by a hair: a pixel of the place is left over.
+    hold(place.room >= 1, `the two printings leave ${place.room.toFixed(2)} px of the ability's place, less than 1`);
   } else {
     // Under the cave's number.
-    expect(place.list.top, `${name}: the printings reach the cave's number`).toBeGreaterThanOrEqual(place.number.bottom - HALF);
+    hold(place.list.top >= place.number.bottom - HALF, "the printings reach the cave's number");
   }
+  return problems;
 }
 
 test("each dragon that was printed twice shows both printings, each under the name of its box", async ({ page }) => {
@@ -232,8 +286,9 @@ test("nothing of the two printings is cut off, and neither lies on the other or 
     await expect(slots(page)).toHaveCount(1);
     await pageAtRest(page);
     const place = await placed(dragon(page, card));
-    expectNothingCutOff(place, card.name, usual);
-    // Letters a card can still be read by: no smaller than these.
+    expect(problemsOf(place, card.name, usual)).toEqual([]);
+    // Letters a card can still be read by, at these two window sizes. They
+    // follow the card's width; the test of every width holds the least.
     for (const printing of place.printings) {
       expect(printing.wordsPx, `${card.name}: the size of the words`).toBeGreaterThanOrEqual(9);
       expect(printing.labelPx, `${card.name}: the size of a label`).toBeGreaterThanOrEqual(7.5);
@@ -246,7 +301,7 @@ test("nothing of the two printings is cut off, and neither lies on the other or 
   await pageAtRest(page);
   for (const card of caves) {
     const place = await placed(cave(page, card));
-    expectNothingCutOff(place, `cave ${card.number}`);
+    expect(problemsOf(place, `cave ${card.number}`)).toEqual([]);
     for (const printing of place.printings) {
       expect(printing.wordsPx, `cave ${card.number}: the size of the words`).toBeGreaterThanOrEqual(10);
       expect(printing.labelPx, `cave ${card.number}: the size of a label`).toBeGreaterThanOrEqual(8);
@@ -255,23 +310,80 @@ test("nothing of the two printings is cut off, and neither lies on the other or 
   expectHealthyPage(page);
 });
 
-test("the two printings fit their card at other window widths too", async ({ page }, testInfo) => {
+// A card is as wide as the grid makes it: 150 to 309 px, and the same widths
+// come round again with every column the window gains. The letters follow
+// the card's width, and this browser sets each letter on whole pixels, so a
+// line of words that fits at one width can be too long a pixel further on.
+// Hence every window width, on one page that is made wider step by step.
+const WIDTHS = { from: 320, to: 1500 };
+// The words' column may be this much narrower and the printings still fit:
+// room for a browser that sets the letters a little wider.
+const NARROWER = 0.03;
+// The smallest letters, on the narrowest card: the words are 85% of a plain
+// dragon's ability there as everywhere, and no smaller than this in px.
+const LEAST = { dragon: { words: 7.5, label: 6, ofUsual: 0.85 }, cave: { words: 9, label: 6.5 } };
+// A text that finds every dragon with two printings and plain dragons beside them.
+const DRAGONS = "on your player mat";
+
+test("the two printings fit their card at every window width, with room to spare", async ({ page }, testInfo) => {
   test.skip(!!testInfo.project.use.hasTouch, "the widths are gone through once");
-  test.slow();
-  for (const width of [320, 360, 414, 600, 850, 1000, 1600, 1920]) {
+  test.setTimeout(10 * 60_000);
+  const twicePrinted = (kind) => page.locator(kind).filter({ has: page.locator(".printings") });
+
+  await page.goto(`${find(DRAGONS)}&kind=dragon`);
+  await expect(twicePrinted(".dragon-card")).toHaveCount(dragons.length);
+  // A plain dragon of this page, to hold the ability's place against.
+  const names = await page.locator(".dragon-card .upper-container").allTextContents();
+  const beside = cards
+    .filter((card) => card.type === "Dragon" && !card.printings && !["Hatchling", "Fledgling"].includes(card.size) && card.ignoreCost !== "x")
+    .filter((card) => names.includes(card.name.toUpperCase()))
+    .sort((a, b) => a.ability.length - b.ability.length || a.number - b.number)[0];
+  expect(beside, "a plain dragon on the page").toBeTruthy();
+  await pageAtRest(page);
+  const seen = new Set();
+  const problems = [];
+  const hold = (right, what) => {
+    if (!right) problems.push(what);
+  };
+  for (let width = WIDTHS.from; width <= WIDTHS.to && problems.length < 20; width++) {
     await page.setViewportSize({ width, height: 800 });
-    const usual = await usualPlace(page);
-    for (const card of dragons) {
-      await page.goto(find(card.name));
-      await expect(slots(page)).toHaveCount(1);
-      await pageAtRest(page);
-      expectNothingCutOff(await placed(dragon(page, card)), `${card.name} at ${width} px`, usual);
+    const usual = await dragon(page, beside).evaluate(placeOn);
+    hold(usual.window === width, `the window is ${usual.window} px wide, not ${width}`);
+    for (const place of await twicePrinted(".dragon-card").evaluateAll(placedAll, NARROWER)) {
+      const name = `${place.name} at ${width} px (card ${(place.card.right - place.card.left).toFixed(1)} px)`;
+      seen.add(place.name);
+      problems.push(...problemsOf(place, name, usual));
+      // With a narrower column for the words the place is still where it was.
+      const begins = (place.narrowed.place.top - place.narrowed.card.top) / (place.narrowed.card.bottom - place.narrowed.card.top);
+      hold(Math.abs(begins - usual.top) < SAME_PLACE, `${name}: with the words' column ${NARROWER * 100}% narrower the ability's place begins at ${begins.toFixed(4)} of the card's height, a plain dragon's at ${usual.top.toFixed(4)}`);
+      for (const printing of place.printings) {
+        hold(printing.wordsPx / usual.lettersPx >= LEAST.dragon.ofUsual - 0.005, `${name}: the words are ${(printing.wordsPx / usual.lettersPx).toFixed(3)} of a plain dragon's letters`);
+        hold(printing.wordsPx >= LEAST.dragon.words, `${name}: the words are ${printing.wordsPx.toFixed(2)} px`);
+        hold(printing.labelPx >= LEAST.dragon.label, `${name}: a label is ${printing.labelPx.toFixed(2)} px`);
+      }
     }
-    await page.goto(find(CAVES));
-    await expect(slots(page)).toHaveCount(caves.length);
-    await pageAtRest(page);
-    for (const card of caves) expectNothingCutOff(await placed(cave(page, card)), `cave ${card.number} at ${width} px`);
   }
+  expect(problems).toEqual([]);
+  expect([...seen].sort()).toEqual(dragons.map((card) => card.name.toUpperCase()).sort());
+  await pageAtRest(page);
+
+  await page.setViewportSize({ width: WIDTHS.from, height: 800 });
+  await page.goto(find(CAVES));
+  await expect(twicePrinted(".cave-card")).toHaveCount(caves.length);
+  await pageAtRest(page);
+  for (let width = WIDTHS.from; width <= WIDTHS.to && problems.length < 20; width++) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const place of await twicePrinted(".cave-card").evaluateAll(placedAll)) {
+      const name = `${place.name} at ${width} px (card ${(place.card.right - place.card.left).toFixed(1)} px)`;
+      problems.push(...problemsOf(place, name));
+      for (const printing of place.printings) {
+        hold(printing.wordsPx >= LEAST.cave.words, `${name}: the words are ${printing.wordsPx.toFixed(2)} px`);
+        hold(printing.labelPx >= LEAST.cave.label, `${name}: a label is ${printing.labelPx.toFixed(2)} px`);
+      }
+    }
+  }
+  expect(problems).toEqual([]);
+  await pageAtRest(page);
   expectHealthyPage(page);
 });
 

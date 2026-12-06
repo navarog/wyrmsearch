@@ -92,9 +92,22 @@ words in its row of `cards.xlsx`, run the script, and add the card to the list i
 
 `src/printings/` holds the rules (`printings.mjs`, pure functions) and the list the card draws
 (`Printings.jsx`). On a dragon card the two printings stand in the place of the one ability, in
-letters at 85% of the usual size, so that the longest pair ends inside the card and the rest of the
-card is drawn as it was. On a cave card the dark foot of the picture is drawn higher, so that the
-white words stay on a dark ground.
+letters at 85% of the usual size, so that the longest pair (Titanic Coatl, three lines each) fits
+into that place and the rest of the card is drawn as it was. The letters follow the card's width,
+like everything on a card: on the narrowest card the grid gives (150 px) the words are 7.7 px and
+the labels 6.2 px; in a window of 390 px, 9.3 px and 7.5 px.
+
+The fit has room to spare at every width a card can have. A printing that took a line more would
+make the ability's place grow up the card and put its first label on the card's line. So the words
+have a wider column than a single ability has (`Printings.css`). Measured at every window width
+from 320 to 1500 px, which is every width the grid gives a card: the two printings of Titanic Coatl
+leave 1.3 px or more of the place's height, and they keep their lines while the column is 3.5%
+narrower in a browser that sets each letter on whole pixels (the browser of the tests), and 10%
+narrower in one that sets letters on parts of a pixel. The browser test holds a pixel and 3%. Two
+printings that need more than six lines between them do not fit a dragon card at this size.
+
+On a cave card the dark foot of the picture is drawn higher, so that the white words stay on a dark
+ground. A cave has room for a line more.
 
 ## Available Scripts
 
@@ -265,9 +278,17 @@ under the name of its box and with its own words and symbols; nothing is cut
 off; neither printing lies on the other, on the ability's symbol or on
 another part of the card; the ability's place of a dragon is where it is on
 a dragon with one printing; and the white words of a cave stand on the dark
-foot of its picture. It goes through other window widths once more, searches
-by words that only one of the two printings has, and tries the expansion
-filter both ways. A card with one printing must be drawn as before.
+foot of its picture. It searches by words that only one of the two printings
+has, and tries the expansion filter both ways. A card with one printing must
+be drawn as before.
+
+One test of that file makes one page wider pixel by pixel, from 320 to 1500
+px, and looks at every card with two printings at each width: nothing is cut
+off; a dragon's ability has the place a plain dragon's has, with a pixel of
+it left over, and has it still with the words' column 3% narrower; no symbol
+reaches the letters of its label; the letters are no smaller than on the
+narrowest card. It runs at the desktop size only and takes about three
+minutes.
 
 `e2e/readable-text.spec.mjs` checks that the search panel's own text can be
 read: the field's label and hint while the field is in use, and every label
