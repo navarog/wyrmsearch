@@ -7,7 +7,8 @@ import { entries, searchText, tiles } from "../tiles/tiles";
 import { layOver, sortingLocale } from "../i18n/i18n.mjs";
 import { nameSuggester } from "../suggest/suggest.mjs";
 import { textSearch } from "./textSearch.mjs";
-import { printingsInLanguage } from "../printings/printings.mjs";
+import { printingsInLanguage, searchWords } from "../printings/printings.mjs";
+import { withNote } from "../i18n/provenance.mjs";
 
 const byId = (list) => Object.fromEntries(list.map((entry) => [entry.id, entry]));
 
@@ -33,6 +34,33 @@ function inLanguage(entry, over) {
   return { ...translated, ability: searchText(translated) };
 }
 
+// What a card's note about its translation calls each of those texts
+// (src/i18n/provenance.mjs), by the key a language's file has it under.
+// The rows of a guild are its abilities, one text for the note. A card
+// that was printed twice has one ability in two wordings: `printings`
+// holds the same text.
+const CARD_TEXTS = { name: "name", ability: "ability" };
+const TILE_TEXTS = { name: "name", rows: "ability", note: "text" };
+const SAME_TEXT = { ability: ["printings"] };
+// A text as one string, for the form that suggests a better one.
+const textOf = (entry, key) => {
+  if (key === "rows") return (entry.rows || []).map((row) => row.text).join("\n");
+  return key === "ability" ? searchWords(entry) : entry[key];
+};
+// What an entry is called in English, for the same form: a cave has no name.
+const titleOf = (entry) => entry.name || `Cave card ${entry.number}`;
+
+// The entry in a language, with what the language says of where its texts
+// came from kept for the note.
+const withItsNote = (entry, over) =>
+  withNote(entry, inLanguage(entry, over), over, {
+    kinds: tileIds.has(entry.id) ? TILE_TEXTS : CARD_TEXTS,
+    also: SAME_TEXT,
+    text: textOf,
+    title: titleOf(entry),
+    lay: (rest) => inLanguage(entry, rest),
+  });
+
 const made = new WeakMap();
 
 /** The catalogue for a language's file; the English one when there is none. */
@@ -40,7 +68,7 @@ export function catalogueIn(file) {
   if (!file) return english;
   if (!made.has(file)) {
     const cards = file.cards || {};
-    const allCards = entries.map((entry) => inLanguage(entry, cards[entry.id]));
+    const allCards = entries.map((entry) => withItsNote(entry, cards[entry.id]));
     made.set(file, {
       allCards,
       allCardsById: byId(allCards),
