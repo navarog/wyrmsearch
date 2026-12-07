@@ -148,6 +148,15 @@ async function expectPanelInWindow(page, where) {
   return box;
 }
 
+/** Holds that the open panel hangs from its button, 6px under it or over
+ * it, where it is no sheet. */
+async function expectPanelAtButton(page, where) {
+  if (await page.locator(".language-scrim").isVisible()) return;
+  const [mark, box] = [await button(page).boundingBox(), await panel(page).boundingBox()];
+  const gap = box.y >= mark.y ? box.y - (mark.y + mark.height) : mark.y - (box.y + box.height);
+  expect(Math.abs(gap - 6), `the gap between the panel and its button ${where}`).toBeLessThanOrEqual(1);
+}
+
 // ---------------------------------------------------------------------------
 // As the site ships: English only.
 
@@ -427,6 +436,7 @@ test("where the row wraps the picker still stands at its far end, and the panel 
     await press(page, button(page), testInfo);
     await expect(panel(page)).toBeVisible();
     await expectPanelInWindow(page, where);
+    await expectPanelAtButton(page, where);
     // The search field is what lies at its own middle.
     await middle(page, finder(page));
     await page.keyboard.press("Escape");
@@ -449,8 +459,12 @@ test("the panel opens inside the window wherever its button stands, also in a pa
     if (code === "en") await expect(page.locator("html")).not.toHaveAttribute("dir");
     else await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
     // A row laid out otherwise: the button at its start, where a panel that
-    // hangs from the button's far edge has the window's edge in its way.
-    await page.addStyleTag({ content: ".page-bar .language-picker { order: -1; margin-inline: 0 auto; }" });
+    // hangs from the button's far edge has the window's edge in its way, and
+    // the picker's box as high as a row that is higher than the button, so
+    // that the panel hangs lower than the button ends.
+    await page.addStyleTag({
+      content: ".page-bar { align-items: stretch; min-height: 72px; } .page-bar .language-picker { order: -1; margin-inline: 0 auto; align-self: stretch; }",
+    });
     for (const size of [
       { width: 1280, height: 800 },
       { width: 768, height: 1024 },
@@ -469,6 +483,21 @@ test("the panel opens inside the window wherever its button stands, also in a pa
     }
     await pageAtRest(page);
   }
+  expectHealthyPage(page);
+});
+
+test("in a row higher than the button the panel still hangs from the button", async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await siteWithLanguages(page, { more: MORE });
+  await answeredBefore(page);
+  await open(page);
+  // A row that stretches what it holds, as one with two lines of links may.
+  await page.addStyleTag({ content: ".page-bar { align-items: stretch; min-height: 72px; }" });
+  expect((await page.locator(".page-bar").boundingBox()).height).toBeGreaterThanOrEqual(72);
+  await press(page, button(page), testInfo);
+  await expect(panel(page)).toBeVisible();
+  await expectPanelInWindow(page, "in a row 72px high");
+  await expectPanelAtButton(page, "in a row 72px high");
   expectHealthyPage(page);
 });
 
@@ -496,7 +525,8 @@ test("the panel opens above its button where the window has too little room unde
     const box = await expectPanelInWindow(page, `with ${room}px under the button`);
     if (side === "above") expect(box.y + box.height, "the panel's foot against its button").toBeLessThanOrEqual(mark.y);
     else expect(box.y, "the panel's top against its button").toBeGreaterThanOrEqual(mark.y + mark.height);
-    // On either side it leaves its button free and is as wide as ever.
+    // On either side it hangs from its button, leaves it free and is as wide as ever.
+    await expectPanelAtButton(page, `with ${room}px under the button`);
     expect(box.width).toBe(560);
     await middle(page, button(page));
     await page.keyboard.press("Escape");
@@ -875,6 +905,7 @@ for (const size of [
     await press(page, button(page), testInfo);
     await expect(panel(page)).toBeVisible();
     await expectPanelInWindow(page, `at ${size.width}x${size.height}`);
+    await expectPanelAtButton(page, `at ${size.width}x${size.height}`);
     await press(page, row(page, UNREAD, "all"), testInfo);
     await expect(panel(page)).toHaveCount(0);
     await expectLanguage(page, UNREAD);

@@ -6,9 +6,12 @@
 
 /* ---- The button, at the far end of the row under the search panel */
 
+/* No higher than its button, in a row of any height: the panel hangs from
+   this box. */
 .language-picker {
   position: relative;
   flex: 0 0 auto;
+  align-self: center;
   margin-inline-start: auto;
 }
 

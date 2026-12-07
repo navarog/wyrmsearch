@@ -81,9 +81,11 @@ export default function LanguagePicker({ language, onPick }) {
     const fit = () => {
       const box = panel.current;
       if (!box) return;
-      const mark = button.current.getBoundingClientRect();
-      const below = window.innerHeight - mark.bottom - GAP - EDGE;
-      const above = mark.top - GAP - EDGE;
+      // The box the panel hangs from: the picker's own, which a row may
+      // have made higher than the button.
+      const from = (box.offsetParent || button.current).getBoundingClientRect();
+      const below = window.innerHeight - from.bottom - GAP - EDGE;
+      const above = from.top - GAP - EDGE;
       const up = below < LEAST && above > below;
       box.dataset.side = up ? "above" : "below";
       box.style.setProperty("--language-room", `${Math.floor(up ? above : below)}px`);
