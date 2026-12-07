@@ -55,7 +55,7 @@ const SHARED = {
   "src/i18n/correction.mjs": "81180eba37372dab2b2267cd68b922d1b680a83189b3a0ebe7facf7f0859022f",
   "src/i18n/Correction.jsx": "76156a44de5f5045da381fed32dc444c25bf32edc79384b01732d0689b2f6164",
   "src/i18n/TranslationNote.jsx": "fd7f41daecf4199e47d39a44b9cea352b8805aa4710cfbab6d2d061b5cf266f7",
-  "src/i18n/TranslationNote.css": "a945d920d49e47c41b1f44aeedd2d686aafc5d5b19ad2609310411ac4edce145",
+  "src/i18n/TranslationNote.css": "ed2d466662dbb20f6c8ff6f3e6458b74227840b1215e436c1f8221e9e9929b13",
   "e2e/translation-note.spec.mjs": "f4674d20d78ef6b1517e87118c8d88d0cbc4d94397cd1697d8fc0476138dfa02",
   "test/translation-note.test.mjs": "3457c2d5b06f00e2874fa57cbfc8818ca41e6e1d4ec5ffa0fb1a3525fd25d8fe",
   ".github/ISSUE_TEMPLATE/translation.yml": "31073dd8d366ff1cbb406ba3ef3c4d7bf9241003c1ffc0ede95e34057c8623d1",

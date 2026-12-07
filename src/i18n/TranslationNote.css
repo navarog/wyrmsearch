@@ -63,8 +63,9 @@
   margin: 0;
 }
 
-/* The box: a white sheet over the page, beside its card. Never wider or
-   higher than the window: on a very low one it scrolls. */
+/* The box: a white sheet over the page, beside its card, in the page's
+   own font (it stands in the card's place, not in the card). Never wider
+   or higher than the window: on a very low one it scrolls. */
 .translation-note {
   z-index: 25;
   box-sizing: border-box;
@@ -78,7 +79,6 @@
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 5px 5px -3px rgba(0, 0, 0, 0.2), 0 8px 10px 1px rgba(0, 0, 0, 0.14),
     0 3px 14px 2px rgba(0, 0, 0, 0.12);
   color: #2b2b2b;
-  font-family: "Barlow Condensed", sans-serif;
   font-size: 16px;
   font-style: normal;
   font-weight: 400;
