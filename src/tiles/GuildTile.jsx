@@ -4,6 +4,7 @@ import ExpansionIndicator from "../card/ExpansionIndicator";
 import VP from "../assets/icons/VP.svg";
 import { sourceLabel } from "./tiles";
 import { useT } from "../i18n/language";
+import { lookupFor, textMarks } from "../i18n/provenance.mjs";
 
 const Spaces = ({ count, wide = false }) => (
   <div className="tile-spaces">
@@ -29,13 +30,16 @@ const GuildTile = ({ data, t }) => {
     <div className={`guild-tile guild-${guild}`}>
       <div className="tile-header">
         <span className="tile-players">{t("{players} player", { players: data.players })}</span>
-        <h2 className="tile-name">{data.name}</h2>
+        {/* The name, the rows and the note carry what the tile's note about
+            its translation needs of them (src/i18n/provenance.mjs):
+            nothing, on a tile that has no note. */}
+        <h2 className="tile-name" {...textMarks(data, "name")}>{data.name}</h2>
       </div>
-      <div className="tile-rows">
+      <div className="tile-rows" {...textMarks(data, "rows")}>
         {data.rows.map((row, i) => (
           <div className="tile-row" key={i}>
             <Spaces count={row.spaces} />
-            <div className="tile-text">{renderText(row.text, t)}</div>
+            <div className="tile-text">{renderText(row.text, lookupFor(data, "rows", t))}</div>
           </div>
         ))}
       </div>
@@ -59,7 +63,7 @@ const GuildTile = ({ data, t }) => {
             </span>
           </div>
         </div>
-        {data.note && <div className="tile-note">{renderText(data.note, t)}</div>}
+        {data.note && <div className="tile-note" {...textMarks(data, "note")}>{renderText(data.note, lookupFor(data, "note", t))}</div>}
       </div>
       <div className="tile-source">{sourceLabel(data.source, t)}</div>
       <ExpansionIndicator expansion={data.expansion} variant="dragon" />

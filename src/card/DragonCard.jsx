@@ -8,6 +8,7 @@ import { silhouetteMissing, silhouettePlace, silhouetteUrl, useSilhouette } from
 import { printingsOf } from "../printings/printings.mjs";
 import { Printings } from "../printings/Printings";
 import { plainPattern } from "../i18n/i18n.mjs";
+import { lookupFor, textMarks } from "../i18n/provenance.mjs";
 import shyBackground from "../assets/card-backgrounds/dragon-card-background-shy.png";
 import playfulBackground from "../assets/card-backgrounds/dragon-card-background-playful.png";
 import helpfulBackground from "../assets/card-backgrounds/dragon-card-background-helpful.png";
@@ -212,7 +213,10 @@ const DragonCard = ({ data, t }) => {
           />
         </div>
       )}
-      <div className="upper-container">{t.upper(data.name)}</div>
+      {/* The name and the ability carry what the card's note about its
+          translation needs of them (src/i18n/provenance.mjs): nothing,
+          on a card that has no note. */}
+      <div className="upper-container" {...textMarks(data, "name")}>{lookupFor(data, "name", t).upper(data.name)}</div>
       <div className="middle-container">
         <div className="left-column">
           <div className="cost">{costToIcons(data, t)}</div>
@@ -259,8 +263,8 @@ const DragonCard = ({ data, t }) => {
         </div>
       </div>
       <div className={["lower-container", data.size === "Fledgling" && "fledgling", printings && "printed-twice"].filter(Boolean).join(" ")}>
-        <div className="ability">
-          {printings ? renderPrintings(data, printings, t) : renderAbility(data, data.ability, t)}
+        <div className="ability" {...textMarks(data, "ability")}>
+          {printings ? renderPrintings(data, printings, lookupFor(data, "ability", t)) : renderAbility(data, data.ability, lookupFor(data, "ability", t))}
         </div>
       </div>
       <ExpansionIndicator expansion={data.expansion} variant="dragon" />
