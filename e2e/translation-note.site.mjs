@@ -66,6 +66,8 @@ export default {
   // The picture of a note: the first dragons.
   shot: "",
   places,
+  // The cards' own boxes, in the list's order.
+  faces: (page) => page.locator(".card-slot > :first-child"),
   // Where a card's two other marks hang, for the test that no press area meets another.
   otherMarks: ".silhouette-info, .rulings-badge",
   // How many of the first cards of the list have a note: the dragons 1, 2, 3 and 5.

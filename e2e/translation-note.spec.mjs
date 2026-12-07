@@ -158,6 +158,9 @@ const textBoxes = (place, selectors) =>
     return boxes.filter(([left, top, right, bottom]) => right > left && bottom > top);
   }, selectors);
 
+// The room a box takes under its card at most, in the tests' language, whose letters are wide.
+const ROOM = 480;
+
 const sides = (area) => [area.x, area.y, area.x + area.width, area.y + area.height];
 const meet = ([left, top, right, bottom], [l, t, r, b]) => left < r - 0.5 && l < right - 0.5 && top < b - 0.5 && t < bottom - 0.5;
 
@@ -168,8 +171,17 @@ async function insideWindow(page, locator) {
   return left >= 0 && top >= 0 && right <= width + 0.5 && bottom <= height + 0.5;
 }
 
-/** Brings the card's place to where the window has room for a box under it. */
-const roomUnder = (place) => place.evaluate((element) => window.scrollTo(0, element.getBoundingClientRect().top + window.scrollY - 60));
+/**
+ * Brings the card's place to where the window has room for a box under it:
+ * its top near the window's, or further up, out of the window, where the
+ * card is so high that the room under it would not do (a card that fills
+ * most of a phone's window).
+ */
+const roomUnder = (place) =>
+  place.evaluate((element, room) => {
+    const box = element.getBoundingClientRect();
+    window.scrollTo(0, box.top + window.scrollY - Math.min(60, window.innerHeight - room - box.height));
+  }, ROOM);
 
 // ---- A card's note
 
@@ -297,6 +309,36 @@ test("a card that is printed throughout has no ⓘ, and the list has one for eac
   expect(first.reduce((sum, count) => sum + count, 0)).toBe(site.inTheList.notes);
 });
 
+test("a card stands where it stood without a note: the same box, and the first row at the same height", async ({ page }) => {
+  const boxes = async () => {
+    await page.evaluate(() => document.fonts.ready);
+    return site.faces(page).evaluateAll(
+      (faces, among) =>
+        faces.slice(0, among).map((face) => {
+          const box = face.getBoundingClientRect();
+          return { left: box.left, top: box.top + window.scrollY, width: box.width, height: box.height };
+        }),
+      site.inTheList.among
+    );
+  };
+  // The language with every text as the printed edition's: no card has a note.
+  const cards = Object.fromEntries(Object.entries(site.file.cards).map(([id, { m, c, ...texts }]) => [id, texts]));
+  await inTheLanguage(page, site.inTheList.view, { file: { ...site.file, cards } });
+  expect(await page.locator(".translation-note-mark").count()).toBe(0);
+  const plain = await boxes();
+  expect(plain.length).toBe(site.inTheList.among);
+  // The same cards, some with a note.
+  await page.unrouteAll({ behavior: "wait" });
+  await inTheLanguage(page, site.inTheList.view);
+  await expect(page.locator(".translation-note-mark").first()).toBeVisible();
+  const noted = await boxes();
+  for (const [index, box] of noted.entries()) {
+    for (const side of ["left", "width", "height"]) expect(Math.abs(box[side] - plain[index][side]), `card ${index + 1}: ${side} ${box[side]}, without notes ${plain[index][side]}`).toBeLessThan(0.5);
+    // The strip is under a card, so the first row has not moved.
+    if (plain[index].top === plain[0].top) expect(Math.abs(box.top - plain[index].top), `card ${index + 1}: top ${box.top}, without notes ${plain[index].top}`).toBeLessThan(0.5);
+  }
+});
+
 test("one note is open at a time, and Escape or a press elsewhere shuts it", async ({ page }, testInfo) => {
   const [first, second] = site.cards.filter((card) => card.view === site.cards[0].view);
   await inTheLanguage(page, first.view);
@@ -376,11 +418,15 @@ test("the note by keyboard and mouse", async ({ page, context }, testInfo) => {
   await page.keyboard.press("Space");
   await expect(toggle(page)).toHaveText(SHOW);
   expect(await focused(toggle(page))).toBe(true);
-  // 11. The note shuts when the keyboard goes on from it.
+  // 11. The note shuts when the keyboard goes on from it. Where the next
+  // stop is the next card's ⓘ, that card's note opens for a look, and
+  // shuts when the keyboard leaves it.
   await page.keyboard.press("Tab");
-  await expect(box(page)).toHaveCount(0);
+  await expect(sign).toHaveAttribute("aria-expanded", "false");
+  await expect(place.locator(".translation-note")).toHaveCount(0);
   // 12, 13. It opens while the pointer rests on the ⓘ and shuts after the pointer has left the card.
   await page.evaluate(() => document.activeElement.blur());
+  await expect(box(page)).toHaveCount(0);
   const [x, y] = await middle(page, sign);
   await page.mouse.move(x - 60, y - 60);
   await page.mouse.move(x, y, { steps: 4 });
@@ -595,6 +641,11 @@ test.describe("a ruling in the language", () => {
   });
 
   test("a translated ruling's note says that it is a translation and has one button, which opens the form filled with the ruling's id", async ({ page }, testInfo) => {
+    // In the tests' wide letters the box of a ruling with many sources is
+    // higher than the room an 800px window has under the ruling, and then
+    // lies over it (src/note/useNote.js). So the window is made higher:
+    // what is held is where the box goes when there is room.
+    if (!testInfo.project.use.hasTouch) await page.setViewportSize({ width: page.viewportSize().width, height: 1100 });
     await inTheLanguage(page, site.ruling.view);
     await site.ruling.open(page);
     const first = rulingsList(page).first();

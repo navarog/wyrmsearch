@@ -252,6 +252,8 @@ test("the ⓘ is the library's icon, and nothing is drawn for the note", () => {
     assert.match(code, /import InfoOutlinedIcon from "@mui\/icons-material\/InfoOutlined";/, path);
     assert.doesNotMatch(code, /<svg|<path|<canvas|ⓘ[^\n]*["'`]\s*[,)}]/, path);
   }
+  // A card's mark holds that icon and nothing typed.
+  assert.match(read("src/i18n/TranslationNote.jsx"), /className="translation-note-mark"[^>]*>\s*<InfoOutlinedIcon fontSize="inherit" aria-hidden="true" \/>\s*<\/button>/);
   const css = read("src/i18n/TranslationNote.css");
   assert.doesNotMatch(css, /url\(|gradient|clip-path|mask/);
   // What a style sheet writes into the page is empty: an area that takes a press, not a picture.
