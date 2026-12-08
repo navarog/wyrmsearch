@@ -326,6 +326,12 @@ export default {
     "ability"
    ]
   },
+  "17": {
+   "ability": "Schiebe [DragonCard] aus deiner Hand hier unter. Jede [DragonCard], die unter diesem Drachen untergeschoben ist, ist am Spielende [VP-1] wert. Sobald hier 3 [DragonCard] untergeschoben sind, erhalte außerdem [DragonGuild][DragonGuild].",
+   "m": [
+    "ability"
+   ]
+  },
   "18": {
    "ability": "Schiebe [DragonCard] aus deiner Hand hier unter. Jedes Mal, wenn du hier [DragonCard] unterschiebst, erhalte [DragonCard]. Sobald hier 3 [DragonCard] untergeschoben sind, erhalte außerdem [AnyResource][AnyResource].",
    "m": [
@@ -340,6 +346,12 @@ export default {
   },
   "20": {
    "ability": "Lagere hier [Milk] aus deinem Vorrat ein. Jedes Mal, wenn du hier [Milk] einlagerst, lege [Egg]. Sobald 3 [Milk] eingelagert sind, grabe außerdem 1 Feld mit [CaveCard] aus deiner Hand kostenlos aus.",
+   "m": [
+    "ability"
+   ]
+  },
+  "21": {
+   "ability": "Schiebe [DragonCard] aus deinem Vorrat hier unter. Jedes Mal, wenn du hier [DragonCard] unterschiebst, erhalte [Meat]. Sobald hier 3 [DragonCard] untergeschoben sind, erhalte außerdem [DragonCard][DragonCard].",
    "m": [
     "ability"
    ]
@@ -400,6 +412,12 @@ export default {
   },
   "31": {
    "ability": "Lagere hier [Milk] aus deinem Vorrat ein. Jedes Mal, wenn du hier [Milk] einlagerst, erhalte [Meat]. Sobald 3 [Milk] eingelagert sind, grabe außerdem 1 Feld mit [CaveCard] aus deiner Hand kostenlos aus.",
+   "m": [
+    "ability"
+   ]
+  },
+  "32": {
+   "ability": "Schiebe [DragonCard] aus deiner Hand hier unter. Jedes Mal, wenn du hier [DragonCard] unterschiebst, lege [Egg]. Sobald hier 3 [DragonCard] untergeschoben sind, erhalte außerdem [Crystal][Meat].",
    "m": [
     "ability"
    ]
@@ -1604,6 +1622,12 @@ export default {
   },
   "301": {
    "ability": "Lagere hier [Milk] aus deinem Vorrat ein. Jedes Mal, wenn du hier [Milk] einlagerst, trainiere einen beliebigen *Jungdrachen* 1x kostenlos. Sobald 3 [Milk] eingelagert sind, erhalte außerdem [Coin].",
+   "m": [
+    "ability"
+   ]
+  },
+  "302": {
+   "ability": "Schiebe [DragonCard] aus deiner Hand hier unter. Jedes Mal, wenn du hier [DragonCard] unterschiebst, trainiere einen beliebigen *Jungdrachen* 1x kostenlos. Sobald hier 3 [DragonCard] untergeschoben sind, erhalte außerdem [Coin].",
    "m": [
     "ability"
    ]

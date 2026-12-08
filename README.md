@@ -543,7 +543,7 @@ The site is in English and can be shown in six more languages:
 
 | Language | In English | Code | State | Card texts left in English |
 | --- | --- | --- | --- | --- |
-| Deutsch | German | `de` | shipped | 4 of 359 |
+| Deutsch | German | `de` | shipped | 0 of 359 |
 | español | Spanish | `es` | shipped | 0 of 359 |
 | italiano | Italian | `it` | shipped | 0 of 359 |
 | Nederlands | Dutch | `nl` | shipped | 0 of 359 |
