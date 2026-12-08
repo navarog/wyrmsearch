@@ -33,7 +33,7 @@ setPageAddress(() => addressWithoutView(window.location));
 countVisit("wyrmsearch", "list");
 
 // A visitor's choice of a language is kept under this site's name
-// (src/i18n/visitor.js). Nothing is, while the site ships English only.
+// (src/i18n/visitor.js), once the question about analytics has an answer.
 keepLanguageFor("wyrmsearch");
 
 // A search of the entries in one language (`catalogue`) for a view.
