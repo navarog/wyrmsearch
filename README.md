@@ -690,7 +690,7 @@ from the texts shown, so a search finds what is on screen. Names are sorted by t
 
 **Where English was read as a pattern**, the pattern is now the language's:
 
-- The four personalities are highlighted in a card's text by the language's own words for them (`AGGRESSIVE`, `PLAYFUL`, `HELPFUL` and `SHY` are texts of the lookup), each in the colour of its personality (`src/card/Card.jsx`).
+- The four personalities are highlighted in a card's text by the language's own words for them (`AGGRESSIVE`, `PLAYFUL`, `HELPFUL` and `SHY` are texts of the lookup), each in the colour of its personality (`src/card/Card.jsx`). A word that begins with one of them and goes on with more letters, as where a language puts an ending on it (German "AGGRESSIVEN"), is coloured whole; a word that only holds one of them further in is not. A letter is any script's.
 - A hatchling's ability is cut into one part per sentence, and the sentence that waives a dragon's cost is the first one of its ability: both end at the language's `sentenceEnd` (`src/card/DragonCard.jsx`).
 - A search that finds nothing offers the closest names also for a text in a
   script without capitals (`src/suggest/suggest.mjs`).

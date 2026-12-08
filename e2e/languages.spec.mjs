@@ -7,7 +7,9 @@
 // footer's sentence. One language goes that whole way, at 1280x800,
 // 1000x800 and 390x844, with the question about analytics still on the
 // page; every other language is offered, shown and read once. A browser
-// that asks for English gets no line and asks for no language's file.
+// that asks for English gets no line and asks for no language's file. A
+// personality's word that a language's cards write with an ending is
+// coloured whole.
 //
 // This file is the site's own. e2e/language-choice.spec.mjs and
 // e2e/translation-note.spec.mjs, which are the same on every card search,
@@ -293,6 +295,66 @@ for (const { code, state } of ships.languages.filter((one) => one.code !== WHOLE
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
     expectHealthyPage(page);
   });
+
+// ---- A personality's word with an ending
+
+// A card's text names the four personalities in capitals, and the site
+// colours the word (src/card/Card.jsx). A language may put an ending on it
+// ("AGGRESSIVEN"): the whole word has the colour. These are the words of a
+// language's file that begin with a personality's word and go on with more
+// letters, each with its dragon, which is found by its English name.
+const PERSONALITIES = { AGGRESSIVE: "aggressive", PLAYFUL: "playful", HELPFUL: "helpful", SHY: "shy" };
+const withEndings = (file) => {
+  const own = Object.fromEntries(Object.entries(PERSONALITIES).map(([english, personality]) => [file.texts[english], personality]));
+  const pattern = new RegExp(`(?<!\\p{L})(${Object.keys(own).join("|")})\\p{L}+`, "gu");
+  return CARDS.filter((card) => card.name && file.cards[card.id]?.ability).flatMap((card) =>
+    [...file.cards[card.id].ability.matchAll(pattern)].map(([word, begins]) => ({ card, word, personality: own[begins] }))
+  );
+};
+// What a coloured word looks like: its class, its letters' colour and the
+// band behind it, beside the same of a word of that class drawn in its place.
+const colourOf = (span) =>
+  span.evaluate((element) => {
+    const probe = document.createElement("span");
+    probe.className = element.className;
+    element.parentElement.appendChild(probe);
+    const look = (one) => [getComputedStyle(one).color, getComputedStyle(one).backgroundImage];
+    const result = { class: element.className, own: look(element), ofClass: look(probe), after: element.nextSibling?.textContent ?? "" };
+    probe.remove();
+    return result;
+  });
+
+for (const { code } of ships.languages.filter((one) => withEndings(files.get(one.code)).length))
+  test(`${code}: a personality's word with an ending is coloured whole, in the colour of its personality`, async ({ page }) => {
+    const file = files.get(code);
+    for (const { card, word, personality } of withEndings(file)) {
+      await page.goto(`./?lang=${code}&find=${encodeURIComponent(card.name)}`);
+      await expectLanguage(page, file.language);
+      const span = page.locator('.card-slot [class^="highlight-"]').filter({ hasText: new RegExp(`^${word}$`) }).first();
+      await expect(span, `${card.name}: ${word}`).toBeVisible();
+      const colour = await colourOf(span);
+      expect(colour.class, word).toBe(`highlight-${personality}`);
+      expect(colour.own, word).toEqual(colour.ofClass);
+      expect(colour.own[1], word).toContain("linear-gradient");
+      // No letter of the word is left outside the colour.
+      expect(colour.after, word).not.toMatch(/^\p{L}/u);
+      await pageAtRest(page);
+    }
+    expectHealthyPage(page);
+  });
+
+test("a language of the site has a personality's word with an ending, and in English the word alone is coloured as it was", async ({ page }) => {
+  expect(ships.languages.flatMap(({ code }) => withEndings(files.get(code))).length).toBeGreaterThan(0);
+  const card = CARDS.find((entry) => / SHY /.test(entry.ability || ""));
+  await page.goto(`./?find=${encodeURIComponent(card.name)}`);
+  await expectLanguage(page, "en");
+  const span = page.locator(".card-slot .highlight-shy").first();
+  await expect(span).toHaveText("SHY");
+  const colour = await colourOf(span);
+  expect(colour.own).toEqual(colour.ofClass);
+  expect(colour.after).toMatch(/^ /);
+  expectHealthyPage(page);
+});
 
 // ---- What is kept
 
