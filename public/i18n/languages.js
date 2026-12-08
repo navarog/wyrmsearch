@@ -9,7 +9,7 @@ export default [
   { code: "de", name: "Deutsch", english: "German", rulings: true, state: "shipped", offer: "Diese Seite gibt es auch auf Deutsch, als maschinelle Übersetzung." },
   { code: "es", name: "español", english: "Spanish", rulings: true, state: "shipped", offer: "Esta web también está en español, como traducción automática." },
   { code: "it", name: "italiano", english: "Italian", rulings: true, state: "shipped", offer: "Questo sito è disponibile anche in italiano, con traduzione automatica." },
-  { code: "nl", name: "Nederlands", english: "Dutch", rulings: true, state: "shipped", offer: "Deze site is ook in Nederlands, als machinevertaling." },
-  { code: "pt-br", name: "português (Brasil)", english: "Brazilian Portuguese", rulings: true, state: "shipped", offer: "Este site também está em português (Brasil), como tradução automática." },
+  { code: "nl", name: "Nederlands", english: "Dutch", rulings: true, state: "shipped", offer: "Deze site is ook in het Nederlands, als machinevertaling." },
+  { code: "pt-br", name: "português (Brasil)", english: "Brazilian Portuguese", rulings: true, state: "shipped", offer: "Este site também está em português do Brasil, como tradução automática." },
   { code: "pt-pt", name: "português europeu", english: "European Portuguese", rulings: true, state: "shipped", offer: "Este site também está em português europeu, como tradução automática." },
 ];
