@@ -24,9 +24,9 @@ import { useLayoutEffect, useRef } from "react";
 /** The attribute the place carries while a step is on: the step's number. */
 export const STEP = "data-fit";
 
-// A place this much taller than its share is left as it is, in px: the
-// browser lays a card out in 64ths of a pixel, and this file in fractions.
-const SLACK = 0.25;
+// A place this much taller than its share is left as it is, in px: half a
+// pixel moves no row of letters, and no step is given up for it.
+const SLACK = 0.5;
 
 const px = (length) => parseFloat(length) || 0;
 

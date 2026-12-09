@@ -53,6 +53,10 @@ const plain = DRAGONS.filter((card) => !card.printings && !["Hatchling", "Fledgl
 const SET_HIGHER = { 260: 2 };
 
 const HALF = 0.5; // px: where two boxes meet, a browser may round each its own way
+// How far a place may begin above its usual start, in px. The fit leaves an
+// ability as it is that is taller than its place by half a pixel or less
+// (src/card/fit.js).
+const LEFT = 2 * HALF;
 // Where the line and the band are looked for in a paper, as shares of its
 // height, and what is not plain paper there: a pixel with no channel as
 // bright as `dark`, or with its channels further apart than `colour` of the
@@ -192,7 +196,7 @@ function problemsOf(list, { usual, least }) {
     };
     hold(card.letters > card.line, `the first letters begin ${(card.line - card.letters).toFixed(1)} px above the end of the torn line`);
     const above = usual - card.top;
-    const may = (card.english && SET_HIGHER[card.number]) || HALF;
+    const may = (card.english && SET_HIGHER[card.number]) || LEFT;
     hold(above <= may, `the ability's place begins ${above.toFixed(1)} px above its usual start`);
     hold(card.lettersShare >= least - 0.0001, `letters of ${(card.lettersShare * 100).toFixed(2)}% of the card's width, smaller than the smallest of ${(least * 100).toFixed(2)}%`);
     hold(card.past <= HALF, `a word or a symbol reaches ${card.past.toFixed(1)} px past the card`);
