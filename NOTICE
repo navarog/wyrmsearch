@@ -16,6 +16,7 @@ A star is used in three places only: for code in list 1, for the silhouettes in 
 The application, its tests and scripts, the settings, the documentation and the form for suggesting a better translation, with this notice and the licence.
 Also what was written for the site as data: the list of the sister sites, the lists of the silhouettes and the record of how each was cut (the pictures are in list 3), the results the typo tests keep, and the rulings.
 The rulings shown on the cards (src/assets/rulings.json) and those that wait (scripts/rulings/pending.json) are short summaries of Stonemaier Games' answers, drafted with a language model for this site.
+The rulings files of the site's languages in public/i18n/ (de.rulings.js and the others, each by name below) hold machine translations of those summaries, and no person has read the translations. The list of the languages is beside them; the languages' own files are in list 2.
 Many of these files name a card or quote its text. The names and the text stay Stonemaier's wherever they stand.
 
   .github/ISSUE_TEMPLATE/translation.yml
@@ -36,6 +37,12 @@ Many of these files name a card or quote its text. The names and the text stay S
   public/manifest.json
   public/robots.txt
   public/i18n/languages.js
+  public/i18n/de.rulings.js
+  public/i18n/es.rulings.js
+  public/i18n/it.rulings.js
+  public/i18n/nl.rulings.js
+  public/i18n/pt-br.rulings.js
+  public/i18n/pt-pt.rulings.js
   public/silhouettes/README.md
   public/silhouettes/shapes.json
   scripts/**/*.mjs
@@ -54,12 +61,14 @@ Many of these files name a card or quote its text. The names and the text stay S
   test/*.test.mjs
   test/fixtures/typo-controls.json
   test/fixtures/typo-measured.json
+  test/language-files.sha256
 
 
 2. Game content of Stonemaier Games, not covered by the MIT licence
 
 The card data (src/assets/cards.json, scripts/cards.xlsx and scripts/printings.json, which holds the words of the cards that were printed twice), the guild and objective tiles (src/assets/tiles.json, written out from the publisher's rulebooks), the images in src/assets/, and the icons and link-preview image in public/, which scripts/make-icons.mjs makes from those images and from a screenshot of the site.
 Two files of the tests are made of the names of the cards and tiles and are sorted here for that: test/fixtures/card-ids.json and test/fixtures/typo-search.json.
+The language files in public/i18n/ (de.js and the others, each by name below) hold the site's own interface texts and Stonemaier Games' card texts, both in a machine translation that no person has read. They are sorted here for the card texts; the wording is a machine's, not Stonemaier Games'.
 Every file of this list is named, with no star, so that a new picture or data file is sorted here on purpose and not by the folder it lies in.
 
   scripts/cards.xlsx
@@ -104,6 +113,12 @@ Every file of this list is named, with no star, so that a new picture or data fi
   public/icon-512.png
   public/icon-maskable-512.png
   public/og-image.jpg
+  public/i18n/de.js
+  public/i18n/es.js
+  public/i18n/it.js
+  public/i18n/nl.js
+  public/i18n/pt-br.js
+  public/i18n/pt-pt.js
   test/fixtures/card-ids.json
   test/fixtures/typo-search.json
 

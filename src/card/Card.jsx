@@ -19,17 +19,50 @@ const personalityWords = (t) => ({
   [t("SHY")]: "shy",
 });
 
+// The letters of any script, where the browser's patterns know them
+// (`\p{L}`; `\w` and `\b` know the letters of English only). The patterns
+// are written as strings: a pattern literal with a Unicode class is spelled
+// out by the build for older browsers, at 9 kB gzipped (see
+// src/suggest/suggest.mjs). A browser that does not know the class colours
+// a personality's word without its ending, as every browser did before.
+const LETTERS = (() => {
+  try {
+    return { before: new RegExp("\\p{L}$", "u"), after: "\\p{L}*", flags: "gu" };
+  } catch {
+    return { before: null, after: "", flags: "g" };
+  }
+})();
+
+// The text in parts: a string for plain text, and for a personality's word
+// the word with the personality whose colour it gets. A language may put an
+// ending on the word (German "AGGRESSIVEN", Spanish "AGRESIVOS"): a word
+// that begins with a personality's word is coloured whole, with the letters
+// that follow it. A word that only holds one further in is left plain.
+function personalityParts(text, highlights) {
+  const words = Object.keys(highlights).filter(Boolean).map(plainPattern);
+  if (!words.length) return text ? [text] : [];
+  const pattern = new RegExp(`(${words.join("|")})${LETTERS.after}`, LETTERS.flags);
+  const parts = [];
+  let end = 0;
+  for (let match = pattern.exec(text); match; match = pattern.exec(text)) {
+    if (LETTERS.before && LETTERS.before.test(text.slice(0, match.index))) continue;
+    if (match.index > end) parts.push(text.slice(end, match.index));
+    parts.push({ word: match[0], personality: highlights[match[1]] });
+    end = match.index + match[0].length;
+  }
+  if (end < text.length) parts.push(text.slice(end));
+  return parts;
+}
+
 function highlightText(text, t) {
-  const highlights = personalityWords(t);
-  const words = Object.keys(highlights).map(plainPattern);
-  let parts = text.split(new RegExp(`(${words.join("|")})`, "gi")).filter(Boolean);
+  const parts = personalityParts(text, personalityWords(t));
   return (
     <>
       {parts.map((part, index) => {
-        if (Object.prototype.hasOwnProperty.call(highlights, part)) {
+        if (typeof part !== "string") {
           return (
-            <span key={index} className={`highlight-${highlights[part]}`}>
-              {part}
+            <span key={index} className={`highlight-${part.personality}`}>
+              {part.word}
             </span>
           );
         } else {

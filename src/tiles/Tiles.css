@@ -6,6 +6,17 @@
   align-self: start;
 }
 
+/* Under 322.59 px the grid has one column (src/App.css: two of 150 px and
+   the gap of 3vw need 96vw). A tile that spans two would make a second
+   one, 2 px wide, and every second entry of the list would stand in it,
+   outside the window. So there a guild tile takes the one column, like
+   every other entry. */
+@media (max-width: 322.58px) {
+  .card-slot.slot-guild {
+    grid-column: auto;
+  }
+}
+
 .guild-tile,
 .objective-tile {
   container-type: inline-size;
