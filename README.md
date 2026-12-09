@@ -315,6 +315,11 @@ is whole, in English and in every language the site ships, from 320 px wide
 to a desk: under 600 px the field has the first line of the panel's header
 to itself and the chips stand under it (`src/search/Search.css`), where
 beside the chips it was shorter than its label, which then ended in "…".
+From 700 px the panel is no narrower than 540 px, which leaves the field
+beside the chips room for the longest label, 240 px wide in German.
+`e2e/search-label.spec.mjs`, `src/footer/Footer.jsx` and `src/footer/Footer.css`
+are the same in the three React repos; `test/shared-files.test.mjs` pins their
+checksums.
 
 `test/ruling-note.test.mjs`, `src/rulings/RulingItem.test.js` and
 `e2e/ruling-note.spec.mjs` check the note beside each ruling. A small ⓘ at
