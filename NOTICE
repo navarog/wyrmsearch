@@ -61,6 +61,7 @@ Many of these files name a card or quote its text. The names and the text stay S
   test/*.test.mjs
   test/fixtures/typo-controls.json
   test/fixtures/typo-measured.json
+  test/language-files.sha256
 
 
 2. Game content of Stonemaier Games, not covered by the MIT licence
