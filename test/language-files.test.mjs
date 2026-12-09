@@ -72,6 +72,14 @@ const STAY_ENGLISH = [
   "This is not an official Stonemaier Games app and has no official connection to {game}",
   "This site is a fan-made card search for {game}. {game} and its card names, text and art belong to Stonemaier Games; see the <page>{game} page on stonemaiergames.com</page>.",
 ];
+// The texts of the interface that no file has yet: each was written after
+// the files were made, and is shown in English until they are made again
+// (the files are not edited here). A file that has one fails the test below
+// until the text is taken off this list.
+const NOT_YET = [
+  // The footer, on what is kept for a language (src/footer/Footer.jsx).
+  "A language you choose is kept nowhere but in this browser, and the site sends it to no one else. Clearing this site's data in the browser removes what was kept.",
+];
 
 // ---- The list and the files
 
@@ -118,9 +126,10 @@ test("every text of the interface in a file is one the site's code asks for, and
       } else assert.ok(has(value), `${code}: "${key}"`);
     }
     // What the site asks for and the file leaves out is shown in English:
-    // the sentences that stay English on purpose, and no other.
+    // the sentences that stay English on purpose and the ones no file has
+    // yet, and no other.
     const left = [...plain, ...counted.keys(), ...ones].filter((key) => file.texts[key] === undefined);
-    assert.deepEqual(left.sort(), [...STAY_ENGLISH].sort(), `${code}: texts of the interface without a translation`);
+    assert.deepEqual(left.sort(), [...STAY_ENGLISH, ...NOT_YET].sort(), `${code}: texts of the interface without a translation`);
     // A symbol is named by its picture's file.
     const icons = new Set(readdirSync(url("src/assets/icons")).map((name) => name.replace(/\.\w+$/, "")));
     for (const [name, word] of Object.entries(file.symbols)) assert.ok(icons.has(name) && has(word), `${code}: the symbol ${name}`);
@@ -209,6 +218,36 @@ test("a language's rulings file is one default export and gives a text to ruling
       assert.ok(RULING_IDS.has(id), `${path}: the site has no ruling ${id}`);
       assert.ok(has(ruling), `${path}: ${id} is no text`);
     }
+  }
+});
+
+// A rulings file need not have every ruling of the site: a ruling it lacks
+// is shown in English. Which rulings each file lacks is written down here,
+// in one list, so that README and NOTICE need not count them: they say
+// that the files hold machine translations of the summaries, which is true
+// whatever a file holds. A file that lacks a ruling the list does not name
+// for it fails, and so does a file that has gained one the list names,
+// until the list is shortened.
+const RULINGS_LACKED = [{ ruling: "c-solitary-remora", in: ["de", "es", "it", "nl", "pt-br", "pt-pt"] }];
+
+test("a rulings file lacks exactly the rulings that the list names for it", async () => {
+  const withFile = list.filter((one) => one.rulings).map((one) => one.code);
+  // The list names rulings of the site and languages that have a rulings file, each once.
+  for (const { ruling, in: codes } of RULINGS_LACKED) {
+    assert.ok(RULING_IDS.has(ruling), `the list: the site has no ruling ${ruling}`);
+    assert.ok(codes.length > 0, `the list: ${ruling} is lacked by no file; take it out`);
+    assert.deepEqual([...codes].sort(), [...new Set(codes)].sort(), `the list: ${ruling} names a language twice`);
+    for (const code of codes) assert.ok(withFile.includes(code), `the list: ${code} has no rulings file`);
+  }
+  assert.equal(new Set(RULINGS_LACKED.map((one) => one.ruling)).size, RULINGS_LACKED.length, "the list names a ruling twice");
+  for (const code of withFile) {
+    const path = `public/i18n/${code}.rulings.js`;
+    const rulings = await load(path);
+    const lacked = [...RULING_IDS].filter((id) => !has(rulings[id])).sort();
+    const named = RULINGS_LACKED.filter((one) => one.in.includes(code)).map((one) => one.ruling).sort();
+    for (const id of lacked) assert.ok(named.includes(id), `${path} lacks the ruling ${id}, which RULINGS_LACKED does not name for ${code}: it is shown in English there. If that is meant, add it to the list`);
+    for (const id of named) assert.ok(lacked.includes(id), `${path} has the ruling ${id} now: take ${code} out of RULINGS_LACKED for it`);
+    assert.deepEqual(lacked, named, path);
   }
 });
 
