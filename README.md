@@ -704,7 +704,7 @@ for is shown in English.
 changed by a language. The text search and the name suggestions are built
 from the texts shown, so a search finds what is on screen. Names are sorted by the language's rules.
 
-**A dragon's ability that is taller than its place** in a language's words is fitted to it, so that it begins under the card's torn line as the English one does (`src/card/fit.js`): its parts closer together, then a wider column, then smaller letters, never smaller than the 85% that the two printings of a card have. The steps are in `src/card/DragonCard.css` and `src/printings/Printings.css`, an English ability is not fitted, and `e2e/ability-place.spec.mjs` reads every dragon in English and in every language of the list.
+**A dragon's ability that is taller than its place** in a language's words is fitted to it, so that it begins under the card's torn line as the English one does (`src/card/fit.js`): its parts closer together, then a wider column, then smaller letters, never smaller than the 85% that the two printings of a card have; a card with two printings gives its rows the place's whole width and then puts each label into the first row of its words, without its dotted line. The steps are in `src/card/DragonCard.css` and `src/printings/Printings.css`, the fit is made again when the card's width changes and when a font or a symbol of the ability arrives, an English ability is not fitted, and `e2e/ability-place.spec.mjs` reads every dragon in English and in every language of the list.
 
 **Where English was read as a pattern**, the pattern is now the language's:
 
