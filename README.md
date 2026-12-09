@@ -196,6 +196,9 @@ a link broken in two is not what lies at the middle of its own box, so a
 press there misses it. `e2e/footer.spec.mjs` reads every link's box from
 320 px wide to a desk, on a first visit, in English and in the tests'
 made-up language.
+A link to a sister site in the footer and a link of the footer's last line
+stay whole in the same way, each as a box of its own
+(`src/footer/Footer.css`); the same test file reads them, under a short list.
 
 **Browser smoke tests** (`e2e/`, Playwright) against the production build,
 served locally under `/wyrmsearch/`, at 1280×800 and 390×844:
