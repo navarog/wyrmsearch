@@ -7,8 +7,9 @@ import ExpansionIndicator from "./ExpansionIndicator";
 import { silhouetteMissing, silhouettePlace, silhouetteUrl, useSilhouette } from "../silhouettes/silhouettes";
 import { printingsOf } from "../printings/printings.mjs";
 import { Printings } from "../printings/Printings";
-import { plainPattern } from "../i18n/i18n.mjs";
+import { ENGLISH, plainPattern } from "../i18n/i18n.mjs";
 import { lookupFor, textMarks } from "../i18n/provenance.mjs";
+import { useFit } from "./fit";
 import shyBackground from "../assets/card-backgrounds/dragon-card-background-shy.png";
 import playfulBackground from "../assets/card-backgrounds/dragon-card-background-playful.png";
 import helpfulBackground from "../assets/card-backgrounds/dragon-card-background-helpful.png";
@@ -189,6 +190,12 @@ const DragonCard = ({ data, t }) => {
   const backgroundImage = backgroundMap[data.personality.toLowerCase()];
   const withSilhouette = useSilhouette(data.id);
   const printings = printingsOf(data);
+  // The lookup the ability is drawn with: the language's, or English.
+  const words = lookupFor(data, "ability", t);
+  // The words a language gives are fitted to the ability's place, under
+  // the torn line and the personality's band of the card's paper (fit.js).
+  // The English words were set to the place and are drawn as before.
+  const place = useFit(words.language !== ENGLISH, data);
   return (
     <div className="dragon-card" style={{ backgroundImage: `url("${backgroundImage}")` }}>
       {/* The dragon's silhouette, behind everything else on the card. It
@@ -262,9 +269,9 @@ const DragonCard = ({ data, t }) => {
           </div>
         </div>
       </div>
-      <div className={["lower-container", data.size === "Fledgling" && "fledgling", printings && "printed-twice"].filter(Boolean).join(" ")}>
+      <div ref={place} className={["lower-container", data.size === "Fledgling" && "fledgling", printings && "printed-twice"].filter(Boolean).join(" ")}>
         <div className="ability" {...textMarks(data, "ability")}>
-          {printings ? renderPrintings(data, printings, lookupFor(data, "ability", t)) : renderAbility(data, data.ability, lookupFor(data, "ability", t))}
+          {printings ? renderPrintings(data, printings, words) : renderAbility(data, data.ability, words)}
         </div>
       </div>
       <ExpansionIndicator expansion={data.expansion} variant="dragon" />
