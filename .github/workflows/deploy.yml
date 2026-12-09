@@ -23,9 +23,9 @@ concurrency:
 # are about three times what the job is expected to take at its slowest, and no less
 # than ten minutes; the deploy job's has its reason beside it.
 #
-# Measured on 9 Dec 2026, in the two latest runs on master, when the browser tests were
-# still a step of the build job: that job took 18m 11s and 14m 7s, the browser tests
-# 16m 43s and 12m 50s of it (696 and 666 tests, two at a time) and everything else
+# Measured on 9 Dec 2026, in the runs on master of 8 and 7 Dec, when the browser tests
+# were still a step of the build job: that job took 18m 11s and 14m 7s, the browser
+# tests 16m 43s and 12m 50s of it (696 and 666 tests, two at a time) and everything else
 # 1m 28s and 1m 17s.
 #
 # Expected since, and not measured on GitHub yet:
@@ -90,14 +90,15 @@ jobs:
   #
   # Six, the fewest with which the slowest shard's job is expected to stay under six
   # minutes. Playwright cuts by the number of tests and not by their time, and the slow
-  # tests stand together in the list: the eight tests of the window widths in
+  # tests stand together in the list: the tests of the window widths in
   # e2e/printings.spec.mjs are all in the second shard. Timed on 9 Dec 2026 on another
-  # machine, which took 13m 34s over the whole list where the workflow's run of 8 Dec
-  # took 16m 43s: the six shards took 1m 41s, 3m 37s, 2m 45s, 1m 56s, 1m 37s and 1m 35s,
-  # two tests at a time as here. At the workflow's speed that is expected to be about
-  # four and a half minutes for the slowest, and its job about a minute more for its
+  # machine, two tests at a time as here: the whole list took 11m 29s, and the six shards
+  # by themselves 1m 35s, 3m 41s, 2m 30s, 1m 32s, 1m 39s and 1m 55s. Of the time of all
+  # the tests in the whole run, the second shard's took 26 hundredths. The workflow's run
+  # of 8 Dec took 16m 43s over the list as it was then, so the second shard is expected
+  # to take about four and a half minutes, and its job about a minute more for its
   # set-up, most of it npm ci. With three, four or five shards the slowest was expected
-  # to take six and a half to seven minutes of tests.
+  # to take over six minutes of tests alone.
   #
   # GitHub's machines differ (one test took 4.6 minutes in one of the runs above and 6
   # in the other), and every pull request adds tests. When a shard's job takes much over
