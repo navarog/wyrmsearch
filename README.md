@@ -377,13 +377,14 @@ off a picture of each card to hold the working-out. It searches by words that on
 has, and tries the expansion filter both ways. A card with one printing must
 be drawn as before.
 
-One test of that file makes one page wider pixel by pixel, from 320 to 2000
-px, and looks at every card with two printings at each width: nothing is cut
+The tests of the widths in that file make a page wider pixel by pixel, each
+over a band of the widths from 320 to 2000 px, and look at every card with
+two printings at each width: nothing is cut
 off; a dragon's ability has the place a plain dragon's has, with a pixel of
 it left over, and has it still with the words' column 3% narrower; no
 symbol's box reaches the line the letters of its label stand on; the letters
-are no smaller than on the narrowest card. It runs at the desktop size only
-and takes about five minutes. "Printings" says which widths of a card those
+are no smaller than on the narrowest card. They run at the desktop size only
+and take about five minutes between them. "Printings" says which widths of a card those
 windows give and which they leave out.
 
 `e2e/readable-text.spec.mjs` checks that the search panel's own text can be
