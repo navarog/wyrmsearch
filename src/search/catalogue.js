@@ -49,9 +49,16 @@ const textOf = (entry, key) => {
 };
 // What an entry is called in English, for the same form: a cave has no name.
 const titleOf = (entry) => entry.name || `Cave card ${entry.number}`;
+// The name of a dragon or a guild stays English, and nothing says of a name
+// that it is English. What an objective tile has under `name` is the
+// wording of its goal, a text like any other: a text a language does not
+// carry is drawn as the English page draws it and says that it is English
+// (src/i18n/provenance.mjs).
+const NAMES = ["name"];
+const namesOf = (entry) => (entry.type === "Objective" ? [] : NAMES);
 
 // The entry in a language, with what the language says of where its texts
-// came from kept for the note.
+// came from kept for the note, and which of them it left in English.
 const withItsNote = (entry, over) =>
   withNote(entry, inLanguage(entry, over), over, {
     kinds: tileIds.has(entry.id) ? TILE_TEXTS : CARD_TEXTS,
@@ -59,6 +66,7 @@ const withItsNote = (entry, over) =>
     text: textOf,
     title: titleOf(entry),
     lay: (rest) => inLanguage(entry, rest),
+    names: namesOf(entry),
   });
 
 const made = new WeakMap();

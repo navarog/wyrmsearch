@@ -190,7 +190,12 @@ card searches (Wingspan, Wyrmspan, Finspan, Expeditions) with their
 addresses. The same file is in the wyrmsearch, finsearch and expeditions
 repos, and `test/footer.test.mjs`, also the same in all three, pins the whole
 list. To change an address, change `sites.json` and the list in
-`test/footer.test.mjs` in all three repos.
+`test/footer.test.mjs` in all three repos. A link of the row above the cards
+stays whole where the row wraps (`.page-bar .site-note a` in `src/App.css`):
+a link broken in two is not what lies at the middle of its own box, so a
+press there misses it. `e2e/footer.spec.mjs` reads every link's box from
+320 px wide to a desk, on a first visit, in English and in the tests'
+made-up language.
 
 **Browser smoke tests** (`e2e/`, Playwright) against the production build,
 served locally under `/wyrmsearch/`, at 1280×800 and 390×844:
@@ -579,8 +584,12 @@ and one button. A press on it, a pick in the picker or an address that names
 the language (`?lang=de`) shows the page in it. The names of dragons and
 guilds stay English, and so do three sentences of the interface: that the
 site is not an official app, whose the game is, and the line under the
-rulings, which says whose words they rest on. A card text that a file lacks
-is shown in English, unmarked. The word on a dragon card's personality band
+rulings, which says whose words they rest on. One more is English for now,
+the footer's sentence on what is kept for a language (see "What is kept"):
+it was written after the files were made, and no file has it yet (`NOT_YET`
+in `test/language-files.test.mjs`). A card text that a file lacks
+is shown in English, as the English page draws it and with no mark to see
+(see "A text left in English"). The word on a dragon card's personality band
 is part of a picture and stays English too (see "Words that are drawn in a
 picture" below).
 
@@ -588,6 +597,12 @@ picture" below).
 translate, each with its entry of the list, and are not edited by hand: a
 file is replaced whole, and so is the list. A correction comes through the
 form (see "A better translation"), not as an edit of a file here.
+`test/language-files.sha256` holds the SHA-256 of every file under
+`public/i18n/`, and `test/language-sums.test.mjs` fails on a file that was
+changed, is gone or is not in that list, with a message that says where a
+correction goes. After the files were made again, a maintainer runs
+`node scripts/language-sums.mjs`, which writes the list anew (with `--check`
+it only compares), and commits the list with the files.
 
 The rest of this section says how it works: the lookup, the files, the
 picker, what is kept, a first visit, the note on a card that says which of
@@ -754,6 +769,22 @@ comes; the address then goes plain again. A language the site showed by
 itself is not a choice and is not kept, and neither is one that a link
 names. No cookie is written (`src/i18n/visitor.js`).
 
+The footer says it to the visitor in one sentence, after the notice and
+before the link to the settings, on a site whose page says that it has
+languages: "A language you choose is kept nowhere but in this browser, and
+the site sends it to no one else. Clearing this site's data in the browser
+removes what was kept." It holds in each case above: with the one name in
+`localStorage`, with the pick in the address before an answer, and in a
+browser that refuses to keep anything, where a choice lasts for the page
+view. The site has no code that takes the name out again; the browser's own
+clearing of the site's data does. Two things the sentence does not speak of:
+the page asks the site's own host for the files of the language it shows, as
+it asks for every other part of the page, and "Suggest a better translation"
+opens GitHub's form with the language in its address, at the visitor's own
+press. A change of what is kept or sent for a language is a change of this
+sentence, and the reverse; `e2e/footer.spec.mjs` holds its place and each of
+its three statements.
+
 **A first visit.** Without a choice the site looks at the browser's
 languages (`navigator.languages`), in the browser's order
 (`src/i18n/languages.mjs`). A language that a printed edition or a reader
@@ -800,6 +831,26 @@ the English text" puts those texts, and no others, into English, marked
 `lang="en"`. The box floats beside its card: under it, above it where there
 is no room below, else at its right or its left. On a window with room on no
 side it lies over a part of its own card.
+
+**A text left in English.** A text of an entry that the language's file does
+not carry is the English one. The page draws it as the English page does and
+says on its element that it is English, with `lang="en"` and `dir="ltr"`: a
+screen reader reads it as English, and a language written from right to left
+does not turn it. A dragon's ability is then cut where English ends a
+sentence, with the English words for the personalities and its symbols named
+in English. The catalogue tells it once, when it lays the language over the
+English entry (`leftInEnglish` in `src/i18n/provenance.mjs`), and
+`textMarks` and `lookupFor` hand it to the card or the tile. Such a text has
+no note and no mark of one: the note names translations, and this is none.
+Three things are as they were: a text of symbols only, which is no
+language's; the name of a dragon or a guild, which stays English with
+nothing said of it (`NAMES` in `src/search/catalogue.js`; an objective's
+goal is a text and is not among them); and every element of the English
+page. A text that a file carries in part, some rows of a guild or one of a
+card's two printings, is drawn as the language's. No file of the site leaves
+a text out today. `test/translation-note.test.mjs` holds the rule, and
+`e2e/i18n.spec.mjs` draws a hatchling's ability and an objective's goal with
+and without the language's text.
 
 A translated ruling says so in the note it already had ("Translated from the
 English ruling. The English text is the official one."), with one button for
@@ -909,7 +960,10 @@ alone. `test/language-files.test.mjs` holds each language's file and its
 rulings file: that it is one default export and says its language, that it
 gives the interface only texts the code asks for, that every text it gives a
 card or a tile is the site's entry's and is named in the entry's `m`, that a
-rulings file names rulings of the site only, what its entry says, and its
+rulings file names rulings of the site only and lacks exactly the rulings
+that the test's list names for it (a ruling a file lacks is shown in
+English; a file that lacks another fails, and so does a file that has gained
+one until the list is shortened), what its entry says, and its
 state by the count. It does not judge a wording. `e2e/languages.spec.mjs`
 opens the build as it ships: a browser that asks for English gets no line
 and asks for no language's file; German goes the whole way on a first visit,
@@ -922,10 +976,11 @@ there sees English and no line" in `e2e/language-choice.spec.mjs`, with the
 tag in the picker's panel) and by the count's own test, which takes texts
 out of a file until it is over the line.
 
-**Not here yet:** a mark on a text that is still English (a text a
-language's file lacks is shown in English, unmarked); and the layout for a
-language written from right to left (`dir` is set on `<html>`, and `ltr` on
-a text that is shown in English on purpose; nothing more). The line that names a ruling's source is put
+**Not here yet:** a mark to see on a text that is still English (a text a
+language's file lacks says that it is English to a screen reader, and shows
+nothing to the eye); and the layout for a language written from right to
+left (`dir` is set on `<html>`, and `ltr` on a text that is shown in English,
+on purpose or because the file lacks it; nothing more). The line that names a ruling's source is put
 together in `src/rulings/RulingItem.jsx` as it was (`Source`, a colon, the
 name, the date), with only the label looked up, so that the line under the
 link is drawn to the pixel as before; a language that writes another colon
@@ -972,7 +1027,7 @@ Wyrmspan, its card text, card names, icons and artwork belong to Stonemaier Game
 
 The dragon silhouettes in `public/silhouettes/` are not covered by the MIT licence either. "Dragon silhouettes" above says where they come from.
 
-The rulings shown on the cards (`src/assets/rulings.json`) are short summaries of Stonemaier Games' answers, drafted with a language model for this site, with links to the original comments. The rulings files of the languages in `public/i18n/` hold the same summaries in a machine translation that no person has read. The copies of those pages in `scripts/rulings/stonemaier-comments.json` and `scripts/rulings/stonemaier-faq.json`, and the quotes from them in `scripts/rulings/rulings.json`, are © Stonemaier Games and the individual commenters and are not covered by the MIT licence. `scripts/rulings/README.md` says where they come from.
+The rulings shown on the cards (`src/assets/rulings.json`) are short summaries of Stonemaier Games' answers, drafted with a language model for this site, with links to the original comments. The rulings files of the languages in `public/i18n/` hold machine translations of those summaries, and no person has read the translations. The copies of those pages in `scripts/rulings/stonemaier-comments.json` and `scripts/rulings/stonemaier-faq.json`, and the quotes from them in `scripts/rulings/rulings.json`, are © Stonemaier Games and the individual commenters and are not covered by the MIT licence. `scripts/rulings/README.md` says where they come from.
 
 The font files in `src/assets/fonts/` are third-party fonts under the SIL Open Font License 1.1, not the MIT licence. "Fonts" above names them.
 

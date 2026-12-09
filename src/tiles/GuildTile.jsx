@@ -31,8 +31,9 @@ const GuildTile = ({ data, t }) => {
       <div className="tile-header">
         <span className="tile-players">{t("{players} player", { players: data.players })}</span>
         {/* The name, the rows and the note carry what the tile's note about
-            its translation needs of them (src/i18n/provenance.mjs):
-            nothing, on a tile that has no note. */}
+            its translation needs of them, and a text the language left in
+            English says that it is English (src/i18n/provenance.mjs):
+            nothing, on the English page. */}
         <h2 className="tile-name" {...textMarks(data, "name")}>{data.name}</h2>
       </div>
       <div className="tile-rows" {...textMarks(data, "rows")}>
