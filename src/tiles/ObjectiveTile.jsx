@@ -9,8 +9,9 @@ const ObjectiveTile = ({ data, t }) => (
     <div className="tile-kind">{t("Objective")}</div>
     <div className="objective-body">
       {/* The name and the note carry what the tile's note about its
-          translation needs of them (src/i18n/provenance.mjs): nothing, on
-          a tile that has no note. */}
+          translation needs of them, and a text the language left in English
+          says that it is English (src/i18n/provenance.mjs): nothing, on the
+          English page. */}
       <div className="objective-name" {...textMarks(data, "name")}>{renderText(data.name, lookupFor(data, "name", t))}</div>
       {data.note && <div className="objective-note" {...textMarks(data, "note")}>{renderText(data.note, lookupFor(data, "note", t))}</div>}
     </div>
