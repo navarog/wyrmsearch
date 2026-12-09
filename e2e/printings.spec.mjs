@@ -1,9 +1,10 @@
 // A card that was printed twice with other words shows both printings, one
 // under the other, each under the name of its box (src/printings/, README
-// "Printings"). Runs at 1280x800 and 390x844, and one test goes through
-// every window width from 320 to 2000 px, which is every width the grid
-// gives a card in a window of 320 px or more. Every card with two printings
-// in cards.json is looked at, so a new one is tested the day it is added.
+// "Printings"). Runs at 1280x800 and 390x844, and the tests of the widths
+// go through every window width from 320 to 2000 px between them, a band of
+// widths each, which is every width the grid gives a card in a window of 320
+// px or more. Every card with two printings in cards.json is looked at, so a
+// new one is tested the day it is added.
 import { readFileSync } from "node:fs";
 import { test, expect, expectHealthyPage, openFilters, pageAtRest } from "./fixtures.mjs";
 
@@ -192,7 +193,7 @@ const SAME_PLACE = 0.0005;
  * What is wrong with where a card's printings stand: a part that is cut
  * off or lies on another part. `usual` is the place of a plain dragon's
  * ability at the same width (placeOn); a cave has none. A list, so that the
- * test of every width asks the reporter once and not for every card.
+ * tests of every width ask the reporter once and not for every card.
  */
 function problemsOf(place, name, usual) {
   const problems = [];
@@ -328,7 +329,7 @@ test("nothing of the two printings is cut off, and neither lies on the other or 
     const place = await placed(dragon(page, card));
     expect(problemsOf(place, card.name, usual)).toEqual([]);
     // Letters a card can still be read by, at these two window sizes. They
-    // follow the card's width; the test of every width holds the least.
+    // follow the card's width; the tests of every width hold the least.
     for (const printing of place.printings) {
       expect(printing.wordsPx, `${card.name}: the size of the words`).toBeGreaterThanOrEqual(9);
       expect(printing.labelPx, `${card.name}: the size of a label`).toBeGreaterThanOrEqual(7.5);
@@ -354,13 +355,26 @@ test("nothing of the two printings is cut off, and neither lies on the other or 
 // again with every column the window gains. The letters follow the card's
 // width, and this browser sets each letter on whole pixels, so a line of
 // words that fits at one width can be too long a pixel further on. Hence
-// every window width, on one page that is made wider step by step.
+// every window width, on a page that is made wider step by step.
 // Windows of 320 to 2000 px give cards of 150 to 242 px, and of 307 to 309
 // px in the three narrowest. From 2000 px on a card's width stays as it is
 // (the list is no wider than 1400 px and the gap no wider than 60 px), so
 // nothing wider is left out. Windows under 320 px, where one card of 230 to
 // 306 px fills the row, are not visited.
 const WIDTHS = { from: 320, to: 2000 };
+// The widths are gone through in bands, a test each: a page of its own, made
+// wider step by step from the band's first width to its last. As one test
+// they took 4.6 and 6 minutes in the workflow's runs of 7 and 8 Dec 2026,
+// on one worker, and the part of the browser tests that held the test could
+// not be shorter than that. The bands follow each other without a gap and
+// are of one length, to a width; the first test below holds that every
+// width is in one of them, once.
+const BANDS = 8;
+const bands = Array.from({ length: BANDS }, (_, index) => {
+  const widths = WIDTHS.to - WIDTHS.from + 1;
+  const begins = (band) => WIDTHS.from + Math.floor((band * widths) / BANDS);
+  return { from: begins(index), to: begins(index + 1) - 1 };
+});
 // The words' column may be this much narrower and the printings still fit:
 // room for a browser that sets the letters a little wider.
 const NARROWER = 0.03;
@@ -370,9 +384,16 @@ const LEAST = { dragon: { words: 7.5, label: 6, ofUsual: 0.85 }, cave: { words: 
 // A text that finds every dragon with two printings and plain dragons beside them.
 const DRAGONS = "on your player mat";
 
-test("the two printings fit their card at every window width, with room to spare", async ({ page }, testInfo) => {
+test(`the bands of window widths are every width from ${WIDTHS.from} to ${WIDTHS.to} px, each once`, () => {
+  const widths = bands.flatMap(({ from, to }) => Array.from({ length: to - from + 1 }, (_, index) => from + index));
+  expect(widths).toEqual(Array.from({ length: WIDTHS.to - WIDTHS.from + 1 }, (_, index) => WIDTHS.from + index));
+});
+
+/** The test of one band of widths: every width from `band.from` to `band.to`. */
+const fitsAtEveryWidthOf = (band) => async ({ page }, testInfo) => {
   test.skip(!!testInfo.project.use.hasTouch, "the widths are gone through once");
-  test.setTimeout(15 * 60_000);
+  // Two minutes a band; the one test of all the widths had fifteen.
+  test.setTimeout(2 * 60_000);
   const twicePrinted = (kind) => page.locator(kind).filter({ has: page.locator(".printings") });
 
   await page.goto(`${find(DRAGONS)}&kind=dragon`);
@@ -390,7 +411,7 @@ test("the two printings fit their card at every window width, with room to spare
   const hold = (right, what) => {
     if (!right) problems.push(what);
   };
-  for (let width = WIDTHS.from; width <= WIDTHS.to && problems.length < 20; width++) {
+  for (let width = band.from; width <= band.to && problems.length < 20; width++) {
     await page.setViewportSize({ width, height: 800 });
     const usual = await dragon(page, beside).evaluate(placeOn);
     hold(usual.window === width, `the window is ${usual.window} px wide, not ${width}`);
@@ -412,11 +433,11 @@ test("the two printings fit their card at every window width, with room to spare
   expect([...seen].sort()).toEqual(dragons.map((card) => card.name.toUpperCase()).sort());
   await pageAtRest(page);
 
-  await page.setViewportSize({ width: WIDTHS.from, height: 800 });
+  await page.setViewportSize({ width: band.from, height: 800 });
   await page.goto(find(CAVES));
   await expect(twicePrinted(".cave-card")).toHaveCount(caves.length);
   await pageAtRest(page);
-  for (let width = WIDTHS.from; width <= WIDTHS.to && problems.length < 20; width++) {
+  for (let width = band.from; width <= band.to && problems.length < 20; width++) {
     await page.setViewportSize({ width, height: 800 });
     for (const place of await twicePrinted(".cave-card").evaluateAll(placedAll)) {
       const name = `${place.name} at ${width} px (card ${(place.card.right - place.card.left).toFixed(1)} px)`;
@@ -430,7 +451,10 @@ test("the two printings fit their card at every window width, with room to spare
   expect(problems).toEqual([]);
   await pageAtRest(page);
   expectHealthyPage(page);
-});
+};
+
+for (const band of bands)
+  test(`the two printings fit their card at every window width from ${band.from} to ${band.to} px, with room to spare`, fitsAtEveryWidthOf(band));
 
 // The dotted line is a part of its label that the page cannot be asked
 // about; the tests above work its place out. Here it is read off the picture:
