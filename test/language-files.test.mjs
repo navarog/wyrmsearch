@@ -212,6 +212,36 @@ test("a language's rulings file is one default export and gives a text to ruling
   }
 });
 
+// A rulings file need not have every ruling of the site: a ruling it lacks
+// is shown in English. Which rulings each file lacks is written down here,
+// in one list, so that README and NOTICE need not count them: they say
+// that the files hold machine translations of the summaries, which is true
+// whatever a file holds. A file that lacks a ruling the list does not name
+// for it fails, and so does a file that has gained one the list names,
+// until the list is shortened.
+const RULINGS_LACKED = [{ ruling: "c-solitary-remora", in: ["de", "es", "it", "nl", "pt-br", "pt-pt"] }];
+
+test("a rulings file lacks exactly the rulings that the list names for it", async () => {
+  const withFile = list.filter((one) => one.rulings).map((one) => one.code);
+  // The list names rulings of the site and languages that have a rulings file, each once.
+  for (const { ruling, in: codes } of RULINGS_LACKED) {
+    assert.ok(RULING_IDS.has(ruling), `the list: the site has no ruling ${ruling}`);
+    assert.ok(codes.length > 0, `the list: ${ruling} is lacked by no file; take it out`);
+    assert.deepEqual([...codes].sort(), [...new Set(codes)].sort(), `the list: ${ruling} names a language twice`);
+    for (const code of codes) assert.ok(withFile.includes(code), `the list: ${code} has no rulings file`);
+  }
+  assert.equal(new Set(RULINGS_LACKED.map((one) => one.ruling)).size, RULINGS_LACKED.length, "the list names a ruling twice");
+  for (const code of withFile) {
+    const path = `public/i18n/${code}.rulings.js`;
+    const rulings = await load(path);
+    const lacked = [...RULING_IDS].filter((id) => !has(rulings[id])).sort();
+    const named = RULINGS_LACKED.filter((one) => one.in.includes(code)).map((one) => one.ruling).sort();
+    for (const id of lacked) assert.ok(named.includes(id), `${path} lacks the ruling ${id}, which RULINGS_LACKED does not name for ${code}: it is shown in English there. If that is meant, add it to the list`);
+    for (const id of named) assert.ok(lacked.includes(id), `${path} has the ruling ${id} now: take ${code} out of RULINGS_LACKED for it`);
+    assert.deepEqual(lacked, named, path);
+  }
+});
+
 // ---- The state, by count
 
 // A language ships while at most 2 in 100 of the card texts that have a

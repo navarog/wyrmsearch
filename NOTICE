@@ -16,7 +16,7 @@ A star is used in three places only: for code in list 1, for the silhouettes in 
 The application, its tests and scripts, the settings, the documentation and the form for suggesting a better translation, with this notice and the licence.
 Also what was written for the site as data: the list of the sister sites, the lists of the silhouettes and the record of how each was cut (the pictures are in list 3), the results the typo tests keep, and the rulings.
 The rulings shown on the cards (src/assets/rulings.json) and those that wait (scripts/rulings/pending.json) are short summaries of Stonemaier Games' answers, drafted with a language model for this site.
-The rulings files of the site's languages in public/i18n/ (de.rulings.js and the others, each by name below) hold the same summaries in a machine translation that no person has read. The list of the languages is beside them; the languages' own files are in list 2.
+The rulings files of the site's languages in public/i18n/ (de.rulings.js and the others, each by name below) hold machine translations of those summaries, and no person has read the translations. The list of the languages is beside them; the languages' own files are in list 2.
 Many of these files name a card or quote its text. The names and the text stay Stonemaier's wherever they stand.
 
   .github/ISSUE_TEMPLATE/translation.yml

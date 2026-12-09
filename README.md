@@ -935,7 +935,10 @@ alone. `test/language-files.test.mjs` holds each language's file and its
 rulings file: that it is one default export and says its language, that it
 gives the interface only texts the code asks for, that every text it gives a
 card or a tile is the site's entry's and is named in the entry's `m`, that a
-rulings file names rulings of the site only, what its entry says, and its
+rulings file names rulings of the site only and lacks exactly the rulings
+that the test's list names for it (a ruling a file lacks is shown in
+English; a file that lacks another fails, and so does a file that has gained
+one until the list is shortened), what its entry says, and its
 state by the count. It does not judge a wording. `e2e/languages.spec.mjs`
 opens the build as it ships: a browser that asks for English gets no line
 and asks for no language's file; German goes the whole way on a first visit,
@@ -999,7 +1002,7 @@ Wyrmspan, its card text, card names, icons and artwork belong to Stonemaier Game
 
 The dragon silhouettes in `public/silhouettes/` are not covered by the MIT licence either. "Dragon silhouettes" above says where they come from.
 
-The rulings shown on the cards (`src/assets/rulings.json`) are short summaries of Stonemaier Games' answers, drafted with a language model for this site, with links to the original comments. The rulings files of the languages in `public/i18n/` hold the same summaries in a machine translation that no person has read. The copies of those pages in `scripts/rulings/stonemaier-comments.json` and `scripts/rulings/stonemaier-faq.json`, and the quotes from them in `scripts/rulings/rulings.json`, are © Stonemaier Games and the individual commenters and are not covered by the MIT licence. `scripts/rulings/README.md` says where they come from.
+The rulings shown on the cards (`src/assets/rulings.json`) are short summaries of Stonemaier Games' answers, drafted with a language model for this site, with links to the original comments. The rulings files of the languages in `public/i18n/` hold machine translations of those summaries, and no person has read the translations. The copies of those pages in `scripts/rulings/stonemaier-comments.json` and `scripts/rulings/stonemaier-faq.json`, and the quotes from them in `scripts/rulings/rulings.json`, are © Stonemaier Games and the individual commenters and are not covered by the MIT licence. `scripts/rulings/README.md` says where they come from.
 
 The font files in `src/assets/fonts/` are third-party fonts under the SIL Open Font License 1.1, not the MIT licence. "Fonts" above names them.
 
