@@ -105,6 +105,15 @@
   display: none;
 }
 
+/* The first row is a row of words now, and a symbol in it is higher than
+   its row. The list reached above the place's room for the label's sake;
+   here it begins under it, so that a points symbol of the first row stands
+   where one stands in the first row of a single ability. More than this
+   the place does not have at every width. */
+.dragon-card .lower-container.printed-twice[data-fit="2"] .printings {
+  margin-top: 1cqw;
+}
+
 /* On a cave card the words are white on the picture's dark foot. Two
    printings stand higher than that foot, so CaveCard.css draws it higher
    for such a card. */
