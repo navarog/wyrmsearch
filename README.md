@@ -190,7 +190,12 @@ card searches (Wingspan, Wyrmspan, Finspan, Expeditions) with their
 addresses. The same file is in the wyrmsearch, finsearch and expeditions
 repos, and `test/footer.test.mjs`, also the same in all three, pins the whole
 list. To change an address, change `sites.json` and the list in
-`test/footer.test.mjs` in all three repos.
+`test/footer.test.mjs` in all three repos. A link of the row above the cards
+stays whole where the row wraps (`.page-bar .site-note a` in `src/App.css`):
+a link broken in two is not what lies at the middle of its own box, so a
+press there misses it. `e2e/footer.spec.mjs` reads every link's box from
+320 px wide to a desk, on a first visit, in English and in the tests'
+made-up language.
 
 **Browser smoke tests** (`e2e/`, Playwright) against the production build,
 served locally under `/wyrmsearch/`, at 1280×800 and 390×844:
