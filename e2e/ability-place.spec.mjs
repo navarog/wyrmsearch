@@ -21,7 +21,9 @@
 //   printings, the smallest a dragon's ability is set in
 //   (src/printings/Printings.css), and no word reaches past the card.
 // One ability in made-up words, a row taller than the tallest that ships,
-// is held to the same.
+// is held to the same. It is also what the last tests are made of: what
+// arrives or changes after a card is drawn (a symbol's file, a font, the
+// window's width) has the place fitted again.
 //
 // What is not seen here is what a symbol draws: its box is larger than its
 // drawing, and a first row with a symbol has the box above the line's
@@ -284,5 +286,165 @@ test("an ability in made-up words, a row taller than any that ships, begins unde
   const rows = await place.evaluate(rowsUnfitted, STEP);
   expect(rows, "the rows of words at the usual size of the letters").toBeGreaterThan(TALLEST);
   test.info().annotations.push({ type: "rows of words at the usual size of the letters", description: `${rows}; fitted with letters of ${(card.lettersShare * 100).toFixed(2)}% of the card's width` });
+  expectHealthyPage(page);
+});
+
+// ---- What comes after a card is drawn
+//
+// A place is fitted when its card is drawn. Three things change the rows of
+// an ability after that, and the place is fitted again for each
+// (src/card/fit.js):
+// - a symbol of the ability whose file arrives. Until then the symbol's box
+//   is narrower than the symbol, so the words beside it have a wider column
+//   and fewer rows. A dragon that is found by its name on an open page is
+//   drawn before the files of the symbols that no card before it used;
+// - a font that arrives;
+// - another width of the window.
+// Each is tried on the dragon of the made-up ability, so nothing here rests
+// on the words of a language that ships.
+
+// That dragon alone in the list, in the made-up language.
+const ALONE = `./?lang=${CODE}&find=${encodeURIComponent(tall.name)}&kind=dragon`;
+const theTall = (page) => page.locator(".dragon-card").filter({ has: page.locator(".number", { hasText: new RegExp(`^${tall.number}$`) }) });
+const spoken = (page) => speak(page, { file: languageFile({ cards: { [tall.id]: { ability: MADE_UP } } }) });
+const inMadeUp = (page) => expect(page.locator("html")).toHaveAttribute("lang", new RegExp(`^${CODE}$`, "i"));
+
+/** Waits until what has arrived is drawn: the page at rest, its fonts there, and two frames more. */
+async function drawn(page) {
+  await pageAtRest(page);
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+  });
+}
+
+/** The tall dragon's card as `read` has it, with the step its place is at ("0" at none). */
+async function tallCard(page) {
+  const card = (await page.evaluate(read, PAPER)).find((one) => one.number === tall.number);
+  expect(card, `${tall.name} is in the list`).toBeTruthy();
+  expect(card.english, `${tall.name}: its ability is in English`).toBe(false);
+  return { ...card, step: (await theTall(page).locator(".lower-container").getAttribute(STEP)) || "0" };
+}
+
+/** Holds the tall dragon's ability to what does not need the rest of the list: under the line, inside the card. */
+function expectUnderTheLine(card) {
+  expect(card.letters, `${tall.name}: where the capitals of the first row begin, in px from the card's top; the torn line ends at ${card.line.toFixed(1)}`).toBeGreaterThan(card.line);
+  expect(card.past, `${tall.name}: how far a word or a symbol reaches past the card, in px`).toBeLessThanOrEqual(HALF);
+}
+
+/**
+ * The step the tall dragon's place is at once it has been fitted anew: the
+ * window is made a pixel wider and as wide as it was again, and every card
+ * with it.
+ */
+async function fittedAnew(page) {
+  const size = page.viewportSize();
+  const width = () => theTall(page).evaluate((card) => card.getBoundingClientRect().width);
+  const was = await width();
+  await page.setViewportSize({ ...size, width: size.width + 1 });
+  await drawn(page);
+  expect(await width(), "the card's width in a window a pixel wider").not.toBe(was);
+  await page.setViewportSize(size);
+  await drawn(page);
+  return (await tallCard(page)).step;
+}
+
+/** Holds the tall dragon's ability to its place as it stands now: under the line, and at the step a new fit gives it. */
+async function expectFitted(page) {
+  const card = await tallCard(page);
+  expectUnderTheLine(card);
+  expect(card.step, `${tall.name}: the step its place is at, against the step of a place that is fitted anew`).toBe(await fittedAnew(page));
+}
+
+// What can arrive after the card is drawn: the files that are held back,
+// and how the page shows that they are not there yet.
+const LATE = [
+  {
+    what: "a symbol",
+    files: /\.svg$/,
+    waiting: (page) =>
+      theTall(page)
+        .locator(".ability img")
+        .evaluateAll((symbols) => symbols.length > 0 && symbols.every((symbol) => !symbol.complete)),
+  },
+  { what: "a font", files: /\.woff2$/, waiting: (page) => page.evaluate(() => document.fonts.status === "loading") },
+];
+
+for (const { what, files, waiting } of LATE) {
+  test(`an ability is fitted again when ${what} arrives after its card is drawn`, async ({ page }) => {
+    // Every file of the kind waits until the card is drawn.
+    let arrive;
+    const cardDrawn = new Promise((done) => (arrive = done));
+    await page.route(files, async (route) => {
+      await cardDrawn;
+      await route.fallback();
+    });
+    try {
+      await spoken(page);
+      // The page has not loaded while a file of its own is held back.
+      await page.goto(ALONE, { waitUntil: "domcontentloaded" });
+      await inMadeUp(page);
+      await expect(theTall(page)).toBeVisible();
+      await expect.poll(() => waiting(page), `the card is drawn while ${what} of its ability has not arrived`).toBe(true);
+    } finally {
+      arrive();
+    }
+    await drawn(page);
+    await expectFitted(page);
+    expectHealthyPage(page);
+  });
+}
+
+// As a visitor does it, with nothing held back. Whether a file of the
+// dragon's symbols is still to come when its card is drawn rests on what
+// the first cards of the list use; the test above does not.
+test("a dragon found by its name on an open page has its ability fitted", async ({ page }) => {
+  await spoken(page);
+  await page.goto(`./?kind=dragon&lang=${CODE}`);
+  await inMadeUp(page);
+  await expect(page.locator(".dragon-card").first()).toBeVisible();
+  await pageAtRest(page);
+  // It is not among the cards the page shows first, so it is drawn only now.
+  await expect(theTall(page)).toHaveCount(0);
+  await page.getByRole("textbox").fill(tall.name);
+  await expect(theTall(page)).toBeVisible();
+  await drawn(page);
+  await expectFitted(page);
+  expectHealthyPage(page);
+});
+
+// A window width at which the made-up ability takes fewer steps than at the
+// width of the test's own window: 1100 px against 1280 px (step 5 against
+// 8), 414 px against 390 px (6 against 8), read on 9 Dec 2026. A card's
+// width decides, and it does not grow with the window's.
+const fewerSteps = (width) => (width > 700 ? 1100 : 414);
+
+test("an ability is fitted again when the window's width changes", async ({ page }) => {
+  const own = page.viewportSize();
+  const other = { ...own, width: fewerSteps(own.width) };
+  await page.setViewportSize(other);
+  await spoken(page);
+  await page.goto(ALONE);
+  await inMadeUp(page);
+  await expect(theTall(page)).toBeVisible();
+  await drawn(page);
+  const first = await tallCard(page);
+  expectUnderTheLine(first);
+
+  await page.setViewportSize(own);
+  await drawn(page);
+  const second = await tallCard(page);
+  expectUnderTheLine(second);
+  // A place that is fitted again takes more steps here. (Should the two
+  // widths ever need the same step, this test would hold nothing: choose
+  // another width above.)
+  expect(Number(second.step), `the step at ${own.width} px after the step ${first.step} at ${other.width} px`).toBeGreaterThan(Number(first.step));
+
+  // And back: the steps that are not needed any more are taken off.
+  await page.setViewportSize(other);
+  await drawn(page);
+  const third = await tallCard(page);
+  expect(third.step, `the step at ${other.width} px again`).toBe(first.step);
+  expectUnderTheLine(third);
   expectHealthyPage(page);
 });

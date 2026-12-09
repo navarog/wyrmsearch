@@ -17,8 +17,12 @@
 //
 // The fit is made again when the card's width changes (every length on a
 // card follows its width, but a browser sets letters on whole pixels, so a
-// row that fits at one width can be too long a pixel further on) and when a
-// font has arrived.
+// row that fits at one width can be too long a pixel further on), when a
+// font has arrived, and when a symbol of the ability has arrived. Until its
+// file is there, a symbol's box is narrower than the symbol: the words
+// beside it have a wider column and fewer rows, and a place that was
+// measured then is too short. A dragon that is found by its name on an open
+// page is drawn before the files of the symbols no card before it used.
 import { useLayoutEffect, useRef } from "react";
 
 /** The attribute the place carries while a step is on: the step's number. */
@@ -80,10 +84,15 @@ if (typeof document !== "undefined" && document.fonts && document.fonts.addEvent
   document.fonts.addEventListener("loadingdone", () => places.forEach(fit));
 }
 
+// What a picture says when its file has arrived, and when it will not. Neither
+// goes up the page from the picture, so the place hears them on their way down.
+const ARRIVED = ["load", "error"];
+
 /**
  * For the card: the ref of its ability's place. While `on`, the place is
  * fitted when it is drawn, when `words` change (the card's entry in the
- * language shown), when the card's width changes and when a font arrives.
+ * language shown), when the card's width changes, when a font arrives and
+ * when a picture inside the place arrives or fails to.
  */
 export function useFit(on, words) {
   const ref = useRef(null);
@@ -95,12 +104,15 @@ export function useFit(on, words) {
       return undefined;
     }
     const card = place.parentElement;
+    const again = () => fit(place);
     fit(place);
     places.set(card, place);
     if (widths) widths.observe(card);
+    ARRIVED.forEach((event) => place.addEventListener(event, again, true));
     return () => {
       places.delete(card);
       if (widths) widths.unobserve(card);
+      ARRIVED.forEach((event) => place.removeEventListener(event, again, true));
     };
   }, [on, words]);
   return ref;
