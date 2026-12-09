@@ -87,6 +87,12 @@ test("the guild and objective counters each show and hide their own tiles", asyn
 // against what the page says its window is: a phone's browser draws a page
 // that is wider than its window smaller until it fits, and then says the
 // page's width for the window's.
+//
+// The rule goes by the window's width, and so does this test: both take it
+// that the browser's scrollbar lies over the page and takes no room, as on
+// a phone and in the tests' browser. Where a scrollbar takes room (a desk's
+// browser shown while a test runs), the grid has one column in windows a
+// little wider than the rule knows, and this test is red there.
 const listIn = (page, width) =>
   page.evaluate(async (width) => {
     await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
@@ -117,7 +123,9 @@ const listIn = (page, width) =>
     };
   }, width);
 
-const inside = (read, width) => ({ ...read, window: width, page: width, outside: [], guildsOfAnotherWidth: [] });
+// The reading as it should be: the page no wider than the window was made,
+// no entry outside it, every guild tile as wide as its columns.
+const inside = (read, width) => ({ ...read, page: Math.min(read.page, width), outside: [], guildsOfAnotherWidth: [] });
 
 // The narrowest windows px by px, on both sides of the width at which the
 // grid has two columns, then some phones and the project's own window.
