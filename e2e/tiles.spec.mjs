@@ -76,3 +76,95 @@ test("the guild and objective counters each show and hide their own tiles", asyn
   await expect(objectives(page)).toHaveCount(0);
   expectHealthyPage(page);
 });
+
+// A guild tile is two columns wide, and the narrowest windows have one
+// column. There a tile that spanned two made the grid a second column of
+// 2 px, and every second entry of the list stood in it, outside the window;
+// so under the width at which the grid has two columns a guild tile takes
+// one (src/tiles/Tiles.css).
+//
+// What is read is held against the width the test gave the window, and not
+// against what the page says its window is: a phone's browser draws a page
+// that is wider than its window smaller until it fits, and then says the
+// page's width for the window's.
+const listIn = (page, width) =>
+  page.evaluate(async (width) => {
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    const grid = document.querySelector(".cards-container");
+    const entries = [...grid.children];
+    const style = getComputedStyle(grid);
+    const columns = style.gridTemplateColumns.split(" ").map(parseFloat);
+    const gap = parseFloat(style.columnGap);
+    const widthOf = (entry) => entry.getBoundingClientRect().width;
+    // An entry is outside the window by its own box or by a part inside it.
+    const outside = (entry) => entry.getBoundingClientRect().left < -0.5 || [entry, ...entry.querySelectorAll("*")].some((part) => part.getBoundingClientRect().right > width + 0.5);
+    const name = (entry) => `${entries.indexOf(entry) + 1}: ${entry.className} (${Math.round(widthOf(entry))} px)`;
+    const two = columns.length > 1 ? columns[0] + gap + columns[1] : NaN;
+    return {
+      window: document.documentElement.clientWidth,
+      page: document.documentElement.scrollWidth,
+      columns: columns.length,
+      narrowestColumn: Math.min(...columns),
+      entries: entries.length,
+      guilds: entries.filter((entry) => entry.matches(".slot-guild")).length,
+      outside: entries.filter(outside).slice(0, 5).map(name),
+      // A guild tile that is not as wide as two columns and the gap between
+      // them, or as the one column there is.
+      guildsOfAnotherWidth: entries
+        .filter((entry) => entry.matches(".slot-guild") && Math.abs(widthOf(entry) - (columns.length > 1 ? two : columns[0])) > 0.5)
+        .slice(0, 5)
+        .map(name),
+    };
+  }, width);
+
+const inside = (read, width) => ({ ...read, window: width, page: width, outside: [], guildsOfAnotherWidth: [] });
+
+// The narrowest windows px by px, on both sides of the width at which the
+// grid has two columns, then some phones and the project's own window.
+const NARROW = [320, 321, 322, 323, 324, 325, 326, 330, 340, 360];
+
+test("guild tiles stand inside the window beside other entries from 320 px wide: in one column where the list has one, in two from there on", async ({ page }) => {
+  const own = page.viewportSize();
+  // The tiles alone are a list short enough to be drawn at once: guild
+  // tiles, and objectives, which take a column each, beside them.
+  await page.goto("./?kind=guild,objective");
+  await expect(guilds(page)).toHaveCount(8);
+  await expect(objectives(page)).toHaveCount(11);
+  const seen = {};
+  for (const width of [...NARROW, own.width]) {
+    await page.setViewportSize({ width, height: own.height });
+    seen[width] = await listIn(page, width);
+  }
+  for (const [width, read] of Object.entries(seen)) {
+    expect.soft(read, `${width} px wide`).toEqual(inside(read, Number(width)));
+    // No column but a card's: the grid's own narrowest is 150 px.
+    expect.soft(read.narrowestColumn, `${width} px wide`).toBeGreaterThanOrEqual(150);
+    expect.soft(read.guilds, `${width} px wide`).toBe(8);
+  }
+  // Both cases were read: one column, and two with a guild tile across both.
+  expect(seen[320].columns).toBe(1);
+  expect(seen[326].columns).toBe(2);
+  expect(seen[own.width].columns).toBeGreaterThanOrEqual(2);
+  expectHealthyPage(page);
+});
+
+test("with the whole list shown no entry is outside a window 320 px wide, or narrower than a card", async ({ page }) => {
+  const { height } = page.viewportSize();
+  await page.setViewportSize({ width: 320, height });
+  // The guild tiles are the last but the objectives: every card is drawn
+  // before them, and the footer after the last entry.
+  for (let i = 0; i < 80 && (await page.locator("footer.site-footer").count()) === 0; i++) {
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await page.waitForTimeout(100);
+  }
+  await expect(page.locator("footer.site-footer")).toBeVisible();
+  await expect(guilds(page)).toHaveCount(8);
+  for (const width of [320, 322, 323]) {
+    await page.setViewportSize({ width, height });
+    const read = await listIn(page, width);
+    expect.soft(read, `${width} px wide`).toEqual(inside(read, width));
+    expect.soft(read.narrowestColumn, `${width} px wide`).toBeGreaterThanOrEqual(150);
+    expect.soft(read.entries, `${width} px wide`).toBeGreaterThan(300);
+  }
+  expectHealthyPage(page);
+});
