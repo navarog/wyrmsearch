@@ -423,10 +423,14 @@
   outline: none;
 }
 
+/* From 700 px the panel is half the window, and no narrower than 540 px.
+   The four chips, the gaps and the arrow take 297 px of it: at 500 px they
+   left the field 203 px for a label of 209 px in English and 240 px in
+   German, which ended in "…" in every window from 700 to 1074 px wide. */
 @media (min-width: 700px) {
   .search-container {
     width: 50%;
-    min-width: 500px;
+    min-width: 540px;
     max-width: 700px;
     margin: min(10vh, 100px) auto;
   }
