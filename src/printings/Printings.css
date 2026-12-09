@@ -38,6 +38,7 @@
    the place stays as high as on every other card. */
 .dragon-card .lower-container.printed-twice {
   font-size: 5.2cqw;
+  --fit-steps: 2;
 }
 
 /* The fit must hold at every width a card can have, also in a browser that
@@ -64,6 +65,44 @@
   line-height: 0.8em;
   margin-bottom: 2.3cqw;
   color: #46342f;
+}
+
+/* The words a language gives the two printings can be a row longer each,
+   and the letters are at their smallest already. So a card that shows a
+   language's words has two steps for printings that are taller than their
+   place (src/card/fit.js tries them in turn, the step's number in
+   `data-fit`):
+     1  the rows that stand under the symbol take the place's whole width:
+        the symbol stands at the place's corner and the words go round it
+     2  and each label stands in the first row of its printing, before the
+        words and without its dotted line, where it takes no row of its own
+   English is drawn as before. */
+.dragon-card .lower-container.printed-twice[data-fit] .ability-default {
+  display: block;
+}
+
+.dragon-card .lower-container.printed-twice[data-fit] .ability-icon {
+  float: left;
+  margin-right: 1cqw;
+}
+
+.dragon-card .lower-container.printed-twice[data-fit] .printings {
+  display: block;
+  margin-left: 0;
+}
+
+.dragon-card .lower-container.printed-twice[data-fit] .printing + .printing {
+  margin-top: 2cqw;
+}
+
+/* The label's letters stand on the line of the words beside them. */
+.dragon-card .lower-container.printed-twice[data-fit="2"] .printing-box {
+  float: left;
+  margin: 1.3cqw 1.5cqw 0 0;
+}
+
+.dragon-card .lower-container.printed-twice[data-fit="2"] .printing-box::after {
+  display: none;
 }
 
 /* On a cave card the words are white on the picture's dark foot. Two

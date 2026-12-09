@@ -255,6 +255,9 @@
     padding: 1.8cqw 6cqw 1.8cqw 6cqw;
     line-height: 1em;
     display: flex;
+    /* How many steps there are for an ability that is taller than this
+       place; they follow this rule. */
+    --fit-steps: 9;
 
     .ability {
       display: flex;
@@ -472,6 +475,107 @@
           flex: 1;
           display: inline;
         }
+      }
+    }
+  }
+
+  /* An ability that is taller than its place makes the place grow up the
+     card, over the torn line and the personality's band, which are printed
+     in the card's paper. The English words were set to the place and are
+     drawn as before. The words a language gives can be a row or two
+     longer, so the card fits them (fit.js): it tries the steps below in
+     turn, the number of the step in `data-fit`, and stops at the first at
+     which the ability is no taller than its place. A step gives up what
+     the steps before it gave up, and one thing more:
+       1      the parts of an ability stand closer to each other: the two
+              sentences of a dragon whose cost can be waived, the sentences
+              of a hatchling at their dotted lines, the two lines of a
+              fledgling
+       2      the words get a wider column: 3cqw of the place's room on the
+              right and 1cqw of the room beside the symbol, as the two
+              printings of a card have it (Printings.css)
+       3 to 8 the letters are smaller, by 0.15cqw a step, down to 5.2cqw:
+              the size of the two printings' words, 85% of the usual, and
+              the smallest an ability's words are drawn in
+       9      the last room: next to nothing between the two sentences,
+              and an ability beside its symbol reaches 0.9cqw into the room
+              under it, as the two printings do
+     When the last step is not enough the place grows as before. A card
+     with two printings has steps of its own (Printings.css). */
+  .lower-container[data-fit]:not(.printed-twice) {
+    .ability {
+      .ability-first-sentence {
+        margin-bottom: 0.15em;
+      }
+
+      .ability-remaining-text {
+        margin-top: 0.15em;
+      }
+
+      .divider {
+        margin: 0.1cqw 0;
+      }
+
+      .fledgling-resource-line {
+        margin-bottom: 0.25em;
+        padding-bottom: 0.15em;
+      }
+    }
+  }
+
+  .lower-container[data-fit]:not([data-fit="1"]):not(.printed-twice) {
+    .ability {
+      width: auto;
+      flex: 1;
+      min-width: 0;
+      margin-right: -3cqw;
+
+      .ability-icon,
+      .ability-star-icon,
+      .ability-hatchling .hatchling-ability-icon {
+        margin-right: 1cqw;
+      }
+    }
+  }
+
+  .lower-container[data-fit="3"]:not(.printed-twice) {
+    font-size: 5.95cqw;
+  }
+
+  .lower-container[data-fit="4"]:not(.printed-twice) {
+    font-size: 5.8cqw;
+  }
+
+  .lower-container[data-fit="5"]:not(.printed-twice) {
+    font-size: 5.65cqw;
+  }
+
+  .lower-container[data-fit="6"]:not(.printed-twice) {
+    font-size: 5.5cqw;
+  }
+
+  .lower-container[data-fit="7"]:not(.printed-twice) {
+    font-size: 5.35cqw;
+  }
+
+  .lower-container[data-fit="8"]:not(.printed-twice),
+  .lower-container[data-fit="9"]:not(.printed-twice) {
+    font-size: 5.2cqw;
+  }
+
+  .lower-container[data-fit="9"]:not(.printed-twice) {
+    .ability {
+      .ability-first-sentence {
+        margin-bottom: 0.05em;
+      }
+
+      .ability-remaining-text {
+        margin-top: 0.05em;
+      }
+
+      .ability-default,
+      .ability-ignore-cost {
+        margin-bottom: -0.9cqw;
       }
     }
   }
