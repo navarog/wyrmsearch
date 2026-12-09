@@ -196,6 +196,9 @@ a link broken in two is not what lies at the middle of its own box, so a
 press there misses it. `e2e/footer.spec.mjs` reads every link's box from
 320 px wide to a desk, on a first visit, in English and in the tests'
 made-up language.
+A link to a sister site in the footer and a link of the footer's last line
+stay whole in the same way, each as a box of its own
+(`src/footer/Footer.css`); the same test file reads them, under a short list.
 
 **Browser smoke tests** (`e2e/`, Playwright) against the production build,
 served locally under `/wyrmsearch/`, at 1280×800 and 390×844:
@@ -306,6 +309,12 @@ takes a click on itself and no further.
 `src/kinds/` and that spec are the same in the
 three React repos and pinned by the data test; `e2e/count-chips.site.mjs`
 holds what differs between them.
+
+`e2e/search-label.spec.mjs` checks that the label of the empty search field
+is whole, in English and in every language the site ships, from 320 px wide
+to a desk: under 600 px the field has the first line of the panel's header
+to itself and the chips stand under it (`src/search/Search.css`), where
+beside the chips it was shorter than its label, which then ended in "…".
 
 `test/ruling-note.test.mjs`, `src/rulings/RulingItem.test.js` and
 `e2e/ruling-note.spec.mjs` check the note beside each ruling. A small ⓘ at

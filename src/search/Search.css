@@ -445,3 +445,24 @@
     font-size: 1.15em;
   }
 }
+
+/* Under 600 px the search field has the first line of the panel's header to
+   itself and the chips stand under it, at the right, where they stood.
+   Beside the chips the field was too short for its label there: 125 px of a
+   390 px window for 209 px of English, and the label ended in "…". From
+   600 px the field has its full 270 px beside the chips, as on a desk. */
+@media (max-width: 599px) {
+  .search-summary {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .search-input {
+    flex: 1 0 100%;
+    max-width: none;
+  }
+
+  .search-count-container {
+    margin-left: auto;
+  }
+}
