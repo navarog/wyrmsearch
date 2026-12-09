@@ -84,9 +84,9 @@ test("the guild and objective counters each show and hide their own tiles", asyn
 // one (src/tiles/Tiles.css).
 //
 // What is read is held against the width the test gave the window, and not
-// against what the page says its window is: a phone's browser draws a page
-// that is wider than its window smaller until it fits, and then says the
-// page's width for the window's.
+// against what the page says its window is: in a browser's mobile mode a
+// page that is wider than the screen is told the page's own width for the
+// window's (`innerWidth`), and "wider than its window" is then never true.
 //
 // The rule goes by the window's width, and so does this test: both take it
 // that the browser's scrollbar lies over the page and takes no room, as on
