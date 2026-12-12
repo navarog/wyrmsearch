@@ -3,16 +3,16 @@
 //
 // - A dragon with a silhouette draws one picture from the site's own folder,
 //   a dragon without one asks for nothing, and nothing is asked of another
-//   host, before the analytics question is answered or after. (This is a
-//   local build, which counts nothing. The published site asks one more
-//   host, the counter, for its count without cookies: e2e/count.spec.mjs.)
+//   host. (This is a local build, which counts nothing. The published site
+//   asks one more host, the counter, for its count without cookies:
+//   e2e/count.spec.mjs.)
 // - The picture lies behind the card's content, takes no room and leaves the
 //   card's paper as it is where the picture is white.
 // - The credit: an ⓘ on the card that the keyboard reaches and a finger hits,
 //   a panel that Escape closes, and the credits of all silhouettes. In
 //   another language every text of it is said in that language.
 import { readFileSync } from "node:fs";
-import { test, expect, expectHealthyPage, pageAtRest, ANALYTICS } from "./fixtures.mjs";
+import { test, expect, expectHealthyPage, pageAtRest } from "./fixtures.mjs";
 import { expectReadable } from "./contrast.mjs";
 import { CODE, languageFile, madeUp, speak } from "./made-up-language.mjs";
 
@@ -110,32 +110,7 @@ test("over the whole list every listed dragon's picture is asked for once, from 
   // Nothing was asked of another host by this local build, and nothing of
   // the site's was missing.
   expect(elsewhere).toEqual([]);
-  expect(context.analyticsBlocked).toEqual([]);
-  expectHealthyPage(page);
-});
-
-test("after the analytics question is accepted the pictures still come from the site alone", async ({ page, context, baseURL }) => {
-  const origin = new URL(baseURL).origin;
-  const elsewhere = [];
-  const pictures = [];
-  page.on("request", (request) => {
-    const address = request.url();
-    if (/^(data|blob):/.test(address)) return;
-    if (!address.startsWith(`${origin}/`)) elsewhere.push(address);
-    if (address.includes("/silhouettes/")) pictures.push(address);
-  });
-  await open(page);
-  await page.getByRole("button", { name: "Accept", exact: true }).click();
-  // Google's tag is asked for now; the fixture stops it. More of the list
-  // brings more pictures.
-  await expect.poll(() => context.analyticsBlocked.length).toBeGreaterThan(0);
-  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-  await expect.poll(() => page.locator(".card-slot").count()).toBeGreaterThan(30);
-  await pageAtRest(page);
-  expect(pictures.length).toBeGreaterThan(0);
-  expect(pictures.filter((address) => !address.startsWith(`${origin}/`))).toEqual([]);
-  // The only other host that this local build asked is the analytics tag's.
-  expect(elsewhere.filter((address) => !ANALYTICS.test(address))).toEqual([]);
+  expect(context.elsewhere).toEqual([]);
   expectHealthyPage(page);
 });
 
@@ -621,8 +596,6 @@ async function still(locator) {
     .toBe(true);
 }
 
-const overlaps = (a, b) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
-
 /** What lies on top at a point of the window: the nearest button, as its name or class. */
 const buttonAt = (page, x, y) =>
   page.evaluate(([px, py]) => {
@@ -631,10 +604,9 @@ const buttonAt = (page, x, y) =>
     return button ? button.getAttribute("aria-label") || button.textContent : `${top?.tagName} ${top?.className}`;
   }, [x, y]);
 
-// On a first visit the analytics question is on the page. Every control this
-// adds is tried in that state: at the two window sizes of the suite, at a
-// width between them, and on a wide window that is used with a finger (the
-// last two in the desktop run only).
+// Every control this adds is tried on a first visit: at the two window
+// sizes of the suite, at a width between them, and on a wide window that is
+// used with a finger (the last two in the desktop run only).
 const FIRST_VISITS = [
   { name: "" },
   { name: " at 960 px", width: 960, height: 800 },
@@ -646,8 +618,6 @@ for (const visit of FIRST_VISITS) test.describe(() => {
     test.skip(Boolean(visit.width) && testInfo.project.name !== "desktop", "the other windows are tried once");
     if (visit.width) await page.setViewportSize({ width: visit.width, height: visit.height });
     await open(page);
-    const question = page.locator(".consent-banner");
-    await expect(question).toBeVisible();
     await pageAtRest(page);
 
     // A finger gets the larger press area: on a narrow window, and wherever
@@ -682,8 +652,7 @@ for (const visit of FIRST_VISITS) test.describe(() => {
         const y = target.y + fy * target.height;
         expect(await buttonAt(page, x, y), `${name} at ${fx}, ${fy} of its target`).toBe(name);
       }
-      // The question does not lie over it, and it does not stick out of the window.
-      expect(overlaps(await question.boundingBox(), box), name).toBe(false);
+      // It does not stick out of the window.
       expect(box.x, name).toBeGreaterThanOrEqual(0);
       expect(box.x + box.width, name).toBeLessThanOrEqual(page.viewportSize().width);
     }
@@ -714,8 +683,6 @@ for (const visit of FIRST_VISITS) test.describe(() => {
     }).toBe("Close");
     await close.click();
     await expect(credits(page)).toHaveCount(0);
-    // The question is still there, unanswered.
-    await expect(question).toBeVisible();
     expectHealthyPage(page);
   });
 });

@@ -106,7 +106,6 @@ test("a shared link with a typo shows the same guesses, and Back and Forward wor
 
   // The same address in a fresh browser.
   const context = await browser.newContext({ viewport: page.viewportSize() });
-  await context.route(/google-analytics\.com|googletagmanager\.com|analytics\.google\.com/, (route) => route.abort());
   // A context made by hand has none of the fixtures' routes: every other
   // host is stopped here too, the counter's among them.
   await stopOtherHosts(context, baseURL);
