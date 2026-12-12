@@ -5,11 +5,10 @@
 // offers it, in the list's own sentence, while the page stays English; a
 // press shows the page in the language, with the ⓘ under a card and the
 // footer's sentence. One language goes that whole way, at 1280x800,
-// 1000x800 and 390x844, with the question about analytics still on the
-// page; every other language is offered, shown and read once. A browser
-// that asks for English gets no line and asks for no language's file. A
-// personality's word that a language's cards write with an ending is
-// coloured whole.
+// 1000x800 and 390x844, on a first visit; every other language is offered,
+// shown and read once. A browser that asks for English gets no line and
+// asks for no language's file. A personality's word that a language's cards
+// write with an ending is coloured whole.
 //
 // This file is the site's own. e2e/language-choice.spec.mjs and
 // e2e/translation-note.spec.mjs, which are the same on every card search,
@@ -67,7 +66,6 @@ const cardIn = (file) => {
 const button = (page) => page.locator(".language-button");
 const panel = (page) => page.locator(".language-panel");
 const line = (page) => page.locator(".first-visit");
-const question = (page) => page.locator(".consent-banner");
 const mark = (page) => page.locator(".translation-note-mark");
 const box = (page) => page.locator(".translation-note");
 const expectLanguage = (page, tag) => expect(page.locator("html")).toHaveAttribute("lang", tag);
@@ -189,30 +187,28 @@ for (const size of [null, { width: 1000, height: 800 }])
     await expect(ready(page)).toBeVisible();
     await pageAtRest(page);
     const whole = await entryOf(page, WHOLE);
-    // A first visit: the page is English, the question about analytics is
-    // on it, and one line offers the language in the list's own sentence.
-    await expect(question(page)).toBeVisible();
+    // A first visit: the page is English, and one line offers the language
+    // in the list's own sentence.
     await expectOffer(page, whole);
     await expect(mark(page)).toHaveCount(0);
     expect(asked).toEqual(["languages.js"]);
-    // The picker's button takes a press at its middle, with the line and
-    // the question on the page, and so does the line's button below; the
-    // page is no wider than the window.
+    // The picker's button takes a press at its middle, with the line on
+    // the page, and so does the line's button below; the page is no wider
+    // than the window.
     await press(page, button(page), testInfo);
     await expect(panel(page)).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(panel(page)).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
 
-    // A press: the page is in the language, the line is gone, and the
-    // address holds the pick, which cannot be kept before the answer.
+    // A press: the page is in the language, the line is gone, the pick is
+    // kept under the site's own name and the address stays plain.
     await press(page, line(page).getByRole("button"), testInfo);
     await expectLanguage(page, wholeFile.language);
     await expect(line(page)).toHaveCount(0);
-    await expect(question(page)).toBeVisible();
-    expect(params(page)).toEqual({ lang: WHOLE });
+    expect(params(page)).toEqual({});
     expect(asked).toEqual(["languages.js", `${WHOLE}.js`]);
-    expect(await page.evaluate(() => Object.keys(localStorage))).toEqual([]);
+    expect(await page.evaluate(() => ({ ...localStorage }))).toEqual({ [`${SITE}.language`]: WHOLE });
     await expect(button(page)).toHaveAccessibleName(says(wholeFile, "Language: {name}", { name: whole.name }));
     await expect(searchBox(page)).toHaveAttribute("placeholder", /\S/);
 
@@ -362,16 +358,15 @@ test("a language of the site has a personality's word with an ending, and in Eng
 
 // ---- What is kept
 
-test("a pick is kept under the site's own name once the question is answered, and the page then needs no language in its address", async ({ page }) => {
+test("a pick is kept under the site's own name from the moment it is made, and the page then needs no language in its address", async ({ page }) => {
   await browserAsksFor(page, [WHOLE, "en"]);
   await page.goto("./");
   await expect(line(page)).toBeVisible();
+  expect(await page.evaluate(() => ({ ...localStorage }))).toEqual({});
   await line(page).getByRole("button").click();
   await expectLanguage(page, wholeFile.language);
-  await question(page).locator(".consent-choice").nth(1).click();
-  await expect(question(page)).toHaveCount(0);
   await expect.poll(() => params(page)).toEqual({});
-  expect(await page.evaluate((key) => localStorage.getItem(key), `${SITE}.language`)).toBe(WHOLE);
+  expect(await page.evaluate(() => ({ ...localStorage }))).toEqual({ [`${SITE}.language`]: WHOLE });
   await pageAtRest(page);
   await page.reload();
   await expect(ready(page)).toBeVisible();

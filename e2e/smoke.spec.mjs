@@ -21,8 +21,8 @@ test("the page is not blank and cards render", async ({ page, context }) => {
   await expect(typeCounter(page, "Dragon Cards")).toHaveText("263");
   await expect(typeCounter(page, "Cave Cards")).toHaveText("100");
   await imagesSettled(page);
-  // Nothing asks Google for anything until the visitor accepts (e2e/consent.spec.mjs).
-  expect(context.analyticsBlocked).toEqual([]);
+  // Nothing was asked of another host.
+  expect(context.elsewhere).toEqual([]);
   expectHealthyPage(page);
 });
 

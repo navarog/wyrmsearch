@@ -10,22 +10,21 @@ import { keepLanguageFor } from "./i18n/visitor";
 import LanguagePicker from "./i18n/LanguagePicker";
 import FirstVisit from "./i18n/FirstVisit";
 import CardPlace, { useTranslationNotes } from "./i18n/TranslationNote";
-import { addressWithoutView, toSearchParams } from "./search/address.mjs";
+import { toSearchParams } from "./search/address.mjs";
 import { RulingsBadge, RulingsFilter } from "./rulings/Rulings";
 import { hasRulings } from "./rulings/rulings";
 import { SilhouetteCredit } from "./silhouettes/SilhouetteCredit";
 import Footer, { SiteNote } from "./footer/Footer";
-import ConsentBanner from "./consent/ConsentBanner";
-import { setPageAddress } from "./consent/consent";
 import { countVisit } from "./count/count.mjs";
+import { removeLeftovers } from "./leftovers/leftovers.mjs";
 import SuggestionNote from "./suggest/SuggestionNote";
 import { HiddenMatches } from "./kinds/Kinds";
 
 const DISPLAYED_CARDS_INCREMENT = 30;
 
-// Google Analytics is told the page's address without the view: the address
-// it was told before the view was kept there.
-setPageAddress(() => addressWithoutView(window.location));
+// What the site left in a browser while it asked about Google Analytics is
+// removed at the next visit (src/leftovers/leftovers.mjs).
+removeLeftovers("wyrmsearch");
 
 // Every visit to the published site is counted without cookies, once for each
 // page load: that the list was opened, and nothing of the view or the address
@@ -33,7 +32,7 @@ setPageAddress(() => addressWithoutView(window.location));
 countVisit("wyrmsearch", "list");
 
 // A visitor's choice of a language is kept under this site's name
-// (src/i18n/visitor.js), once the question about analytics has an answer.
+// (src/i18n/visitor.js), from the moment it is made.
 keepLanguageFor("wyrmsearch");
 
 // A search of the entries in one language (`catalogue`) for a view.
@@ -42,7 +41,7 @@ const search = (state, { catalogue, query }) => handleSearch(catalogue, query);
 function App() {
   // The search, the filters, the sorting, "Has rulings" and the language,
   // all kept in the address bar.
-  const [query, setQuery, viewInAddress, oldNameInAddress, speech] = useViewInAddress();
+  const [query, setQuery, viewInAddress, speech] = useViewInAddress();
 
   // The entries in the language shown: the English ones until another
   // language's file has arrived (src/i18n/language.js).
@@ -102,14 +101,9 @@ function App() {
         query={query}
         setQuery={setQuery}
       />
-      {/* An old link names the search text `q`, which Google's tag reads
-          from the address bar as a search when it starts. The address is
-          put right as the page loads; should the browser refuse that, the
-          tag is not asked for (and the question not shown) until it is. */}
       {/* What the site did with the browser's language, on a first visit
           to a site that has more than English. */}
       <FirstVisit language={query.language} named={speech.named} onPick={speech.pick} />
-      {!oldNameInAddress && <ConsentBanner site="wyrmsearch" measurementId="G-5EJT56YFB4" />}
       <div className="page-bar page-edge">
         <SiteNote site="wyrmsearch" referrerPolicy={linkReferrer} />
         <RulingsFilter

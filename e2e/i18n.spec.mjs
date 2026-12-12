@@ -4,8 +4,8 @@
 // from the site's own texts and cards and answers the browser's requests
 // for its files. What is tested is the plumbing: every text of the
 // interface goes through the lookup, the cards' texts are laid over the
-// English ones, `lang` in the address follows the rules, Google's tag
-// learns nothing of the language, and a visit in English asks for no
+// English ones, `lang` in the address follows the rules, the page's title
+// is the same in every language, and a visit in English asks for no
 // language's file. Runs at 1280x800 and 390x844; the count chips are tried
 // at 1000x800 as well.
 import { readdirSync, readFileSync } from "node:fs";
@@ -76,7 +76,7 @@ languageTests(fixtures, {
   word: "cache",
   short: "kind=guild",
   views: [
-    { name: "the first dragons, with the panel open and the question shown", address: "", open: openFilters },
+    { name: "the first dragons, with the panel open", address: "", open: openFilters },
     { name: "the cave cards", address: "kind=cave" },
     {
       name: "the guilds and the objectives, down to the footer",

@@ -23,10 +23,10 @@ export default {
   },
 
   /**
-   * The controls beside the question on a first visit, the count chips aside:
+   * The controls beside the line of a first visit, the count chips aside:
    * the panel's arrow above it and the "Has rulings" switch under it.
    */
-  nearTheQuestion: (page) => [
+  nearTheLine: (page) => [
     page.locator("#panel1-header").getByTestId("ExpandMoreIcon"),
     page.locator(".rulings-filter label"),
   ],
