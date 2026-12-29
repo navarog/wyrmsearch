@@ -46,6 +46,7 @@ The `handleSearch` reducer in Search.jsx:
 2. Filters results by card type and personality toggles; the expansion toggles list an entry when a box it came in is switched on (see "Printings")
 3. Returns sorted card IDs for efficient rendering; `src/search/sorting.mjs` holds the comparison and a table of which kinds have which sort key (caves have no name and no points, tiles no points); entries without the key come after the others, in card number order, either way round (`test/sorting.test.mjs`)
 4. When the text matched nothing at all, returns the closest names instead (see "Name suggestions")
+5. The index is asked for every match (`EVERY_MATCH` in `src/search/textSearch.mjs`), because asked for no number it hands back a hundred for each field; keep the number in every call that asks it (`test/search-every-match.test.mjs`, `e2e/search-every-match.spec.mjs`)
 
 ### Component Architecture
 - Cards are rendered based on type using polymorphic pattern in Card.jsx
