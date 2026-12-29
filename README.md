@@ -370,6 +370,8 @@ data test pins them. What opens and closes a note, and where its box goes
 card's translation among them (see "Languages"); it is the same in the
 three React repos, and `test/i18n.test.mjs` pins it.
 
+`test/search-every-match.test.mjs` and `e2e/search-every-match.spec.mjs` check that a text search lists every entry that holds the text, also where more than a hundred do: the index hands back a hundred matches for each field unless it is asked for more (`src/search/textSearch.mjs`).
+
 `test/typo-search.test.mjs` checks the name suggestions (`src/suggest/`):
 when a search finds nothing, the closest names are shown under a note that
 says they are a guess. It runs the site's own text search over the typo set
