@@ -184,6 +184,11 @@ no update. Known data problems are listed at the top of
 "Printings"): that they are the seven the expansion updates and no other,
 what each printing carries, that `cards.json` has what `scripts/printings.json`
 records, and the search and the expansion filter on them.
+`test/card-symbols.test.mjs` holds the ability symbol (`abilityType`) of three
+dragons that were mended against the printed cards, each with its ground, and
+that the sheet `scripts/cards.xlsx` and `cards.json` say the same symbol for
+every card. `e2e/card-symbols.spec.mjs` looks at one of the three in the
+browser: the symbol its card draws, and that the filter lists it under it.
 
 **The footer and the sister sites.** `src/footer/sites.json` lists the four
 card searches (Wingspan, Wyrmspan, Finspan, Expeditions) with their
