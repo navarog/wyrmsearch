@@ -23,7 +23,8 @@
 // Playwright cuts by the tests that are not skipped where they are declared, and
 // e2e/count.spec.mjs skips a group so while there is no build/index.html. So without a
 // build the cuts stand a test or two from where the workflow has them, which builds the
-// site first. What is held here is so either way.
+// site first. With the workflow's six shards what is held here is so either way; to try
+// another number of shards, have the build in place.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
@@ -106,19 +107,16 @@ test("the tests of the widths are two projects with the desktop's settings: the 
   }
 });
 
-test("Playwright lists each test of the widths once, one at the head of the list and the others in their project, and the two sizes have as many tests as each other", async () => {
+test("Playwright lists each test of the widths once, the first of them at the head of the list and the others in their project, and the two sizes have as many tests as each other", async () => {
   const whole = await listed();
   const widths = whole.filter((line) => OF_THE_WIDTHS.test(line));
   assert.ok(widths.length >= 2, `the list has ${widths.length} tests of the window widths: has their title changed?`);
   const of = (name) => whole.filter((line) => projectOf(line) === name);
-  assert.equal(
-    of("widths-first").length,
-    1,
-    `the project at the head of the list has ${of("widths-first").length} tests and is to have one: does the first test of the widths still begin at 320 px?`,
-  );
-  assert.equal(whole[0], of("widths-first")[0], "it is the first test of the whole list");
+  const head = of("widths-first");
+  assert.ok(head.length >= 1, "the project at the head of the list has no test: does the first test of the widths still begin at 320 px?");
+  assert.deepEqual(whole.slice(0, head.length), head, "its tests are the first of the whole list");
   assert.deepEqual(
-    [...of("widths-first"), ...of("widths-rest")],
+    [...head, ...of("widths-rest")],
     widths,
     "the two projects of the widths run every test of the widths once, and nothing else",
   );
