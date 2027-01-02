@@ -29,11 +29,11 @@ concurrency:
 #   browser-tests  2m 14s, 3m 21s, 7m 31s, 2m 57s, 3m 18s and 2m 33s, by shard
 #   deploy         9s
 #
-# Expected since the tests of the window widths are dealt over two shards (see the job),
+# Expected since the tests of the window widths are dealt over the shards (see the job),
 # and not measured on GitHub yet:
-#   browser-tests  about five minutes for the slowest shard
-# so a push is expected to have its check about six minutes later, when no job has to
-# wait for a runner.
+#   browser-tests  about four and three quarter minutes for the slowest shard
+# so a push is expected to have its check about five and a half minutes later, when no
+# job has to wait for a runner.
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -97,19 +97,28 @@ jobs:
   # mended it: with seven or with eight, the eight tests would still have been in one
   # shard, whose job was expected to take over six and a half minutes.
   #
-  # So those eight are a list of their own in the middle of the whole list
-  # (playwright.config.mjs says how), and with six shards the third gets the first four
-  # or five of them and the fourth the rest, each beside tests of a few seconds;
-  # test/width-tests-shards.test.mjs holds that. Expected from the times of that run's
-  # tests, with five of the eight in the third shard as the list stands, and not measured
-  # on GitHub yet: about five minutes for the third shard's job, which is the slowest,
-  # about four for the fourth and the sixth, and about three for the others.
+  # So those eight are lists of their own (playwright.config.mjs says how): the first of
+  # them at the head of the whole list and the other seven in its middle, where the list
+  # is cut after the third shard. A job runs its tests two at a time, in the list's
+  # order, so it counts what a shard ends on: the third ends on three or four of the
+  # seven, which is two of them one after the other, and the fourth begins with the
+  # rest, beside tests of a few seconds. test/width-tests-shards.test.mjs holds that no
+  # shard has more than four of the eight.
+  #
+  # Expected so, with four at the third shard's end as the list stands, and not measured
+  # on GitHub yet: about four and three quarter minutes for the third shard's job, which
+  # is the slowest, about four for the fourth and the sixth, and three to three and a
+  # half for the others. The tests' times are that run's own where its logs were read
+  # (the second and the third shard's, the tests of the widths among them); the other
+  # tests were timed on another machine and their times multiplied by 1.8, which is how
+  # much longer the tests that were timed on both took on GitHub.
   #
   # GitHub's machines differ (as one test, the tests of the widths took 4.6 minutes in the
   # run of 7 Dec 2026 and 6 in the run of 8 Dec), and every pull request adds tests. When
   # a shard's job takes much over six minutes, look at its slow tests first: another
-  # shard is another job that waits for a runner, and with an odd number of shards the
-  # tests of the widths are all in one shard again.
+  # shard is another job that waits for a runner, and the tests of the widths stand
+  # where they do for six shards. With another number, an even one too, a shard can get
+  # more than half of them: place them anew first, until that test passes.
   browser-tests:
     needs: build
     runs-on: ubuntu-latest
