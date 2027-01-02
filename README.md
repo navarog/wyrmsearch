@@ -423,7 +423,12 @@ it left over, and has it still with the words' column 3% narrower; no
 symbol's box reaches the line the letters of its label stand on; the letters
 are no smaller than on the narrowest card. They run at the desktop size only
 and take about five minutes between them. "Printings" says which widths of a card those
-windows give and which they leave out.
+windows give and which they leave out. They are slow where the other tests are
+quick, so `playwright.config.mjs` lists them as a project of their own,
+`widths`, between the tests at the phone's size and those at the desktop's:
+the workflow runs the browser tests in shards, which Playwright cuts from the
+list as it stands, and in the middle of the list these tests are dealt over
+two shards (`test/width-tests-shards.test.mjs` holds that).
 
 `e2e/readable-text.spec.mjs` checks that the search panel's own text can be
 read: the field's label and hint while the field is in use, and every label
